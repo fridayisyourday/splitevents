@@ -34,3 +34,35 @@ test("EditorConfig defines the repository's text and indentation defaults", () =
     assert.match(config, /^indent_size = 4$/m);
     assert.match(config, /^\[\*\.\{json,yml,yaml\}\]$/m);
 });
+
+test("formatting and static analysis are enforced by the repository workflow", () => {
+    const packageJson = JSON.parse(readFileSync(join(projectRoot, "package.json"), "utf8"));
+    const lockfile = JSON.parse(readFileSync(join(projectRoot, "package-lock.json"), "utf8"));
+    const prettier = JSON.parse(readFileSync(join(projectRoot, ".prettierrc.json"), "utf8"));
+    const eslint = readFileSync(join(projectRoot, "eslint.config.js"), "utf8");
+    const stylelint = readFileSync(join(projectRoot, "stylelint.config.js"), "utf8");
+    const workflow = readFileSync(
+        join(projectRoot, ".github/workflows/quality.yml"),
+        "utf8",
+    );
+
+    assert.equal(packageJson.scripts.format, "prettier --write .");
+    assert.equal(packageJson.scripts["format:check"], "prettier --check .");
+    assert.equal(packageJson.scripts["lint:js"], "eslint . --max-warnings=0");
+    assert.equal(packageJson.scripts["lint:css"], 'stylelint "css/**/*.css"');
+    assert.ok(lockfile.packages["node_modules/prettier"]);
+    assert.ok(prettier.plugins.includes("prettier-plugin-sql"));
+    assert.match(eslint, /"no-unused-vars":\s*\[/);
+    assert.match(eslint, /"error"/);
+    assert.match(stylelint, /stylelint-config-recommended/);
+
+    for (const command of [
+        "npm ci",
+        "npm run format:check",
+        "npm run lint",
+        "npm test",
+        "npm run build",
+    ]) {
+        assert.ok(workflow.includes(command), "CI must run " + command);
+    }
+});
