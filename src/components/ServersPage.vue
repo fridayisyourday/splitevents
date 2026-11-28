@@ -440,7 +440,7 @@
                                                 @click="openModpack(server, $event)"
                                             >
                                                 <span
-                                                    class="menu-item-badge menu-item-badge--accent"
+                                                    class="menu-item-badge menu-item-badge--primary"
                                                     >загрузить</span
                                                 >
                                             </a>
