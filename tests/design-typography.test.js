@@ -305,10 +305,14 @@ test("font weights use regular, medium and bold semantic tokens", () => {
 
 test("server page resets expanded gallery state whenever navigation leaves it", () => {
     assert.ok(
-        serverPage.includes("window.addEventListener(" + "APP_EVENTS.menuPage, handleMenuPageChange)"),
+        serverPage.includes(
+            "window.addEventListener(" + "APP_EVENTS.menuPage, handleMenuPageChange)",
+        ),
     );
     assert.ok(
-        serverPage.includes("window.removeEventListener(" + "APP_EVENTS.menuPage, handleMenuPageChange)"),
+        serverPage.includes(
+            "window.removeEventListener(" + "APP_EVENTS.menuPage, handleMenuPageChange)",
+        ),
     );
     assert.match(
         serverPage,
