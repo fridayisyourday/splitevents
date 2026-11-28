@@ -500,7 +500,6 @@
             introCarouselInterval = null;
         }
     });
-
 </script>
 
 <template>

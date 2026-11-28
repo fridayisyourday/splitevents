@@ -95,10 +95,7 @@ test("SVG sprite contains no unused or missing icon symbols", () => {
 });
 
 test("nominations component does not expose an unused parent API", () => {
-    const component = readFileSync(
-        join(projectRoot, "src/components/NominationsPage.vue"),
-        "utf8",
-    );
+    const component = readFileSync(join(projectRoot, "src/components/NominationsPage.vue"), "utf8");
 
     assert.doesNotMatch(component, /defineExpose\s*\(/);
 });
