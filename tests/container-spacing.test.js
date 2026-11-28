@@ -44,7 +44,7 @@ test("primary containers use the shared responsive inset token", () => {
 });
 
 test("server card button has equal horizontal and bottom inset", () => {
-    const servers = read("css/servers.css").replace(/\\s+/g, " ");
+    const servers = read("css/servers.css").replace(/\s+/g, " ");
     assert.match(
         servers,
         /grid-template-rows:\s*minmax\(0, 1fr\) calc\(var\(--app-control-height\) \+ var\(--app-container-padding\) \+ var\(--app-container-padding\)\)/,
