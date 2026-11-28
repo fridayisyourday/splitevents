@@ -190,7 +190,6 @@
 @media (max-width: 640px) {
     .event-card {
         min-height: 300px;
-        height: auto;
     }
 
     .event-card-artwork {
@@ -202,7 +201,6 @@
         width: 58%;
         min-height: 300px;
         gap: var(--app-space-2-5);
-        padding: var(--app-container-padding);
     }
 
     .event-card-title {
@@ -213,28 +211,8 @@
         gap: var(--app-space-1-5);
     }
 
-    .event-card-meta-separator {
-        font-size: inherit;
-    }
-
     .event-card-countdown {
         gap: var(--app-space-1);
-    }
-
-    .event-countdown-part {
-        gap: var(--app-space-0-5);
-    }
-
-    .event-card-actions {
-        width: 100%;
-        gap: var(--app-content-gap-tight);
-        padding-inline: var(--app-content-gap);
-    }
-
-    .event-card-action {
-        flex: 1 1 auto;
-        width: auto;
-        max-width: none;
     }
 }
 
