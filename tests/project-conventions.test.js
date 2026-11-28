@@ -7,10 +7,12 @@ import test from "node:test";
 const projectRoot = fileURLToPath(new URL("../", import.meta.url));
 
 function collectFiles(directory) {
-    return readdirSync(join(projectRoot, directory), { withFileTypes: true }).flatMap((entry) => {
-        const path = join(directory, entry.name);
-        return entry.isDirectory() ? collectFiles(path) : [path];
-    });
+    return readdirSync(join(projectRoot, directory), { withFileTypes: true }).flatMap(
+        (entry) => {
+            const path = join(directory, entry.name);
+            return entry.isDirectory() ? collectFiles(path) : [path];
+        },
+    );
 }
 
 test("local JavaScript and CSS assets rely on Vite fingerprinting", () => {
