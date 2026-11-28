@@ -7,7 +7,7 @@ const serversCss = readFileSync(new URL("../css/servers.css", import.meta.url), 
 
 function readRule(source, selector) {
     const escaped = selector.replace(/[.*+?^$()|[\]\\]/g, "\\$&");
-    const match = source.match(new RegExp("^" + escaped + "\\s*\\{([^}]*)\\}", "m"));
+    const match = source.match(new RegExp("^[ \\t]*" + escaped + "\\s*\\{([^}]*)\\}", "m"));
 
     assert.ok(match, "expected CSS rule: " + selector);
     return match[1];
@@ -15,7 +15,7 @@ function readRule(source, selector) {
 
 function countRules(source, selector) {
     const escaped = selector.replace(/[.*+?^$()|[\]\\]/g, "\\$&");
-    return Array.from(source.matchAll(new RegExp("^" + escaped + "\\s*\\{", "gm"))).length;
+    return Array.from(source.matchAll(new RegExp("^[ \\t]*" + escaped + "\\s*\\{", "gm"))).length;
 }
 
 test("server detail badges use one complete descendant rule", () => {
