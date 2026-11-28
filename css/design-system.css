@@ -157,12 +157,18 @@ body,
     white-space: nowrap;
 }
 
-/* The "soon" marker uses the same white accent treatment as an active-page badge. */
+/* The "soon" marker uses the same secondary treatment as an active-page badge. */
 .menu-item-badge--accent {
     background: var(--app-secondary);
     color: var(--app-on-secondary);
     border: 0;
     box-shadow: none;
+}
+
+/* Action links can use the same color pair as a primary button. */
+.menu-item-badge--primary {
+    background: var(--app-button-primary-background);
+    color: var(--app-button-primary-color);
 }
 
 /* Button geometry and semantic variants are defined once in css/components.css.

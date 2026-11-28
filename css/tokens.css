@@ -16,8 +16,9 @@
     --app-on-secondary: var(--app-black);
     --app-border: transparent;
 
-    /* Same subtle card outline in every section; the theme controls its contrast. */
-    --app-card-outline-width: 2px;
+    /* Shared thickness for visible card outlines and media rings. */
+    --app-white-outline-width: 4px;
+    --app-card-outline-width: var(--app-white-outline-width);
     --app-card-outline-color: var(--app-white);
     --app-card-outline: var(--app-card-outline-width) solid var(--app-card-outline-color);
     --app-placeholder: var(--app-gray);
@@ -52,7 +53,7 @@
     --app-friends-avatar-size: 56px;
     --app-profile-avatar-size: 112px;
     --app-notification-icon-size: 32px;
-    --app-media-ring-width: 4px;
+    --app-media-ring-width: var(--app-white-outline-width);
     --app-icon-size-small: 18px;
     --app-profile-avatar-size-mobile: 104px;
     --app-profile-cover-height: 190px;
