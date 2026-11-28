@@ -2,7 +2,11 @@
     import { computed, onBeforeUnmount, onMounted, ref } from "vue";
     import { fetchPublicProfile } from "../../js/api.js";
     import { getTelegramInitData } from "../../js/telegram.js";
-    import { getSafeProfileImageUrl } from "../../js/pages/profile-presentation.js";
+    import {
+        getProfileDisplayName,
+        getProfileUsername,
+        getSafeProfileImageUrl,
+    } from "../../js/pages/profile-presentation.js";
     import { getCurrentPage, getPublicUserId } from "../../js/navigation.js";
 
     const initData = getTelegramInitData();
@@ -16,17 +20,9 @@
 
     const avatarUrl = computed(() => getSafeProfileImageUrl(profile.value?.avatar_url));
     const bannerUrl = computed(() => getSafeProfileImageUrl(profile.value?.banner_url));
+    const displayName = computed(() => getProfileDisplayName(profile.value));
+    const username = computed(() => getProfileUsername(profile.value));
 
-    function getDisplayName() {
-        const value = profile.value?.display_name;
-        return typeof value === "string" && value.trim() ? value.trim() : "пользователь";
-    }
-
-    function getUsername() {
-        const value = profile.value?.username;
-        const username = typeof value === "string" ? value.trim().replace(/^@/, "") : "";
-        return username ? "@" + username : "тег не указан";
-    }
 
     async function loadProfile(publicId) {
         const currentRevision = ++requestRevision;
@@ -180,9 +176,9 @@
 
                         <div class="profile-details">
                             <div class="profile-name-row">
-                                <span class="profile-nickname">{{ getDisplayName() }}</span>
+                                <span class="profile-nickname">{{ displayName }}</span>
                             </div>
-                            <p class="profile-telegram-tag">{{ getUsername() }}</p>
+                            <p class="profile-telegram-tag">{{ username }}</p>
                         </div>
                     </article>
                 </div>
