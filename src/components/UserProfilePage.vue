@@ -23,7 +23,6 @@
     const displayName = computed(() => getProfileDisplayName(profile.value));
     const username = computed(() => getProfileUsername(profile.value));
 
-
     async function loadProfile(publicId) {
         const currentRevision = ++requestRevision;
         profile.value = null;
