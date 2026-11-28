@@ -85,6 +85,9 @@ export async function uploadProfileImage(initData, mediaType, blob) {
     if (!(blob instanceof Blob) || blob.size <= 0) {
         throw new Error("invalid_media_payload");
     }
+    if (blob.size > 5 * 1024 * 1024) {
+        throw new Error("image_too_large");
+    }
 
     const form = new FormData();
     form.set("init_data", initData);
@@ -103,7 +106,12 @@ export async function uploadProfileImage(initData, mediaType, blob) {
         "Split API returned an invalid media response.",
     );
 
-    if (!payload || !payload.user || !payload.user[mediaType + "_url"]) {
+    if (
+        !payload ||
+        !payload.user ||
+        typeof payload.user[mediaType + "_url"] !== "string" ||
+        !payload.user[mediaType + "_url"].trim()
+    ) {
         throw new Error("invalid_media_response");
     }
 
