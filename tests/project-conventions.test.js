@@ -103,7 +103,7 @@ test("nominations component does not expose an unused parent API", () => {
 test("design tokens load before component styles and the shared design layer loads last", () => {
     const html = readFileSync(join(projectRoot, "index.html"), "utf8");
     const stylesheets = Array.from(
-        html.matchAll(/<link\\s+rel="stylesheet"\\s+href="\\.\\/(css\\/[^"]+)"/g),
+        html.matchAll(/<link\s+rel="stylesheet"\s+href="\.\/(css\/[^"]+)"/g),
         (match) => match[1],
     );
 
@@ -124,7 +124,7 @@ test("design tokens load before component styles and the shared design layer loa
         const content = readFileSync(join(projectRoot, path), "utf8");
         assert.doesNotMatch(
             content,
-            /^\\s*--app-[\\w-]+\\s*:/m,
+            /^\s*--app-[\w-]+\s*:/m,
             path + " must consume app tokens, not redefine global tokens",
         );
     }
