@@ -1,0 +1,25 @@
+name: profile-servers-css-check
+
+on:
+  push:
+    branches:
+      - refactor/profile-servers-css-cleanup
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run format:check
+      - run: npm run check
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
