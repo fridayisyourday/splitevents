@@ -101,7 +101,10 @@ test("SQUASH masthead uses the shared hero role and its date remains small", () 
         squashCss,
         /\.squash-hero-title\s*\{[^}]*font-weight:\s*var\(--app-font-weight-bold\)/s,
     );
-    assert.match(squashCss, /\.squash-hero-title\.app-heading-hero\s*\{[^}]*line-height:\s*0?\.92/s);
+    assert.match(
+        squashCss,
+        /\.squash-hero-title\.app-heading-hero\s*\{[^}]*line-height:\s*0?\.92/s,
+    );
     assert.match(squashCss, /\.squash-hero-subtitle\s*\{[^}]*text-align:\s*left/s);
 });
 
