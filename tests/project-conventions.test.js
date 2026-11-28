@@ -7,12 +7,10 @@ import test from "node:test";
 const projectRoot = fileURLToPath(new URL("../", import.meta.url));
 
 function collectFiles(directory) {
-    return readdirSync(join(projectRoot, directory), { withFileTypes: true }).flatMap(
-        (entry) => {
-            const path = join(directory, entry.name);
-            return entry.isDirectory() ? collectFiles(path) : [path];
-        },
-    );
+    return readdirSync(join(projectRoot, directory), { withFileTypes: true }).flatMap((entry) => {
+        const path = join(directory, entry.name);
+        return entry.isDirectory() ? collectFiles(path) : [path];
+    });
 }
 
 test("local JavaScript and CSS assets rely on Vite fingerprinting", () => {
@@ -43,10 +41,7 @@ test("formatting and static analysis are enforced by the repository workflow", (
     const prettier = JSON.parse(readFileSync(join(projectRoot, ".prettierrc.json"), "utf8"));
     const eslint = readFileSync(join(projectRoot, "eslint.config.js"), "utf8");
     const stylelint = readFileSync(join(projectRoot, "stylelint.config.js"), "utf8");
-    const workflow = readFileSync(
-        join(projectRoot, ".github/workflows/quality.yml"),
-        "utf8",
-    );
+    const workflow = readFileSync(join(projectRoot, ".github/workflows/quality.yml"), "utf8");
 
     assert.equal(packageJson.scripts.format, "prettier --write .");
     assert.equal(packageJson.scripts["format:check"], "prettier --check .");
