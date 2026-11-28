@@ -7,10 +7,10 @@ function read(path) {
 }
 
 test("primary containers use the shared responsive inset token", () => {
-    const design = read("css/design-system.css");
-    assert.match(design, /--app-container-padding:\s*16px;/);
+    const tokens = read("css/tokens.css");
+    assert.match(tokens, /--app-container-padding:\s*16px;/);
     assert.match(
-        design,
+        tokens,
         /@media \(max-width: 640px\)[\s\S]*?:root\s*\{\s*--app-container-padding:\s*14px;/,
     );
 
@@ -63,14 +63,14 @@ test("all stylesheets are linked without manual cache keys", () => {
     const html = read("index.html");
     const stylesheets = html.split("\n").filter((line) => line.includes('<link rel="stylesheet"'));
 
-    assert.equal(stylesheets.length, 16);
+    assert.equal(stylesheets.length, 17);
     for (const stylesheet of stylesheets) {
         assert.ok(stylesheet.includes(".css"));
         assert.ok(!stylesheet.includes("?v="));
     }
 });
 test("all content gaps use the shared semantic spacing scale", () => {
-    const design = read("css/design-system.css");
+    const tokens = read("css/tokens.css");
     for (const [token, value] of [
         ["--app-content-gap-tight", "--app-space-1"],
         ["--app-content-gap", "--app-space-2"],
@@ -78,7 +78,7 @@ test("all content gaps use the shared semantic spacing scale", () => {
         ["--app-content-gap-group", "--app-space-4"],
         ["--app-container-gap", "--app-space-6"],
     ]) {
-        assert.match(design, new RegExp(token + ":\\s*var\\(" + value + "\\)"));
+        assert.match(tokens, new RegExp(token + ":\\s*var\\(" + value + "\\)"));
     }
 
     const sharedGaps = [
