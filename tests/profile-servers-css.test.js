@@ -110,7 +110,6 @@ test("profile breakpoints and reduced-motion upload timings remain explicit", ()
     assert.match(reducedMotion[1], /animation-duration: 1600ms/);
 });
 
-
 test("TECHNOCRACY modpack download uses the primary button color treatment", () => {
     assert.match(
         serversPage,
@@ -126,7 +125,13 @@ test("card outlines and profile avatar rings share the documented four-pixel wid
     assert.match(tokensCss, /--app-white-outline-width: 4px/);
     assert.match(tokensCss, /--app-card-outline-width: var\(--app-white-outline-width\)/);
     assert.match(tokensCss, /--app-media-ring-width: var\(--app-white-outline-width\)/);
-    assert.match(profileCss, /border: var\(--app-media-ring-width\) solid var\(--app-card-background\)/);
+    assert.match(
+        profileCss,
+        /border: var\(--app-media-ring-width\) solid var\(--app-card-background\)/,
+    );
     assert.match(serversCss, /border: var\(--app-card-outline\)/);
-    assert.match(designSystemDoc, /общего видимого контура карточки и кольца аватара — \*\*4 px\*\*/);
+    assert.match(
+        designSystemDoc,
+        /общего видимого контура карточки и кольца аватара — \*\*4 px\*\*/,
+    );
 });
