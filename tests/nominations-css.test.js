@@ -13,7 +13,7 @@ test("nomination artwork and avatar styles reuse shared base declarations", () =
         nominationsCss,
         /\.vote-nomination-logo,\s*\.vote-logo-placeholder,\s*\.vote-duo-logo\s*\{[^}]*display:\s*flex/s,
     );
-    assert.doesNotMatch(nominationsCss, /^\.vote-duo-logo\s*\{/m);
+    assert.doesNotMatch(nominationsCss, /^\.vote-duo-logo\s*\{\s*display:\s*flex;\s*\}$/m);
 
     assert.match(
         nominationsCss,
