@@ -59,13 +59,19 @@ test("mobile server rules contain only values that differ from their base rules"
 
     const content = readRule(mobile[1], ".server-card-content");
     assert.deepEqual(
-        content.split(";").map((value) => value.trim()).filter(Boolean),
+        content
+            .split(";")
+            .map((value) => value.trim())
+            .filter(Boolean),
         ["gap: 0"],
     );
 
     const details = readRule(mobile[1], ".server-card-details");
     assert.deepEqual(
-        details.split(";").map((value) => value.trim()).filter(Boolean),
+        details
+            .split(";")
+            .map((value) => value.trim())
+            .filter(Boolean),
         ["gap: var(--app-space-1-5)"],
     );
 
@@ -78,7 +84,10 @@ test("profile breakpoints and reduced-motion upload timings remain explicit", ()
     assert.match(mobile[1], /height: var\(--app-profile-cover-height-mobile\)/);
     assert.match(mobile[1], /left: 16px/);
     assert.match(mobile[1], /width: var\(--app-profile-avatar-size-mobile\)/);
-    assert.match(mobile[1], /padding: 60px var\(--app-container-padding\) var\(--app-container-padding\)/);
+    assert.match(
+        mobile[1],
+        /padding: 60px var\(--app-container-padding\) var\(--app-container-padding\)/,
+    );
 
     const reducedMotion = profileCss.match(
         /@media \(prefers-reduced-motion: reduce\) \{([\s\S]*?)\n\}/,
