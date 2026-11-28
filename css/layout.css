@@ -103,11 +103,6 @@
     margin-inline: auto;
 }
 
-.page-container--medium {
-    width: min(100%, var(--app-content-width-medium));
-    margin-inline: auto;
-}
-
 .page-container--reading {
     width: min(100%, var(--app-content-width-reading));
     margin-inline: auto;
@@ -128,10 +123,6 @@
 .page-grid > *,
 .section-page-content > * {
     min-width: 0;
-}
-
-.page-grid__full {
-    grid-column: 1 / -1;
 }
 
 @media (max-width: 1024px) {
