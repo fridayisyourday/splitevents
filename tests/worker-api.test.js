@@ -118,6 +118,42 @@ test("bounds /api/me request bodies even when Content-Length is absent", async (
     assert.deepEqual(await response.json(), { error: "request_too_large" });
 });
 
+test("requires an exact URL-encoded content type for authenticated directory requests", async () => {
+    const request = new Request("https://split-api.test/api/friends", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded-evil" },
+        body: "init_data=unused",
+    });
+
+    const response = await worker.fetch(request, {
+        BOT_TOKEN,
+        DB: {
+            prepare() {
+                throw new Error("Database must not be queried for an invalid content type.");
+            },
+        },
+    });
+
+    assert.equal(response.status, 400);
+    assert.deepEqual(await response.json(), { error: "invalid_request" });
+});
+
+test("bounds multipart media bodies by actual bytes before parsing form data", async () => {
+    const request = new Request("https://split-api.test/api/profile/media", {
+        method: "POST",
+        headers: { "Content-Type": "multipart/form-data; boundary=----test-boundary" },
+        body: new Uint8Array(6 * 1024 * 1024 + 1),
+    });
+
+    const response = await worker.fetch(request, {
+        BOT_TOKEN,
+        IMAGEKIT_PRIVATE_KEY: "test-private-key",
+    });
+
+    assert.equal(response.status, 413);
+    assert.deepEqual(await response.json(), { error: "image_too_large" });
+});
+
 test("uses signed Telegram identity for /api/me instead of client-supplied identity fields", async () => {
     const initData = await createInitData();
     const expectedProfile = {
