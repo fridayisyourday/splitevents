@@ -203,7 +203,9 @@
                                 />
                             </span>
                             <span class="friend-card-copy">
-                                <span class="friend-card-name">{{ getProfileDisplayName(user) }}</span>
+                                <span class="friend-card-name">{{
+                                    getProfileDisplayName(user)
+                                }}</span>
                                 <span class="friend-card-tag">{{ getProfileUsername(user) }}</span>
                             </span>
                         </button>
