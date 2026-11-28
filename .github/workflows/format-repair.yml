@@ -1,0 +1,29 @@
+name: format-repair
+
+on:
+  push:
+    branches:
+      - refactor/profile-servers-css-cleanup
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - run: npx prettier --write tests/profile-servers-css.test.js
+      - name: Commit formatted test
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/profile-servers-css.test.js
+          if ! git diff --cached --quiet; then
+            git commit -m "style: format profile and server CSS tests"
+            git push
+          fi
