@@ -4,6 +4,19 @@ import test from "node:test";
 
 const profileCss = readFileSync(new URL("../css/profile.css", import.meta.url), "utf8");
 const serversCss = readFileSync(new URL("../css/servers.css", import.meta.url), "utf8");
+const designSystemCss = readFileSync(
+    new URL("../css/design-system.css", import.meta.url),
+    "utf8",
+);
+const tokensCss = readFileSync(new URL("../css/tokens.css", import.meta.url), "utf8");
+const serversPage = readFileSync(
+    new URL("../src/components/ServersPage.vue", import.meta.url),
+    "utf8",
+);
+const designSystemDoc = readFileSync(
+    new URL("../docs/design-system.md", import.meta.url),
+    "utf8",
+);
 
 function readRule(source, selector) {
     const escaped = selector.replace(/[.*+?^$()|[\]\\]/g, "\\$&");
@@ -95,4 +108,25 @@ test("profile breakpoints and reduced-motion upload timings remain explicit", ()
     assert.ok(reducedMotion);
     assert.match(reducedMotion[1], /transition-duration: 80ms/);
     assert.match(reducedMotion[1], /animation-duration: 1600ms/);
+});
+
+
+test("TECHNOCRACY modpack download uses the primary button color treatment", () => {
+    assert.match(
+        serversPage,
+        /class="menu-item-badge menu-item-badge--primary"\s*>загрузить/,
+    );
+
+    const primaryBadge = readRule(designSystemCss, ".menu-item-badge--primary");
+    assert.ok(primaryBadge.includes("background: var(--app-button-primary-background)"));
+    assert.ok(primaryBadge.includes("color: var(--app-button-primary-color)"));
+});
+
+test("card outlines and profile avatar rings share the documented four-pixel width", () => {
+    assert.match(tokensCss, /--app-white-outline-width: 4px/);
+    assert.match(tokensCss, /--app-card-outline-width: var\(--app-white-outline-width\)/);
+    assert.match(tokensCss, /--app-media-ring-width: var\(--app-white-outline-width\)/);
+    assert.match(profileCss, /border: var\(--app-media-ring-width\) solid var\(--app-card-background\)/);
+    assert.match(serversCss, /border: var\(--app-card-outline\)/);
+    assert.match(designSystemDoc, /общего видимого контура карточки и кольца аватара — \*\*4 px\*\*/);
 });
