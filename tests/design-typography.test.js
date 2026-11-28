@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { APP_EVENTS } from "../js/app-events.js";
 
 function readProjectFile(path) {
     return readFileSync(new URL("../" + path, import.meta.url), "utf8");
@@ -305,11 +306,11 @@ test("font weights use regular, medium and bold semantic tokens", () => {
 test("server page resets expanded gallery state whenever navigation leaves it", () => {
     assert.match(
         serverPage,
-        /window\.addEventListener\("splitevents:menu-page", handleMenuPageChange\)/,
+        /window\.addEventListener\(APP_EVENTS.menuPage, handleMenuPageChange\)/,
     );
     assert.match(
         serverPage,
-        /window\.removeEventListener\("splitevents:menu-page", handleMenuPageChange\)/,
+        /window\.removeEventListener\(APP_EVENTS.menuPage, handleMenuPageChange\)/,
     );
     assert.match(
         serverPage,
