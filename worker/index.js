@@ -30,10 +30,7 @@ const MAX_API_REQUEST_BYTES = 32 * 1024;
 const MAX_PROFILE_MEDIA_REQUEST_BYTES = 6 * 1024 * 1024;
 
 function getContentType(request) {
-    return (request.headers.get("Content-Type") || "")
-        .split(";", 1)[0]
-        .trim()
-        .toLowerCase();
+    return (request.headers.get("Content-Type") || "").split(";", 1)[0].trim().toLowerCase();
 }
 
 async function readRequestBytes(request, maxBytes) {
@@ -327,9 +324,8 @@ async function uploadProfileMedia(request, env, origin) {
 
     const requestBody = await readRequestBytes(request, MAX_PROFILE_MEDIA_REQUEST_BYTES);
     if (!requestBody.ok) {
-        const error = requestBody.error === "request_too_large"
-            ? "image_too_large"
-            : "invalid_media_payload";
+        const error =
+            requestBody.error === "request_too_large" ? "image_too_large" : "invalid_media_payload";
         return json({ error }, requestBody.status, origin);
     }
 
@@ -480,13 +476,14 @@ async function uploadProfileMedia(request, env, origin) {
     // delete the ImageKit asset now referenced by the user's profile.
     let user = { [urlColumn]: uploaded.url };
     try {
-        user = (await env.DB.prepare(
-            "SELECT telegram_id, username, first_name, last_name, display_name, " +
-                "bio, avatar_url, banner_url, is_public, created_at " +
-                "FROM users WHERE telegram_id=?",
-        )
-            .bind(telegramId)
-            .first()) || user;
+        user =
+            (await env.DB.prepare(
+                "SELECT telegram_id, username, first_name, last_name, display_name, " +
+                    "bio, avatar_url, banner_url, is_public, created_at " +
+                    "FROM users WHERE telegram_id=?",
+            )
+                .bind(telegramId)
+                .first()) || user;
     } catch (error) {
         console.error("Split API: profile read after media update failed", error?.name || "Error");
     }
@@ -644,11 +641,7 @@ export default {
             ) {
                 const requestBody = await readRequestText(request, MAX_API_REQUEST_BYTES);
                 if (!requestBody.ok) {
-                    return json(
-                        { error: requestBody.error },
-                        requestBody.status,
-                        requestOrigin,
-                    );
+                    return json({ error: requestBody.error }, requestBody.status, requestOrigin);
                 }
 
                 if (contentType === "application/x-www-form-urlencoded") {
@@ -664,7 +657,8 @@ export default {
                         return json({ error: "invalid_json" }, 400, requestOrigin);
                     }
                     initData =
-                        initData || (body && typeof body.init_data === "string" ? body.init_data : "");
+                        initData ||
+                        (body && typeof body.init_data === "string" ? body.init_data : "");
                 }
             }
 
@@ -756,6 +750,5 @@ export default {
         return json({ error: "not_found" }, 404, requestOrigin);
     },
 };
-
 
 export { verifyTelegramInitData };

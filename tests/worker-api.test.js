@@ -231,10 +231,9 @@ test("keeps an uploaded image when the profile response read fails after a succe
     form.set("media_type", "avatar");
     form.set(
         "file",
-        new Blob(
-            [new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0])],
-            { type: "image/png" },
-        ),
+        new Blob([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0])], {
+            type: "image/png",
+        }),
         "avatar.png",
     );
     const request = new Request("https://split-api.test/api/profile/media", {
@@ -247,10 +246,10 @@ test("keeps an uploaded image when the profile response read fails after a succe
     globalThis.fetch = async (url) => {
         externalRequests.push(String(url));
         if (String(url) === "https://upload.imagekit.io/api/v1/files/upload") {
-            return new Response(
-                JSON.stringify({ fileId: "imagekit-file-1", url: uploadedUrl }),
-                { status: 200, headers: { "Content-Type": "application/json" } },
-            );
+            return new Response(JSON.stringify({ fileId: "imagekit-file-1", url: uploadedUrl }), {
+                status: 200,
+                headers: { "Content-Type": "application/json" },
+            });
         }
         throw new Error("Unexpected external request: " + String(url));
     };
