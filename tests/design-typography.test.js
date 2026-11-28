@@ -7,6 +7,7 @@ function readProjectFile(path) {
 }
 
 const designCss = readProjectFile("css/design-system.css");
+const tokensCss = readProjectFile("css/tokens.css");
 const baseCss = readProjectFile("css/base.css");
 const designGuide = readProjectFile("docs/design-system.md");
 const eventCss = readProjectFile("css/events.css");
@@ -31,15 +32,15 @@ test("the seven typography roles remain constant across viewport widths", () => 
         baseCss,
         /html\s*\{[^}]*font-size:\s*16px;[^}]*-webkit-text-size-adjust:\s*100%;[^}]*text-size-adjust:\s*100%;/s,
     );
-    assert.match(designCss, /--app-font-size-small:\s*0\.75rem;/);
-    assert.match(designCss, /--app-font-size-normal:\s*1rem;/);
-    assert.match(designCss, /--app-font-size-control:\s*1rem;/);
-    assert.match(designCss, /--app-line-height-control:\s*1\.3/);
-    assert.match(designCss, /--app-font-size-control-compact:\s*0\.875rem;/);
-    assert.match(designCss, /--app-line-height-control-compact:\s*1\.25/);
-    assert.match(designCss, /--app-font-size-large:\s*1\.125rem;/);
-    assert.match(designCss, /--app-font-size-display:\s*1\.5rem;/);
-    assert.match(designCss, /--app-font-size-hero:\s*2\.4rem;/);
+    assert.match(tokensCss, /--app-font-size-small:\s*0\.75rem;/);
+    assert.match(tokensCss, /--app-font-size-normal:\s*1rem;/);
+    assert.match(tokensCss, /--app-font-size-control:\s*1rem;/);
+    assert.match(tokensCss, /--app-line-height-control:\s*1\.3/);
+    assert.match(tokensCss, /--app-font-size-control-compact:\s*0\.875rem;/);
+    assert.match(tokensCss, /--app-line-height-control-compact:\s*1\.25/);
+    assert.match(tokensCss, /--app-font-size-large:\s*1\.125rem;/);
+    assert.match(tokensCss, /--app-font-size-display:\s*1\.5rem;/);
+    assert.match(tokensCss, /--app-font-size-hero:\s*2\.4rem;/);
     assert.match(
         designCss,
         /\.app-heading-hero\s*\{[^}]*font-size:\s*var\(--app-font-size-hero\)/s,
@@ -251,11 +252,12 @@ test("large and display roles stay bold across primary interface components", ()
         componentsCss,
         /\.ui-button\s*\{[^}]*font-weight:\s*var\(--app-button-font-weight\)/s,
     );
-    assert.match(designCss, /--app-button-font-weight:\s*var\(--app-font-weight-bold\)/);
+    assert.match(tokensCss, /--app-button-font-weight:\s*var\(--app-font-weight-bold\)/);
 });
 
 test("all CSS font sizes use one of the six semantic tokens", () => {
     const stylesheets = [
+        "css/tokens.css",
         "css/base.css",
         "css/components.css",
         "css/design-system.css",
@@ -293,11 +295,11 @@ test("all CSS font sizes use one of the six semantic tokens", () => {
 });
 
 test("font weights use regular, medium and bold semantic tokens", () => {
-    assert.match(designCss, /--app-font-weight-regular:\s*400/);
-    assert.match(designCss, /--app-font-weight-medium:\s*500/);
-    assert.match(designCss, /--app-font-weight-bold:\s*700/);
-    assert.doesNotMatch(designCss, /--app-font-weight-(?:semibold|display|subtle|normal)\b/);
-    assert.doesNotMatch(designCss, /font-weight:\s*(?:600|700|800|900|950)\b/);
+    assert.match(tokensCss, /--app-font-weight-regular:\s*400/);
+    assert.match(tokensCss, /--app-font-weight-medium:\s*500/);
+    assert.match(tokensCss, /--app-font-weight-bold:\s*700/);
+    assert.doesNotMatch(tokensCss, /--app-font-weight-(?:semibold|display|subtle|normal)\b/);
+    assert.doesNotMatch(designCss + tokensCss, /font-weight:\s*(?:600|700|800|900|950)\b/);
 });
 
 test("server page resets expanded gallery state whenever navigation leaves it", () => {

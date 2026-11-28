@@ -7,6 +7,7 @@ function read(path) {
 }
 
 const design = read("css/design-system.css");
+const tokens = read("css/tokens.css");
 const components = read("css/components.css");
 const friends = read("css/friends.css");
 const menu = read("css/menu.css");
@@ -14,9 +15,9 @@ const profile = read("css/profile.css");
 const servers = read("css/servers.css");
 
 test("all buttons and server action links use one transition contract", () => {
-    assert.match(design, /--app-button-transition:[^;]*var\(--app-duration-fast\)/);
-    assert.match(design, /--app-button-hover-brightness:\s*0\.96/);
-    assert.match(design, /--app-button-pressed-scale:\s*0\.97/);
+    assert.match(tokens, /--app-button-transition:[^;]*var\(--app-duration-fast\)/);
+    assert.match(tokens, /--app-button-hover-brightness:\s*0\.96/);
+    assert.match(tokens, /--app-button-pressed-scale:\s*0\.97/);
     assert.match(
         design,
         /button:not\(\.menu-backdrop\),\s*a\.server-details-download\s*\{\s*transition:\s*var\(--app-button-transition\);/s,
