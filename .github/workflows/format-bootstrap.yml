@@ -24,6 +24,9 @@ jobs:
       - name: Install formatter and lint dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Apply safe JavaScript and Vue fixes
+        run: npx eslint . --fix
+
       - name: Format tracked project files
         run: npm run format
 
