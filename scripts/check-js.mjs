@@ -30,7 +30,7 @@ files.sort();
 let failed = false;
 for (const file of files) {
     const result = spawnSync(process.execPath, ["--check", file], {
-        stdio: "inherit"
+        stdio: "inherit",
     });
 
     if (result.error) {

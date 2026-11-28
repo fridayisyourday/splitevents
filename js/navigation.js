@@ -6,14 +6,12 @@ export const VALID_PAGES = Object.freeze([
     "users",
     "events",
     "servers",
-    "nominations"
+    "nominations",
 ]);
 
 const validPageSet = new Set(VALID_PAGES);
 
-export function getCurrentPage(hash = (
-    typeof window === "undefined" ? "" : window.location.hash
-)) {
+export function getCurrentPage(hash = typeof window === "undefined" ? "" : window.location.hash) {
     const value = typeof hash === "string" ? hash : "";
     const withoutHash = value.startsWith("#") ? value.slice(1) : value;
     const page = withoutHash.split("?")[0].split("/").filter(Boolean)[0] || "home";
@@ -21,9 +19,7 @@ export function getCurrentPage(hash = (
     return validPageSet.has(page) ? page : "home";
 }
 
-export function getPublicUserId(hash = (
-    typeof window === "undefined" ? "" : window.location.hash
-)) {
+export function getPublicUserId(hash = typeof window === "undefined" ? "" : window.location.hash) {
     if (typeof hash !== "string") return "";
     const match = hash.match(/^#\/users\/([0-9a-f]{32})(?:[/?]|$)/i);
     return match ? match[1] : "";

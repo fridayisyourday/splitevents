@@ -6,6 +6,6 @@ export function getCountdownParts(targetTime, nowTime = Date.now()) {
         days: Math.floor(totalMinutes / 1440),
         hours: Math.floor((totalMinutes % 1440) / 60),
         minutes: totalMinutes % 60,
-        finished: remaining === 0
+        finished: remaining === 0,
     };
 }

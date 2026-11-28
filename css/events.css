@@ -236,7 +236,6 @@
         width: auto;
         max-width: none;
     }
-
 }
 
 @media (max-width: 380px) {
@@ -251,9 +250,7 @@
     .event-card-countdown {
         gap: var(--app-space-0-5);
     }
-
 }
-
 
 /* The hidden-events control sits centered after the cards or empty state. */
 .events-page-footer {
@@ -267,7 +264,6 @@
     width: 18px;
     height: 18px;
 }
-
 
 /* Event-card descriptions wrap naturally on compact Telegram viewports. */
 @media (max-width: 760px) {

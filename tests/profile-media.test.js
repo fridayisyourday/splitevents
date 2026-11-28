@@ -9,7 +9,7 @@ import {
     getEventCoverUrl,
     getNomineeAvatarUrl,
     getServerBannerUrl,
-    getServerGalleryImageUrl
+    getServerGalleryImageUrl,
 } from "../js/media.js";
 import { getSafeProfileImageUrl } from "../js/pages/profile-presentation.js";
 
@@ -22,7 +22,7 @@ test("uses one configured ImageKit endpoint and library root for all media", () 
         profile: "profile",
         servers: "servers",
         events: "events",
-        nominees: "nominees"
+        nominees: "nominees",
     });
 });
 
@@ -39,19 +39,19 @@ test("accepts ImageKit Upload API URLs for profile avatar and banner", () => {
 test("builds stable URLs for events, nominees, server banners and gallery images", () => {
     assert.equal(
         getEventCoverUrl("squash-award-2026"),
-        IMAGEKIT_BASE + "/events/squash-award-2026/cover.webp"
+        IMAGEKIT_BASE + "/events/squash-award-2026/cover.webp",
     );
     assert.equal(
         getNomineeAvatarUrl("fridayisyourday"),
-        IMAGEKIT_BASE + "/nominees/fridayisyourday.webp"
+        IMAGEKIT_BASE + "/nominees/fridayisyourday.webp",
     );
     assert.equal(
         getServerBannerUrl("technocracy"),
-        IMAGEKIT_BASE + "/servers/technocracy/banner.webp"
+        IMAGEKIT_BASE + "/servers/technocracy/banner.webp",
     );
     assert.equal(
         getServerGalleryImageUrl("technocracy", "gallery-01.webp"),
-        IMAGEKIT_BASE + "/servers/technocracy/gallery-01.webp"
+        IMAGEKIT_BASE + "/servers/technocracy/gallery-01.webp",
     );
 });
 
@@ -65,27 +65,29 @@ test("validates every managed media folder through the same URL validator", () =
 test("rejects foreign endpoints, wrong roots, folders and protocols", () => {
     assert.equal(
         getSafeImageKitUrl("https://ik.imagekit.io/splitevents/splitevents/profile/avatar.webp"),
-        ""
+        "",
     );
     assert.equal(
-        getSafeImageKitUrl("https://ik.imagekit.io/another-endpoint/splitevents/profile/avatar.webp"),
-        ""
+        getSafeImageKitUrl(
+            "https://ik.imagekit.io/another-endpoint/splitevents/profile/avatar.webp",
+        ),
+        "",
     );
     assert.equal(
         getSafeImageKitUrl("https://ik.imagekit.io/firdayywh/other-root/profile/avatar.webp"),
-        ""
+        "",
     );
     assert.equal(
         getSafeImageKitUrl("https://ik.imagekit.io/firdayywh/splitevents/unknown/avatar.webp"),
-        ""
+        "",
     );
     assert.equal(
         getSafeImageKitUrl("http://ik.imagekit.io/firdayywh/splitevents/profile/avatar.webp"),
-        ""
+        "",
     );
     assert.equal(
         getSafeImageKitUrl("https://example.com/firdayywh/splitevents/profile/avatar.webp"),
-        ""
+        "",
     );
 });
 
@@ -99,8 +101,5 @@ test("rejects malformed, missing, and unsafe asset paths", () => {
     assert.equal(getSafeImageKitUrl(null), "");
     assert.equal(getSafeImageKitUrl(undefined), "");
     assert.equal(getSafeProfileImageUrl("not a URL"), "");
-    assert.equal(
-        getSafeImageKitUrl(IMAGEKIT_BASE + "/profile/%2e%2e/avatar.webp"),
-        ""
-    );
+    assert.equal(getSafeImageKitUrl(IMAGEKIT_BASE + "/profile/%2e%2e/avatar.webp"), "");
 });

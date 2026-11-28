@@ -11,9 +11,10 @@ async function readJsonResponse(response, invalidResponseMessage) {
     }
 
     if (!response.ok) {
-        const reason = payload && (payload.reason || payload.error)
-            ? (payload.reason || payload.error)
-            : "HTTP " + response.status;
+        const reason =
+            payload && (payload.reason || payload.error)
+                ? payload.reason || payload.error
+                : "HTTP " + response.status;
         throw new Error(reason);
     }
 
@@ -37,13 +38,10 @@ async function requestMyProfile(initData, body = null) {
         method: "POST",
         body: form,
         credentials: "omit",
-        cache: "no-store"
+        cache: "no-store",
     });
 
-    const payload = await readJsonResponse(
-        response,
-        "Split API returned an invalid response."
-    );
+    const payload = await readJsonResponse(response, "Split API returned an invalid response.");
 
     if (!payload || !payload.user || !payload.user.telegram_id) {
         throw new Error("Split API did not return a verified user.");
@@ -73,10 +71,9 @@ export async function updateTelegramDisplayName(initData, displayName) {
     }
 
     return requestMyProfile(initData, {
-        display_name: displayName.trim()
+        display_name: displayName.trim(),
     });
 }
-
 
 export async function uploadProfileImage(initData, mediaType, blob) {
     if (typeof initData !== "string" || !initData.trim()) {
@@ -98,12 +95,12 @@ export async function uploadProfileImage(initData, mediaType, blob) {
         method: "POST",
         body: form,
         credentials: "omit",
-        cache: "no-store"
+        cache: "no-store",
     });
 
     const payload = await readJsonResponse(
         response,
-        "Split API returned an invalid media response."
+        "Split API returned an invalid media response.",
     );
 
     if (!payload || !payload.user || !payload.user[mediaType + "_url"]) {
@@ -112,7 +109,6 @@ export async function uploadProfileImage(initData, mediaType, blob) {
 
     return payload.user;
 }
-
 
 async function requestDirectoryData(path, initData, fields = {}) {
     if (typeof initData !== "string" || !initData.trim()) {
@@ -130,7 +126,7 @@ async function requestDirectoryData(path, initData, fields = {}) {
         method: "POST",
         body: form,
         credentials: "omit",
-        cache: "no-store"
+        cache: "no-store",
     });
 
     return readJsonResponse(response, "invalid_server_response");
@@ -151,7 +147,7 @@ export async function fetchPublicProfile(initData, publicId) {
     }
 
     const payload = await requestDirectoryData("/api/user", initData, {
-        public_id: publicId
+        public_id: publicId,
     });
 
     if (!payload || !payload.user || payload.user.public_id !== publicId) {

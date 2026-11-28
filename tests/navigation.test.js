@@ -1,11 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {
-    getCurrentPage,
-    getPageHash,
-    getPublicUserId,
-    VALID_PAGES
-} from "../js/navigation.js";
+import { getCurrentPage, getPageHash, getPublicUserId, VALID_PAGES } from "../js/navigation.js";
 
 test("all application routes are recognized", () => {
     for (const page of VALID_PAGES) {

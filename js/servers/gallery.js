@@ -9,11 +9,7 @@ export function getServerGallerySlides(images) {
     if (count === 0) return [];
     if (count === 1) return [0];
 
-    return [
-        count - 1,
-        ...Array.from({ length: count }, (_, index) => index),
-        0
-    ];
+    return [count - 1, ...Array.from({ length: count }, (_, index) => index), 0];
 }
 
 export function getInitialServerGalleryPosition(images) {
@@ -26,7 +22,7 @@ export function getServerGalleryLayout(images, position) {
         return {
             trackWidth: "100%",
             slideBasis: "100%",
-            transform: "translateX(0%)"
+            transform: "translateX(0%)",
         };
     }
 
@@ -34,7 +30,7 @@ export function getServerGalleryLayout(images, position) {
     return {
         trackWidth: `${slideCount * 100}%`,
         slideBasis: `${slideBasis}%`,
-        transform: `translateX(-${position * slideBasis}%)`
+        transform: `translateX(-${position * slideBasis}%)`,
     };
 }
 
@@ -52,9 +48,7 @@ export function getNextServerGalleryPosition(position, direction, images, reduce
     if (count < 2 || step === 0) return position;
 
     const nextPosition = position + step;
-    return reduceMotion
-        ? normalizeServerGalleryPosition(nextPosition, images)
-        : nextPosition;
+    return reduceMotion ? normalizeServerGalleryPosition(nextPosition, images) : nextPosition;
 }
 
 export function isServerGalleryClonePosition(position, images) {

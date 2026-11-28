@@ -19,8 +19,13 @@
     width: 100%;
     min-height: var(--app-header-height);
     padding-top: calc(
-        max(var(--app-space-2), env(safe-area-inset-top, var(--app-space-0)), var(--tg-safe-area-inset-top, var(--app-space-0)), var(--app-safe-top, var(--app-space-0)))
-        + var(--tg-content-safe-area-inset-top, var(--app-content-safe-top, var(--app-space-0)))
+        max(
+                var(--app-space-2),
+                env(safe-area-inset-top, var(--app-space-0)),
+                var(--tg-safe-area-inset-top, var(--app-space-0)),
+                var(--app-safe-top, var(--app-space-0))
+            ) +
+            var(--tg-content-safe-area-inset-top, var(--app-content-safe-top, var(--app-space-0)))
     );
     padding-right: max(
         var(--app-space-4),
@@ -71,8 +76,16 @@
     min-width: 0;
     min-height: 2px;
     padding-bottom: calc(
-        max(var(--app-space-4), env(safe-area-inset-bottom, var(--app-space-0)), var(--tg-safe-area-inset-bottom, var(--app-space-0)), var(--app-safe-bottom, var(--app-space-0)))
-        + var(--tg-content-safe-area-inset-bottom, var(--app-content-safe-bottom, var(--app-space-0)))
+        max(
+                var(--app-space-4),
+                env(safe-area-inset-bottom, var(--app-space-0)),
+                var(--tg-safe-area-inset-bottom, var(--app-space-0)),
+                var(--app-safe-bottom, var(--app-space-0))
+            ) +
+            var(
+                --tg-content-safe-area-inset-bottom,
+                var(--app-content-safe-bottom, var(--app-space-0))
+            )
     );
     background: var(--app-background);
 }
@@ -82,7 +95,6 @@
     min-width: 0;
     min-height: 2px;
 }
-
 
 /* Shared content containers and responsive column grid. */
 .page-container {

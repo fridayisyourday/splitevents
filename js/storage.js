@@ -88,44 +88,50 @@ function openDatabase() {
 }
 
 export function readImage(key) {
-    return openDatabase().then((database) => new Promise((resolve, reject) => {
-        let transaction;
+    return openDatabase().then(
+        (database) =>
+            new Promise((resolve, reject) => {
+                let transaction;
 
-        try {
-            transaction = database.transaction(storeName, "readonly");
-        } catch (error) {
-            reject(error);
-            return;
-        }
+                try {
+                    transaction = database.transaction(storeName, "readonly");
+                } catch (error) {
+                    reject(error);
+                    return;
+                }
 
-        const request = transaction.objectStore(storeName).get(key);
-        request.onsuccess = () => resolve(request.result || null);
-        request.onerror = () => {
-            reject(request.error || new Error("Image read failed"));
-        };
-    }));
+                const request = transaction.objectStore(storeName).get(key);
+                request.onsuccess = () => resolve(request.result || null);
+                request.onerror = () => {
+                    reject(request.error || new Error("Image read failed"));
+                };
+            }),
+    );
 }
 
 export function writeImage(key, blob) {
-    return openDatabase().then((database) => new Promise((resolve, reject) => {
-        let transaction;
+    return openDatabase().then(
+        (database) =>
+            new Promise((resolve, reject) => {
+                let transaction;
 
-        try {
-            transaction = database.transaction(storeName, "readwrite");
-        } catch (error) {
-            reject(error);
-            return;
-        }
+                try {
+                    transaction = database.transaction(storeName, "readwrite");
+                } catch (error) {
+                    reject(error);
+                    return;
+                }
 
-        transaction.objectStore(storeName).put(blob, key);
-        transaction.oncomplete = () => resolve(true);
-        transaction.onerror = () => {
-            reject(transaction.error || new Error("Image save failed"));
-        };
-        transaction.onabort = () => {
-            reject(transaction.error || new Error("Image save aborted"));
-        };
-    }));
+                transaction.objectStore(storeName).put(blob, key);
+                transaction.oncomplete = () => resolve(true);
+                transaction.onerror = () => {
+                    reject(transaction.error || new Error("Image save failed"));
+                };
+                transaction.onabort = () => {
+                    reject(transaction.error || new Error("Image save aborted"));
+                };
+            }),
+    );
 }
 
 export function optimizeImage(file, maxDimension) {
@@ -150,10 +156,7 @@ export function optimizeImage(file, maxDimension) {
                     throw new Error("Invalid image dimensions");
                 }
 
-                const scale = Math.min(
-                    1,
-                    maxDimension / Math.max(width, height)
-                );
+                const scale = Math.min(1, maxDimension / Math.max(width, height));
 
                 const canvas = document.createElement("canvas");
                 canvas.width = Math.max(1, Math.round(width * scale));
@@ -165,10 +168,14 @@ export function optimizeImage(file, maxDimension) {
                 }
 
                 context.drawImage(image, 0, 0, canvas.width, canvas.height);
-                canvas.toBlob((blob) => {
-                    if (blob) resolve(blob);
-                    else reject(new Error("Image conversion failed"));
-                }, "image/jpeg", 0.86);
+                canvas.toBlob(
+                    (blob) => {
+                        if (blob) resolve(blob);
+                        else reject(new Error("Image conversion failed"));
+                    },
+                    "image/jpeg",
+                    0.86,
+                );
             } catch (error) {
                 reject(error);
             } finally {

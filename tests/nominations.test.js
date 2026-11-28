@@ -22,20 +22,25 @@ test("vamorii is available in the female pool and is nominated in CREATOR", () =
 
     const publishedNomineeIds = NOMINATION_DEFINITIONS.flatMap((nomination) => [
         ...(nomination.nomineeIds || []),
-        ...(nomination.duoPairs || []).flatMap((pair) => [pair.firstId, pair.secondId])
+        ...(nomination.duoPairs || []).flatMap((pair) => [pair.firstId, pair.secondId]),
     ]);
     assert.equal(publishedNomineeIds.includes("vamorii"), true);
-    assert.deepEqual(NOMINATION_DEFINITIONS.find((item) => item.id === "creator")?.nomineeIds.includes("vamorii"), true);
+    assert.deepEqual(
+        NOMINATION_DEFINITIONS.find((item) => item.id === "creator")?.nomineeIds.includes(
+            "vamorii",
+        ),
+        true,
+    );
 });
 
 test("featured SQUASH nominations use their updated titles", () => {
     assert.equal(
         NOMINATION_DEFINITIONS.find((item) => item.id === "pumpkin-king")?.title,
-        "PUMPKING"
+        "PUMPKING",
     );
     assert.equal(
         NOMINATION_DEFINITIONS.find((item) => item.id === "pumpkin-queen")?.title,
-        "PUMPQUEEN"
+        "PUMPQUEEN",
     );
 });
 
@@ -48,7 +53,7 @@ test("the eight new nominations are included in the wheel with their intended no
         gnil: ["burgomister", "dlv1190", "fridayisyourday", "otorgy", "tr1ckl"],
         mit: ["burgomister-dacha", "isada-birthday", "kemerovo-dumplings", "loft", "halloween"],
         mem: ["ip-picked", "a-vy-verite", "metaverse", "slenderman-mansion", "tadc-voiceover"],
-        mog: ["cyathere", "dlv1190", "holydark"]
+        mog: ["cyathere", "dlv1190", "holydark"],
     };
 
     for (const [id, nomineeIds] of Object.entries(expected)) {
@@ -58,9 +63,12 @@ test("the eight new nominations are included in the wheel with their intended no
         assert.equal(nomination.type, ["mit", "mem"].includes(id) ? "image" : "individual");
         assert.equal(nomination.gender, ["mit", "mem"].includes(id) ? "I" : undefined);
         assert.deepEqual(
-            nomination.nomineeIds.map((nomineeId) => nomineeById.get(nomineeId)).sort(compareNames).map((person) => person.id),
+            nomination.nomineeIds
+                .map((nomineeId) => nomineeById.get(nomineeId))
+                .sort(compareNames)
+                .map((person) => person.id),
             nomineeIds,
-            id + " is alphabetically sorted"
+            id + " is alphabetically sorted",
         );
     }
 
@@ -78,7 +86,7 @@ test("new image nominees have square-image catalogue entries", () => {
         "a-vy-verite",
         "tadc-voiceover",
         "metaverse",
-        "ip-picked"
+        "ip-picked",
     ];
     for (const id of imageNomineeIds) {
         const nominee = nomineeById.get(id);
@@ -133,9 +141,19 @@ test("an invalid nominee ID cannot complete a nomination", () => {
 
 test("countdown splits time into days, hours, and minutes without seconds", () => {
     const target = 24 * 60 * 60 * 1000 + 2 * 60 * 60 * 1000 + 15 * 60 * 1000;
-    assert.deepEqual(getCountdownParts(target, 0), { days: 1, hours: 2, minutes: 15, finished: false });
+    assert.deepEqual(getCountdownParts(target, 0), {
+        days: 1,
+        hours: 2,
+        minutes: 15,
+        finished: false,
+    });
 });
 
 test("countdown clamps after the deadline", () => {
-    assert.deepEqual(getCountdownParts(100, 101), { days: 0, hours: 0, minutes: 0, finished: true });
+    assert.deepEqual(getCountdownParts(100, 101), {
+        days: 0,
+        hours: 0,
+        minutes: 0,
+        finished: true,
+    });
 });

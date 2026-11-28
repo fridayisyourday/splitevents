@@ -4,9 +4,11 @@ function dispatchNotification(type, message, detail = "") {
     if (!title || typeof window === "undefined") return false;
 
     const description = typeof detail === "string" ? detail.trim() : "";
-    window.dispatchEvent(new CustomEvent("splitevents:notification", {
-        detail: { type, message: title, detail: description }
-    }));
+    window.dispatchEvent(
+        new CustomEvent("splitevents:notification", {
+            detail: { type, message: title, detail: description },
+        }),
+    );
     return true;
 }
 

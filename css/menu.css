@@ -30,13 +30,29 @@
     width: min(var(--app-menu-panel-width), 86vw);
     max-width: 100%;
     padding-top: calc(
-        max(var(--app-space-4), env(safe-area-inset-top, var(--app-space-0)), var(--tg-safe-area-inset-top, var(--app-space-0)), var(--app-safe-top, var(--app-space-0)))
-        + var(--tg-content-safe-area-inset-top, var(--app-content-safe-top, var(--app-space-0)))
+        max(
+                var(--app-space-4),
+                env(safe-area-inset-top, var(--app-space-0)),
+                var(--tg-safe-area-inset-top, var(--app-space-0)),
+                var(--app-safe-top, var(--app-space-0))
+            ) +
+            var(--tg-content-safe-area-inset-top, var(--app-content-safe-top, var(--app-space-0)))
     );
-    padding-right: max(var(--app-container-padding), env(safe-area-inset-right, var(--app-space-0)));
+    padding-right: max(
+        var(--app-container-padding),
+        env(safe-area-inset-right, var(--app-space-0))
+    );
     padding-bottom: calc(
-        max(var(--app-space-4), env(safe-area-inset-bottom, var(--app-space-0)), var(--tg-safe-area-inset-bottom, var(--app-space-0)), var(--app-safe-bottom, var(--app-space-0)))
-        + var(--tg-content-safe-area-inset-bottom, var(--app-content-safe-bottom, var(--app-space-0)))
+        max(
+                var(--app-space-4),
+                env(safe-area-inset-bottom, var(--app-space-0)),
+                var(--tg-safe-area-inset-bottom, var(--app-space-0)),
+                var(--app-safe-bottom, var(--app-space-0))
+            ) +
+            var(
+                --tg-content-safe-area-inset-bottom,
+                var(--app-content-safe-bottom, var(--app-space-0))
+            )
     );
     padding-left: max(var(--app-container-padding), env(safe-area-inset-left, var(--app-space-0)));
     overflow-y: auto;
@@ -149,7 +165,6 @@
     display: block;
 }
 
-
 body.menu-open {
     overflow: hidden;
     overscroll-behavior: none;
@@ -161,7 +176,6 @@ body.menu-open {
         transition-duration: 0.01ms;
     }
 }
-
 
 /* Theme switch sits beside the menu heading and follows the shared icon-button style. */
 .menu-panel-heading {

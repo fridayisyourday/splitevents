@@ -10,7 +10,7 @@ export function createNominationState() {
                 ? definition.duoPairs.map((pair) => ({ ...pair }))
                 : undefined,
             selectedId: null,
-            page: 0
+            page: 0,
         };
 
         if (definition.type === "individual") {

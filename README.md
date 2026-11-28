@@ -7,8 +7,8 @@ Telegram Mini App для совместных мероприятий, профи
 - Публикация: GitHub Pages через GitHub Actions; Vite собирает приложение в `dist/`.
 - Точка входа: `index.html` → `src/main.js` → `src/App.vue`.
 - Frontend: Vue 3 + Vite. Все страницы, шапка, навигация, карточки номинаций, карусель и окна выбора реализованы Vue-компонентами. Общие разбор и генерация hash-маршрутов находятся в `js/navigation.js`; каталог номинантов, состояние выбора и расчёт локального бюллетеня — в отдельных JS-модулях.
-- Для разработки: `npm install`, затем `npm run dev`; production-сборка — `npm run build`.
-- Единые правила форматирования и вкладов в проект — `CONTRIBUTING.md` и `.editorconfig`.
+- Для разработки: Node.js 24 LTS, `npm ci`, затем `npm run dev`; production-сборка — `npm run build`.
+- Единые правила форматирования и вклада в проект — `CONTRIBUTING.md`, `.editorconfig`, `.prettierrc.json`, `eslint.config.js` и `stylelint.config.js`.
 - Маршруты: `#/`, `#/profile`, `#/friends`, `#/users/<public_id>`, `#/events`, `#/servers`, `#/nominations?event=...`.
 - Backend: Cloudflare Worker (`worker/index.js`) + D1. Профиль пользователя, отображаемое имя, аватар и баннер синхронизируются с сервером после проверки Telegram `initData`.
 - Собственный аватар ImageKit имеет приоритет; до его загрузки используется фото Telegram, полученное из подписанного `initData`. Собственные аватары и баннеры профилей, обложки событий, изображения номинантов и изображения серверов хранятся в ImageKit Media Library; приватный ImageKit API key хранится только в секрете Worker. D1 хранит ссылки, file ID и случайный стабильный публичный ID для перехода к профилю.
@@ -22,9 +22,14 @@ Telegram Mini App для совместных мероприятий, профи
 ├── .github/
 │   └── workflows/quality.yml
 ├── .editorconfig
+├── .prettierrc.json
+├── .prettierignore
 ├── .gitattributes
 ├── .gitignore
+├── .nvmrc
 ├── CONTRIBUTING.md
+├── eslint.config.js
+├── stylelint.config.js
 ├── index.html
 ├── src/
 │   ├── main.js
@@ -115,6 +120,7 @@ Telegram Mini App для совместных мероприятий, профи
 │   │   └── squash-award-2026/README.md
 │   ├── icons/LICENSE.txt
 │   └── nominees/README.md
+├── package-lock.json
 ├── package.json
 └── vite.config.js
 ```
@@ -122,6 +128,8 @@ Telegram Mini App для совместных мероприятий, профи
 ## Стандарты оформления
 
 Единый обязательный источник правил интерфейса — [docs/design-system.md](docs/design-system.md). Перед любым изменением внешнего вида сверяйтесь с ним. Реализация общих визуальных токенов и базовых правил находится в `css/design-system.css`; локальные CSS-файлы отвечают только за композицию конкретных компонентов и не должны переопределять общие стандарты. `docs/design-review.md` хранит заметки аудита и проверок, но не заменяет основной стандарт.
+
+Код форматирует Prettier; JavaScript и Vue проверяет ESLint, CSS — Stylelint. SQL-миграции форматируются SQL-плагином Prettier под SQLite. Конфигурация находится в `.prettierrc.json`, `eslint.config.js` и `stylelint.config.js`.
 
 ## Где что менять
 
@@ -149,20 +157,19 @@ Telegram Mini App для совместных мероприятий, профи
 
 Локальные CSS- и JavaScript-файлы подключаются без ручных версий в query-параметрах. Vite формирует хешированные имена production-ресурсов, поэтому изменение файла автоматически меняет URL в сборке и сбрасывает старый кеш Telegram WebView. Не добавляйте `?v=...` к локальным импортам и ссылкам.
 
-Перед публикацией запускаются `npm run check`, `npm test` и `npm run build`. Первая команда проверяет синтаксис JavaScript-модулей, тесты проверяют маршруты, сроки событий и модель голосования, а сборка компилирует Vue-компоненты и формирует статический сайт в `dist/`. GitHub Actions выполняет все три проверки для pull request и публикует `dist/` в GitHub Pages после изменений в `main`.
+Перед публикацией запускаются `npm run format:check`, `npm run lint`, `npm run check`, `npm test` и `npm run build`. Проверка форматирования подтверждает единый стиль всех исходников; линтеры проверяют JavaScript, Vue и CSS; синтаксическая проверка, тесты и production-сборка контролируют работоспособность. GitHub Actions выполняет эти проверки для pull request и публикует `dist/` в GitHub Pages после изменений в `main`.
 
 Подробная карта модулей и границы ответственности описаны в [docs/architecture.md](docs/architecture.md). Обязательные правила форматирования и разработки находятся в [CONTRIBUTING.md](CONTRIBUTING.md) и `.editorconfig`. Визуальные правила и результаты аудита — в [docs/design-review.md](docs/design-review.md).
 
-
 ## Локальная разработка
 
-1. Установите Node.js 22.
-2. Выполните `npm install`.
+1. Установите Node.js 24 LTS (минимум 24.15.0; версия для менеджеров окружения указана в `.nvmrc`).
+2. Выполните `npm ci`, чтобы установить зависимости строго по `package-lock.json`.
 3. Запустите `npm run dev` и откройте адрес, который покажет Vite.
-4. Перед публикацией выполните `npm run check`, `npm test` и `npm run build`.
+4. Для автоматического форматирования запустите `npm run format`; для проверки без изменений — `npm run format:check`.
+5. Перед публикацией выполните `npm run lint`, `npm run check`, `npm test` и `npm run build`.
 
 GitHub Pages должен использовать источник **GitHub Actions** в Settings → Pages. Production-сборка публикуется из папки `dist/`. Все страницы, маршруты и уведомления управляются Vue-компонентами; старые DOM-контроллеры страниц и переходные HTML-фрагменты удалены.
-
 
 ## Изображения и ImageKit
 
