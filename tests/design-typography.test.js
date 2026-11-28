@@ -298,8 +298,8 @@ test("font weights use regular, medium and bold semantic tokens", () => {
     assert.match(tokensCss, /--app-font-weight-regular:\s*400/);
     assert.match(tokensCss, /--app-font-weight-medium:\s*500/);
     assert.match(tokensCss, /--app-font-weight-bold:\s*700/);
-    assert.doesNotMatch(designCss, /--app-font-weight-(?:semibold|display|subtle|normal)\b/);
-    assert.doesNotMatch(designCss, /font-weight:\s*(?:600|700|800|900|950)\b/);
+    assert.doesNotMatch(tokensCss, /--app-font-weight-(?:semibold|display|subtle|normal)\b/);
+    assert.doesNotMatch(designCss + tokensCss, /font-weight:\s*(?:600|700|800|900|950)\b/);
 });
 
 test("server page resets expanded gallery state whenever navigation leaves it", () => {
