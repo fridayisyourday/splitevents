@@ -26,6 +26,82 @@ function json(data, status = 200, origin = "") {
     });
 }
 
+const MAX_API_REQUEST_BYTES = 32 * 1024;
+const MAX_PROFILE_MEDIA_REQUEST_BYTES = 6 * 1024 * 1024;
+
+function getContentType(request) {
+    return (request.headers.get("Content-Type") || "")
+        .split(";", 1)[0]
+        .trim()
+        .toLowerCase();
+}
+
+async function readRequestBytes(request, maxBytes) {
+    const contentLengthHeader = request.headers.get("Content-Length");
+
+    if (contentLengthHeader !== null) {
+        const contentLength = Number(contentLengthHeader);
+        if (!Number.isSafeInteger(contentLength) || contentLength < 0) {
+            return { ok: false, error: "invalid_request", status: 400 };
+        }
+        if (contentLength > maxBytes) {
+            return { ok: false, error: "request_too_large", status: 413 };
+        }
+    }
+
+    if (!request.body) {
+        return { ok: true, bytes: new Uint8Array() };
+    }
+
+    const reader = request.body.getReader();
+    const chunks = [];
+    let totalBytes = 0;
+
+    try {
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+
+            totalBytes += value.byteLength;
+            if (totalBytes > maxBytes) {
+                try {
+                    await reader.cancel();
+                } catch {
+                    // The request is already being rejected; cancellation is best-effort.
+                }
+                return { ok: false, error: "request_too_large", status: 413 };
+            }
+
+            chunks.push(value);
+        }
+    } catch {
+        return { ok: false, error: "invalid_request", status: 400 };
+    }
+
+    const bytes = new Uint8Array(totalBytes);
+    let offset = 0;
+    for (const chunk of chunks) {
+        bytes.set(chunk, offset);
+        offset += chunk.byteLength;
+    }
+
+    return { ok: true, bytes };
+}
+
+async function readRequestText(request, maxBytes) {
+    const result = await readRequestBytes(request, maxBytes);
+    if (!result.ok) return result;
+
+    try {
+        return {
+            ok: true,
+            text: new TextDecoder("utf-8", { fatal: true }).decode(result.bytes),
+        };
+    } catch {
+        return { ok: false, error: "invalid_request", status: 400 };
+    }
+}
+
 let telegramBotProbe = { expiresAt: 0, result: null };
 
 async function inspectTelegramBotToken(botToken) {
@@ -147,22 +223,16 @@ async function authenticateUserForm(request, env) {
         return { error: "telegram_auth_not_configured", status: 503 };
     }
 
-    const contentType = request.headers.get("Content-Type") || "";
-    if (!contentType.includes("application/x-www-form-urlencoded")) {
+    if (getContentType(request) !== "application/x-www-form-urlencoded") {
         return { error: "invalid_request", status: 400 };
     }
 
-    const contentLength = Number(request.headers.get("Content-Length") || 0);
-    if (Number.isFinite(contentLength) && contentLength > 32 * 1024) {
-        return { error: "request_too_large", status: 413 };
+    const body = await readRequestText(request, MAX_API_REQUEST_BYTES);
+    if (!body.ok) {
+        return { error: body.error, status: body.status };
     }
 
-    let form;
-    try {
-        form = new URLSearchParams(await request.text());
-    } catch {
-        return { error: "invalid_request", status: 400 };
-    }
+    const form = new URLSearchParams(body.text);
 
     const initData = form.get("init_data") || "";
     if (!initData) {
@@ -244,11 +314,6 @@ async function deleteImageKitFile(privateKey, fileId) {
 }
 
 async function uploadProfileMedia(request, env, origin) {
-    const contentLength = Number(request.headers.get("Content-Length") || 0);
-    if (Number.isFinite(contentLength) && contentLength > 6 * 1024 * 1024) {
-        return json({ error: "image_too_large" }, 413, origin);
-    }
-
     if (!env.BOT_TOKEN) {
         return json({ error: "telegram_auth_not_configured" }, 503, origin);
     }
@@ -256,9 +321,26 @@ async function uploadProfileMedia(request, env, origin) {
         return json({ error: "media_storage_not_configured" }, 503, origin);
     }
 
+    if (getContentType(request) !== "multipart/form-data") {
+        return json({ error: "invalid_media_payload" }, 400, origin);
+    }
+
+    const requestBody = await readRequestBytes(request, MAX_PROFILE_MEDIA_REQUEST_BYTES);
+    if (!requestBody.ok) {
+        const error = requestBody.error === "request_too_large"
+            ? "image_too_large"
+            : "invalid_media_payload";
+        return json({ error }, requestBody.status, origin);
+    }
+
     let form;
     try {
-        form = await request.formData();
+        const mediaRequest = new Request(request.url, {
+            method: request.method,
+            headers: request.headers,
+            body: requestBody.bytes,
+        });
+        form = await mediaRequest.formData();
     } catch {
         return json({ error: "invalid_media_payload" }, 400, origin);
     }
@@ -384,30 +466,6 @@ async function uploadProfileMedia(request, env, origin) {
         )
             .bind(uploaded.url, uploaded.fileId, telegramId)
             .run();
-
-        const user = await env.DB.prepare(
-            "SELECT telegram_id, username, first_name, last_name, display_name, " +
-                "bio, avatar_url, banner_url, is_public, created_at " +
-                "FROM users WHERE telegram_id=?",
-        )
-            .bind(telegramId)
-            .first();
-
-        if (previous?.file_id && previous.file_id !== uploaded.fileId) {
-            try {
-                const deleted = await deleteImageKitFile(
-                    env.IMAGEKIT_PRIVATE_KEY,
-                    previous.file_id,
-                );
-                if (!deleted) {
-                    console.warn("Split API: previous ImageKit asset could not be deleted");
-                }
-            } catch {
-                console.warn("Split API: previous ImageKit asset cleanup failed");
-            }
-        }
-
-        return json({ user }, 200, origin);
     } catch (error) {
         console.error("Split API: profile media database update failed", error?.name || "Error");
         try {
@@ -417,6 +475,34 @@ async function uploadProfileMedia(request, env, origin) {
         }
         return json({ error: "database_unavailable" }, 503, origin);
     }
+
+    // The D1 update is committed at this point. A later read failure must not
+    // delete the ImageKit asset now referenced by the user's profile.
+    let user = { [urlColumn]: uploaded.url };
+    try {
+        user = (await env.DB.prepare(
+            "SELECT telegram_id, username, first_name, last_name, display_name, " +
+                "bio, avatar_url, banner_url, is_public, created_at " +
+                "FROM users WHERE telegram_id=?",
+        )
+            .bind(telegramId)
+            .first()) || user;
+    } catch (error) {
+        console.error("Split API: profile read after media update failed", error?.name || "Error");
+    }
+
+    if (previous?.file_id && previous.file_id !== uploaded.fileId) {
+        try {
+            const deleted = await deleteImageKitFile(env.IMAGEKIT_PRIVATE_KEY, previous.file_id);
+            if (!deleted) {
+                console.warn("Split API: previous ImageKit asset could not be deleted");
+            }
+        } catch {
+            console.warn("Split API: previous ImageKit asset cleanup failed");
+        }
+    }
+
+    return json({ user }, 200, origin);
 }
 
 export default {
@@ -548,24 +634,38 @@ export default {
                 return json({ error: "telegram_auth_not_configured" }, 503, requestOrigin);
             }
 
-            const contentType = request.headers.get("Content-Type") || "";
+            const contentType = getContentType(request);
             let initData = request.headers.get("X-Telegram-Init-Data") || "";
             let body = null;
 
-            if (contentType.includes("application/x-www-form-urlencoded")) {
-                const form = new URLSearchParams(await request.text());
-                initData = initData || form.get("init_data") || "";
-                if (form.has("display_name")) {
-                    body = { display_name: form.get("display_name") };
+            if (
+                contentType === "application/x-www-form-urlencoded" ||
+                contentType === "application/json"
+            ) {
+                const requestBody = await readRequestText(request, MAX_API_REQUEST_BYTES);
+                if (!requestBody.ok) {
+                    return json(
+                        { error: requestBody.error },
+                        requestBody.status,
+                        requestOrigin,
+                    );
                 }
-            } else if (contentType.includes("application/json")) {
-                try {
-                    body = await request.json();
-                } catch {
-                    return json({ error: "invalid_json" }, 400, requestOrigin);
+
+                if (contentType === "application/x-www-form-urlencoded") {
+                    const form = new URLSearchParams(requestBody.text);
+                    initData = initData || form.get("init_data") || "";
+                    if (form.has("display_name")) {
+                        body = { display_name: form.get("display_name") };
+                    }
+                } else {
+                    try {
+                        body = JSON.parse(requestBody.text);
+                    } catch {
+                        return json({ error: "invalid_json" }, 400, requestOrigin);
+                    }
+                    initData =
+                        initData || (body && typeof body.init_data === "string" ? body.init_data : "");
                 }
-                initData =
-                    initData || (body && typeof body.init_data === "string" ? body.init_data : "");
             }
 
             if (!initData) {
@@ -656,3 +756,6 @@ export default {
         return json({ error: "not_found" }, 404, requestOrigin);
     },
 };
+
+
+export { verifyTelegramInitData };
