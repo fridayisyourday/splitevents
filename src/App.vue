@@ -192,14 +192,7 @@
                 <path d="M16 13h.01"></path>
                 <path d="M18 15h.01"></path>
             </symbol>
-            <symbol id="icon-calendar-clock" viewBox="0 0 24 24">
-                <path d="M16 2v3"></path>
-                <path d="M17 15.5v1.7l1 .625"></path>
-                <path d="M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935"></path>
-                <path d="M3 9h9.873"></path>
-                <path d="M8 2v3"></path>
-                <circle cx="17" cy="17" r="5"></circle>
-            </symbol>
+
             <symbol id="icon-plus" viewBox="0 0 24 24">
                 <path d="M5 12h14"></path>
                 <path d="M12 5v14"></path>
@@ -214,27 +207,7 @@
                 <path d="m15 5 4 4"></path>
             </symbol>
             <symbol id="icon-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></symbol>
-            <symbol id="icon-eye" viewBox="0 0 24 24">
-                <path
-                    d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-19.876 0"
-                ></path>
-                <circle cx="12" cy="12" r="3"></circle>
-            </symbol>
-            <symbol id="icon-eye-off" viewBox="0 0 24 24">
-                <path
-                    d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"
-                ></path>
-                <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"></path>
-                <path
-                    d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"
-                ></path>
-                <path d="m2 2 20 20"></path>
-            </symbol>
-            <symbol id="icon-info" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M12 16v-4"></path>
-                <path d="M12 8h.01"></path>
-            </symbol>
+
             <symbol id="icon-chevron-left" viewBox="0 0 24 24">
                 <path d="m15 18-6-6 6-6"></path>
             </symbol>

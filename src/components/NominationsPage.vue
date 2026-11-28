@@ -478,18 +478,6 @@
         }
     }
 
-    function getBallot() {
-        return nominationModel.buildBallotPayload(nominations);
-    }
-
-    function isComplete() {
-        return nominationModel.isBallotComplete(nominations);
-    }
-
-    function getSnapshot() {
-        return nominationModel.buildNominationSnapshot(nominations);
-    }
-
     watch([voteEntries, pageSize], clampPages);
     watch([availablePeople, pageSize], clampPages);
 
@@ -511,12 +499,6 @@
             window.clearInterval(introCarouselInterval);
             introCarouselInterval = null;
         }
-    });
-
-    defineExpose({
-        getBallot,
-        isComplete,
-        getSnapshot,
     });
 </script>
 
