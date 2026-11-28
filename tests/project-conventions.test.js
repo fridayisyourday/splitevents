@@ -68,7 +68,7 @@ test("SVG sprite contains no unused or missing icon symbols", () => {
     const vueFiles = collectFiles("src").filter((path) => path.endsWith(".vue"));
     const app = readFileSync(join(projectRoot, "src/App.vue"), "utf8");
     const header = readFileSync(join(projectRoot, "src/components/AppHeader.vue"), "utf8");
-    const source = vueFiles.map((path) => readFileSync(join(projectRoot, path), "utf8")).join("\\n");
+    const source = vueFiles.map((path) => readFileSync(join(projectRoot, path), "utf8")).join("\n");
 
     const defined = new Set(
         Array.from(app.matchAll(/<symbol id="(icon-[a-z0-9-]+)"/g), (match) => match[1]),
@@ -77,7 +77,7 @@ test("SVG sprite contains no unused or missing icon symbols", () => {
         Array.from(source.matchAll(/#(icon-[a-z0-9-]+)/g), (match) => match[1]),
     );
     const dynamicNavigationIcons = new Set(
-        Array.from(header.matchAll(/icon:\\s*"([a-z0-9-]+)"/g), (match) => "icon-" + match[1]),
+        Array.from(header.matchAll(/icon:\s*"([a-z0-9-]+)"/g), (match) => "icon-" + match[1]),
     );
 
     for (const icon of referenced) {
@@ -100,5 +100,5 @@ test("nominations component does not expose an unused parent API", () => {
         "utf8",
     );
 
-    assert.doesNotMatch(component, /defineExpose\\s*\\(/);
+    assert.doesNotMatch(component, /defineExpose\s*\(/);
 });
