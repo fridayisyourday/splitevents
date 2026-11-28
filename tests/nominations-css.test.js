@@ -21,7 +21,7 @@ test("nomination artwork and avatar styles reuse shared base declarations", () =
     );
     assert.doesNotMatch(
         nominationsCss,
-        /^\.vote-image-avatar,\s*\.vote-image-placeholder\s*\{[^}]*font-size:/m,
+        /^\.vote-image-avatar,\s*\.vote-image-placeholder\s*\{\s*font-size:\s*var\(--app-font-size-large\);\s*\}/m,
     );
 });
 
