@@ -2,6 +2,7 @@
     import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
     import { getCurrentPage, getPageHash } from "../../js/navigation.js";
     import { applyTheme, saveTheme } from "../../js/theme.js";
+    import { APP_EVENTS } from "../../js/app-events.js";
 
     const navigationItems = [
         { page: "home", id: "home-nav-button", label: "Главная", icon: "house" },
@@ -70,7 +71,7 @@
 
     function notifyMenuState() {
         window.dispatchEvent(
-            new CustomEvent("splitevents:menu-state", {
+            new CustomEvent(APP_EVENTS.menuState, {
                 detail: { open: isOpen.value },
             }),
         );
@@ -168,7 +169,7 @@
         closeMenu(false);
 
         if (window.location.hash === target) {
-            window.dispatchEvent(new CustomEvent("splitevents:rerender"));
+            window.dispatchEvent(new CustomEvent(APP_EVENTS.rerender));
             return;
         }
 
@@ -242,17 +243,17 @@
     onMounted(() => {
         updateActivePage();
         window.addEventListener("hashchange", handleHashChange);
-        window.addEventListener("splitevents:menu-command", handleMenuCommand);
-        window.addEventListener("splitevents:menu-badge", handleMenuBadge);
-        window.addEventListener("splitevents:menu-page", handleMenuPage);
+        window.addEventListener(APP_EVENTS.menuCommand, handleMenuCommand);
+        window.addEventListener(APP_EVENTS.menuBadge, handleMenuBadge);
+        window.addEventListener(APP_EVENTS.menuPage, handleMenuPage);
         document.addEventListener("keydown", handleKeydown);
     });
 
     onBeforeUnmount(() => {
         window.removeEventListener("hashchange", handleHashChange);
-        window.removeEventListener("splitevents:menu-command", handleMenuCommand);
-        window.removeEventListener("splitevents:menu-badge", handleMenuBadge);
-        window.removeEventListener("splitevents:menu-page", handleMenuPage);
+        window.removeEventListener(APP_EVENTS.menuCommand, handleMenuCommand);
+        window.removeEventListener(APP_EVENTS.menuBadge, handleMenuBadge);
+        window.removeEventListener(APP_EVENTS.menuPage, handleMenuPage);
         document.removeEventListener("keydown", handleKeydown);
 
         isUnmounted = true;

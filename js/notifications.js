@@ -1,11 +1,12 @@
 /* Shared notification API for the entire application. */
+import { APP_EVENTS } from "./app-events.js";
 function dispatchNotification(type, message, detail = "") {
     const title = typeof message === "string" ? message.trim() : "";
     if (!title || typeof window === "undefined") return false;
 
     const description = typeof detail === "string" ? detail.trim() : "";
     window.dispatchEvent(
-        new CustomEvent("splitevents:notification", {
+        new CustomEvent(APP_EVENTS.notification, {
             detail: { type, message: title, detail: description },
         }),
     );
