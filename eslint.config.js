@@ -6,9 +6,9 @@ import pluginVue from "eslint-plugin-vue";
 const sharedRules = {
     "no-console": "off",
     "no-unused-vars": [
-        "warn",
+        "error",
         {
-            args: "none",
+            args: "after-used",
             argsIgnorePattern: "^_",
             caughtErrors: "none",
             varsIgnorePattern: "^_",
