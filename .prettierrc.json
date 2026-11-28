@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json.schemastore.org/prettierrc",
+  "arrowParens": "always",
+  "bracketSpacing": true,
+  "endOfLine": "lf",
+  "htmlWhitespaceSensitivity": "css",
+  "plugins": ["prettier-plugin-sql"],
+  "printWidth": 100,
+  "proseWrap": "preserve",
+  "semi": true,
+  "singleQuote": false,
+  "tabWidth": 4,
+  "trailingComma": "all",
+  "useTabs": false,
+  "vueIndentScriptAndStyle": true,
+  "overrides": [
+    {
+      "files": ["**/*.json", "**/*.yml", "**/*.yaml"],
+      "options": {
+        "tabWidth": 2
+      }
+    },
+    {
+      "files": ["**/*.sql"],
+      "options": {
+        "language": "sqlite",
+        "keywordCase": "upper",
+        "dataTypeCase": "upper",
+        "functionCase": "upper",
+        "linesBetweenQueries": 1,
+        "expressionWidth": 100
+      }
+    },
+    {
+      "files": ["**/*.md"],
+      "options": {
+        "proseWrap": "preserve"
+      }
+    }
+  ]
+}

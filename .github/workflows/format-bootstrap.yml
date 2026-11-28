@@ -1,0 +1,50 @@
+name: one-time-repository-format
+
+on:
+  push:
+    branches:
+      - refactor/unified-code-quality
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    name: Format and validate repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install formatter and lint dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Format tracked project files
+        run: npm run format
+
+      - name: Commit formatting and dependency lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "style: format repository and lock dependencies"
+            git push
+          fi
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Run static analysis
+        run: npm run lint
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build application
+        run: npm run build
