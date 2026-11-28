@@ -10,6 +10,7 @@
         normalizeServerGalleryPosition,
     } from "../../js/servers/gallery.js";
     import { notifyError, notifySuccess } from "../../js/notifications.js";
+    import { APP_EVENTS } from "../../js/app-events.js";
 
     const expandedServerId = ref("");
     const galleryIndexes = ref({});
@@ -168,11 +169,11 @@
     }
 
     onMounted(() => {
-        window.addEventListener("splitevents:menu-page", handleMenuPageChange);
+        window.addEventListener(APP_EVENTS.menuPage, handleMenuPageChange);
     });
 
     onBeforeUnmount(() => {
-        window.removeEventListener("splitevents:menu-page", handleMenuPageChange);
+        window.removeEventListener(APP_EVENTS.menuPage, handleMenuPageChange);
     });
 
     function openModpack(server, event) {
