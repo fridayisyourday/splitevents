@@ -6,7 +6,7 @@ const profileCss = readFileSync(new URL("../css/profile.css", import.meta.url), 
 const serversCss = readFileSync(new URL("../css/servers.css", import.meta.url), "utf8");
 
 function readRule(source, selector) {
-    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const escaped = selector.replace(/[.*+?^$()|[\]\\]/g, "\\$&");
     const match = source.match(new RegExp("^" + escaped + "\\s*\\{([^}]*)\\}", "m"));
 
     assert.ok(match, "expected CSS rule: " + selector);
@@ -14,7 +14,7 @@ function readRule(source, selector) {
 }
 
 function countRules(source, selector) {
-    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const escaped = selector.replace(/[.*+?^$()|[\]\\]/g, "\\$&");
     return Array.from(source.matchAll(new RegExp("^" + escaped + "\\s*\\{", "gm"))).length;
 }
 
@@ -44,16 +44,16 @@ test("server detail panels do not repeat unchanged mobile dimensions", () => {
     assert.equal(countRules(serversCss, ".server-details-grid"), 1);
 
     const mobile = serversCss.match(
-        /@media \\(max-width: 640px\\) \\{([\\s\\S]*?)\\n\\}\\n\\n@media \\(prefers-reduced-motion:/,
+        /@media \(max-width: 640px\) \{([\s\S]*?)\n\}\n\n@media \(prefers-reduced-motion:/,
     );
     assert.ok(mobile, "expected the mobile server stylesheet layer");
-    assert.doesNotMatch(mobile[1], /\\.server-details-panel(?:-surface)?\\s*\\{/);
-    assert.doesNotMatch(mobile[1], /\\.server-details-grid\\s*\\{/);
+    assert.doesNotMatch(mobile[1], /\.server-details-panel(?:-surface)?\s*\{/);
+    assert.doesNotMatch(mobile[1], /\.server-details-grid\s*\{/);
 });
 
 test("mobile server rules contain only values that differ from their base rules", () => {
     const mobile = serversCss.match(
-        /@media \\(max-width: 640px\\) \\{([\\s\\S]*?)\\n\\}\\n\\n@media \\(prefers-reduced-motion:/,
+        /@media \(max-width: 640px\) \{([\s\S]*?)\n\}\n\n@media \(prefers-reduced-motion:/,
     );
     assert.ok(mobile);
 
@@ -73,15 +73,15 @@ test("mobile server rules contain only values that differ from their base rules"
 });
 
 test("profile breakpoints and reduced-motion upload timings remain explicit", () => {
-    const mobile = profileCss.match(/@media \\(max-width: 480px\\) \\{([\\s\\S]*?)\\n\\}/);
+    const mobile = profileCss.match(/@media \(max-width: 480px\) \{([\s\S]*?)\n\}/);
     assert.ok(mobile);
-    assert.match(mobile[1], /height: var\\(--app-profile-cover-height-mobile\\)/);
+    assert.match(mobile[1], /height: var\(--app-profile-cover-height-mobile\)/);
     assert.match(mobile[1], /left: 16px/);
-    assert.match(mobile[1], /width: var\\(--app-profile-avatar-size-mobile\\)/);
-    assert.match(mobile[1], /padding: 60px var\\(--app-container-padding\\) var\\(--app-container-padding\\)/);
+    assert.match(mobile[1], /width: var\(--app-profile-avatar-size-mobile\)/);
+    assert.match(mobile[1], /padding: 60px var\(--app-container-padding\) var\(--app-container-padding\)/);
 
     const reducedMotion = profileCss.match(
-        /@media \\(prefers-reduced-motion: reduce\\) \\{([\\s\\S]*?)\\n\\}/,
+        /@media \(prefers-reduced-motion: reduce\) \{([\s\S]*?)\n\}/,
     );
     assert.ok(reducedMotion);
     assert.match(reducedMotion[1], /transition-duration: 80ms/);
