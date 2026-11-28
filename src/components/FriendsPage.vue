@@ -36,7 +36,6 @@
         return getSafeProfileImageUrl(user.avatar_url);
     }
 
-
     function markAvatarLoaded(publicId) {
         loadedAvatarIds.add(publicId);
     }
