@@ -6,6 +6,7 @@
     import { createNominationState } from "../../js/nominations/state.js";
     import { createNominationModel } from "../../js/nominations/model.js";
     import { getCountdownParts } from "../../js/nominations/countdown.js";
+    import { getCurrentPage } from "../../js/navigation.js";
 
     const nominations = reactive(createNominationState());
     const nominationsAnchor = ref(null);
@@ -174,15 +175,22 @@
         introMessageIndex.value = (introMessageIndex.value + 1) % introMessages.length;
     }
 
+    function restartIntroCarousel() {
+        if (introCarouselInterval !== null) {
+            window.clearInterval(introCarouselInterval);
+            introCarouselInterval = null;
+        }
+
+        if (getCurrentPage() === "nominations") {
+            introCarouselInterval = window.setInterval(advanceIntroMessage, 6_000);
+        }
+    }
+
     function changeIntroMessage(direction) {
         introMessageDirection.value = direction;
         introMessageIndex.value =
             (introMessageIndex.value + direction + introMessages.length) % introMessages.length;
-
-        if (introCarouselInterval !== null) {
-            window.clearInterval(introCarouselInterval);
-        }
-        introCarouselInterval = window.setInterval(advanceIntroMessage, 6_000);
+        restartIntroCarousel();
     }
 
     function getSelectedPair(nomination) {
@@ -481,16 +489,7 @@
     watch([voteEntries, pageSize], clampPages);
     watch([availablePeople, pageSize], clampPages);
 
-    onMounted(() => {
-        window.addEventListener("resize", syncPageSize);
-        countdownInterval = window.setInterval(() => {
-            countdownNow.value = Date.now();
-        }, 60_000);
-        introCarouselInterval = window.setInterval(advanceIntroMessage, 6_000);
-    });
-
-    onBeforeUnmount(() => {
-        window.removeEventListener("resize", syncPageSize);
+    function stopPageTimers() {
         if (countdownInterval !== null) {
             window.clearInterval(countdownInterval);
             countdownInterval = null;
@@ -499,6 +498,39 @@
             window.clearInterval(introCarouselInterval);
             introCarouselInterval = null;
         }
+    }
+
+    function syncPageTimers() {
+        if (getCurrentPage() !== "nominations") {
+            stopPageTimers();
+            return;
+        }
+
+        countdownNow.value = Date.now();
+
+        if (countdownInterval === null) {
+            countdownInterval = window.setInterval(() => {
+                countdownNow.value = Date.now();
+            }, 60_000);
+        }
+
+        if (introCarouselInterval === null) {
+            introCarouselInterval = window.setInterval(advanceIntroMessage, 6_000);
+        }
+    }
+
+    onMounted(() => {
+        window.addEventListener("resize", syncPageSize);
+        window.addEventListener("hashchange", syncPageTimers);
+        window.addEventListener("pageshow", syncPageTimers);
+        syncPageTimers();
+    });
+
+    onBeforeUnmount(() => {
+        window.removeEventListener("resize", syncPageSize);
+        window.removeEventListener("hashchange", syncPageTimers);
+        window.removeEventListener("pageshow", syncPageTimers);
+        stopPageTimers();
     });
 </script>
 

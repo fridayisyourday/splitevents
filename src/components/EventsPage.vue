@@ -111,7 +111,12 @@
     function updateClock() {
         now.value = Date.now();
         dispatchActiveEventsBadge();
-        scheduleNextExpiry();
+
+        if (getCurrentPage() === "events") {
+            scheduleNextExpiry();
+        } else {
+            clearExpiryTimeout();
+        }
     }
 
     function stopClock() {
