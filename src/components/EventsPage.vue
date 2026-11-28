@@ -9,6 +9,7 @@
     import { getTelegramUserId } from "../../js/telegram.js";
     import { getEventCoverUrl, getSafeImageKitUrl, IMAGEKIT_FOLDERS } from "../../js/media.js";
     import { getCurrentPage } from "../../js/navigation.js";
+    import { APP_EVENTS } from "../../js/app-events.js";
 
     const userId = getTelegramUserId();
     const hiddenIds = ref(getHiddenEventIds(userId));
@@ -82,7 +83,7 @@
         if (count === lastBadgeCount) return;
         lastBadgeCount = count;
         window.dispatchEvent(
-            new CustomEvent("splitevents:menu-badge", {
+            new CustomEvent(APP_EVENTS.menuBadge, {
                 detail: { count },
             }),
         );
@@ -157,7 +158,7 @@
     function participate(event) {
         const target = "#/nominations?event=" + encodeURIComponent(event.id);
         if (window.location.hash === target) {
-            window.dispatchEvent(new CustomEvent("splitevents:rerender"));
+            window.dispatchEvent(new CustomEvent(APP_EVENTS.rerender));
         } else {
             window.location.hash = target;
         }
