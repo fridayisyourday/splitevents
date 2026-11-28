@@ -403,10 +403,10 @@
                         class="profile-card"
                         :class="{ 'is-media-editing': editing }"
                     >
-                        <div class="profile-cover" id="profile-cover">
+                        <div id="profile-cover" class="profile-cover">
                             <div
-                                class="profile-banner-placeholder"
                                 id="profile-banner-placeholder"
+                                class="profile-banner-placeholder"
                                 aria-hidden="true"
                             ></div>
 
@@ -467,7 +467,7 @@
                                 </svg>
                             </button>
 
-                            <div class="profile-avatar" id="profile-avatar">
+                            <div id="profile-avatar" class="profile-avatar">
                                 <img
                                     v-if="avatarSource"
                                     id="profile-avatar-image"
