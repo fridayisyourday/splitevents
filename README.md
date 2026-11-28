@@ -153,7 +153,6 @@ Telegram Mini App для совместных мероприятий, профи
 
 Подробная карта модулей и границы ответственности описаны в [docs/architecture.md](docs/architecture.md). Обязательные правила форматирования и разработки находятся в [CONTRIBUTING.md](CONTRIBUTING.md) и `.editorconfig`. Визуальные правила и результаты аудита — в [docs/design-review.md](docs/design-review.md).
 
-
 ## Локальная разработка
 
 1. Установите Node.js 22.
@@ -162,7 +161,6 @@ Telegram Mini App для совместных мероприятий, профи
 4. Перед публикацией выполните `npm run check`, `npm test` и `npm run build`.
 
 GitHub Pages должен использовать источник **GitHub Actions** в Settings → Pages. Production-сборка публикуется из папки `dist/`. Все страницы, маршруты и уведомления управляются Vue-компонентами; старые DOM-контроллеры страниц и переходные HTML-фрагменты удалены.
-
 
 ## Изображения и ImageKit
 

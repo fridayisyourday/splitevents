@@ -16,11 +16,7 @@ export function readEventIdSet(prefix, userId) {
         }
 
         const parsed = JSON.parse(stored);
-        return new Set(
-            Array.isArray(parsed)
-                ? parsed.filter((id) => typeof id === "string")
-                : []
-        );
+        return new Set(Array.isArray(parsed) ? parsed.filter((id) => typeof id === "string") : []);
     } catch (error) {
         return new Set(memoryFallback.get(key) || []);
     }

@@ -5,7 +5,7 @@ export const IMAGEKIT_FOLDERS = Object.freeze({
     profile: "profile",
     servers: "servers",
     events: "events",
-    nominees: "nominees"
+    nominees: "nominees",
 });
 
 const IMAGEKIT_ORIGIN = "https://ik.imagekit.io";
@@ -13,25 +13,24 @@ const IMAGEKIT_ROOT = IMAGEKIT_ORIGIN + "/" + IMAGEKIT_ENDPOINT_ID + "/" + IMAGE
 const IMAGEKIT_FOLDER_NAMES = new Set(Object.values(IMAGEKIT_FOLDERS));
 
 function isSafePathSegment(segment) {
-    return Boolean(segment)
-        && segment !== "."
-        && segment !== ".."
-        && !segment.includes("/")
-        && !segment.includes("\\")
-        && !segment.includes("?")
-        && !segment.includes("#");
+    return (
+        Boolean(segment) &&
+        segment !== "." &&
+        segment !== ".." &&
+        !segment.includes("/") &&
+        !segment.includes("\\") &&
+        !segment.includes("?") &&
+        !segment.includes("#")
+    );
 }
 
 function getAssetSegments(relativePath) {
     const segments = String(relativePath || "").split("/");
-    return segments.length && segments.every(isSafePathSegment)
-        ? segments
-        : [];
+    return segments.length && segments.every(isSafePathSegment) ? segments : [];
 }
 
 function isValidId(value) {
-    return typeof value === "string"
-        && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
+    return typeof value === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 }
 
 /**
@@ -42,9 +41,7 @@ export function getImageKitAssetUrl(relativePath) {
     const segments = getAssetSegments(relativePath);
     if (!segments.length || !IMAGEKIT_FOLDER_NAMES.has(segments[0])) return "";
 
-    return IMAGEKIT_ROOT + "/" + segments
-        .map((segment) => encodeURIComponent(segment))
-        .join("/");
+    return IMAGEKIT_ROOT + "/" + segments.map((segment) => encodeURIComponent(segment)).join("/");
 }
 
 /**
@@ -57,11 +54,11 @@ export function getSafeImageKitUrl(value, expectedFolder = "") {
     try {
         const url = new URL(value);
         if (
-            url.protocol !== "https:"
-            || url.hostname !== "ik.imagekit.io"
-            || url.username
-            || url.password
-            || url.port
+            url.protocol !== "https:" ||
+            url.hostname !== "ik.imagekit.io" ||
+            url.username ||
+            url.password ||
+            url.port
         ) {
             return "";
         }
@@ -71,12 +68,12 @@ export function getSafeImageKitUrl(value, expectedFolder = "") {
         const folder = segments[2];
 
         if (
-            segments.length < 4
-            || segments[0] !== IMAGEKIT_ENDPOINT_ID
-            || segments[1] !== IMAGEKIT_LIBRARY_ROOT
-            || !IMAGEKIT_FOLDER_NAMES.has(folder)
-            || (expectedFolder && folder !== expectedFolder)
-            || !segments.every(isSafePathSegment)
+            segments.length < 4 ||
+            segments[0] !== IMAGEKIT_ENDPOINT_ID ||
+            segments[1] !== IMAGEKIT_LIBRARY_ROOT ||
+            !IMAGEKIT_FOLDER_NAMES.has(folder) ||
+            (expectedFolder && folder !== expectedFolder) ||
+            !segments.every(isSafePathSegment)
         ) {
             return "";
         }
@@ -104,9 +101,9 @@ export function getServerBannerUrl(serverId) {
 
 export function getServerGalleryImageUrl(serverId, fileName) {
     if (
-        !isValidId(serverId)
-        || typeof fileName !== "string"
-        || !/^gallery-[0-9]{2}\.webp$/.test(fileName)
+        !isValidId(serverId) ||
+        typeof fileName !== "string" ||
+        !/^gallery-[0-9]{2}\.webp$/.test(fileName)
     ) {
         return "";
     }

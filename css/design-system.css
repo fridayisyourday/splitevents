@@ -6,8 +6,8 @@
 
     /* Monochrome palette: white canvas, black typography, gray surfaces. */
     --app-black: #000000;
-    --app-white: #FFFFFF;
-    --app-gray: #EEEEEE;
+    --app-white: #ffffff;
+    --app-gray: #eeeeee;
     --app-gray-dark: #242424;
     --app-background: var(--app-white);
     --app-card-background: var(--app-white);
@@ -73,7 +73,8 @@
     --app-space-13: 64px;
 
     /* Typography: fixed semantic roles in CSS pixels via a stable 16px rem baseline. */
-    --app-font-family: Roboto, Inter, "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --app-font-family:
+        Roboto, Inter, "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --app-font-size-small: 0.75rem;
     --app-font-size-normal: 1rem;
     --app-font-size-control: 1rem;
@@ -110,11 +111,11 @@
     --app-space-11: 48px;
 
     /* Semantic gaps between content inside containers. */
-    --app-content-gap-tight: var(--app-space-1);       /* 4px */
-    --app-content-gap: var(--app-space-2);              /* 8px */
-    --app-content-gap-relaxed: var(--app-space-3);      /* 12px */
-    --app-content-gap-group: var(--app-space-4);         /* 16px */
-    --app-container-gap: var(--app-space-6);             /* 24px */
+    --app-content-gap-tight: var(--app-space-1); /* 4px */
+    --app-content-gap: var(--app-space-2); /* 8px */
+    --app-content-gap-relaxed: var(--app-space-3); /* 12px */
+    --app-content-gap-group: var(--app-space-4); /* 16px */
+    --app-container-gap: var(--app-space-6); /* 24px */
 
     --app-radius-small: 12px;
     --app-radius-control: 14px;
@@ -139,7 +140,10 @@
     --app-button-background: var(--app-button-primary-background);
     --app-button-color: var(--app-button-primary-color);
     --app-button-font-weight: var(--app-font-weight-bold);
-    --app-button-transition: transform var(--app-duration-fast) var(--app-easing-standard), filter var(--app-duration-fast) ease, opacity var(--app-duration-fast) ease, background-color var(--app-duration-fast) ease, color var(--app-duration-fast) ease;
+    --app-button-transition:
+        transform var(--app-duration-fast) var(--app-easing-standard),
+        filter var(--app-duration-fast) ease, opacity var(--app-duration-fast) ease,
+        background-color var(--app-duration-fast) ease, color var(--app-duration-fast) ease;
     --app-button-hover-brightness: 0.96;
     --app-button-pressed-scale: 0.97;
     --app-focus-width: 2px;
@@ -150,7 +154,8 @@
     --app-easing-standard: cubic-bezier(0.2, 0.75, 0.25, 1);
 
     /* Shared feedback timing for uploads and other asynchronous controls. */
-    --app-status-icon-transition: opacity 180ms ease, transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    --app-status-icon-transition:
+        opacity 180ms ease, transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
     --app-status-spinner-duration: 800ms;
 
     --app-icon-size: 24px;
@@ -534,7 +539,6 @@ svg {
     }
 }
 
-
 /* Every text element starts at the normal role; semantic classes assign context-specific roles. */
 body {
     font-size: var(--app-font-size-normal);
@@ -599,7 +603,6 @@ h6,
     text-transform: lowercase;
 }
 
-
 /* Gray accent surfaces stay flat: no decorative shadows on badges or symbols. */
 .menu-item-badge,
 .vote-add-symbol,
@@ -612,7 +615,6 @@ h6,
 .vote-dialog-eyebrow {
     text-transform: lowercase;
 }
-
 
 /* Shared artwork transition standard.
    Bottom fades are used by nomination cards; right fades blend event artwork
@@ -637,8 +639,18 @@ h6,
         180deg,
         transparent 46%,
         color-mix(in srgb, var(--app-card-background) 0%, transparent) 52%,
-        color-mix(in srgb, var(--app-card-background) var(--app-artwork-fade-soft-strength), transparent) 60%,
-        color-mix(in srgb, var(--app-card-background) var(--app-artwork-fade-strong-strength), transparent) 68%,
+        color-mix(
+                in srgb,
+                var(--app-card-background) var(--app-artwork-fade-soft-strength),
+                transparent
+            )
+            60%,
+        color-mix(
+                in srgb,
+                var(--app-card-background) var(--app-artwork-fade-strong-strength),
+                transparent
+            )
+            68%,
         var(--app-card-background) 75%,
         var(--app-card-background) 100%
     );
@@ -652,8 +664,18 @@ h6,
         transparent 0%,
         transparent 64%,
         color-mix(in srgb, var(--app-card-background) 0%, transparent) 66%,
-        color-mix(in srgb, var(--app-card-background) var(--app-artwork-fade-soft-strength), transparent) 76%,
-        color-mix(in srgb, var(--app-card-background) var(--app-artwork-fade-strong-strength), transparent) 88%,
+        color-mix(
+                in srgb,
+                var(--app-card-background) var(--app-artwork-fade-soft-strength),
+                transparent
+            )
+            76%,
+        color-mix(
+                in srgb,
+                var(--app-card-background) var(--app-artwork-fade-strong-strength),
+                transparent
+            )
+            88%,
         var(--app-card-background) 100%
     );
 }
@@ -675,13 +697,7 @@ h6,
         #000000 78%,
         transparent 100%
     );
-    mask-image: linear-gradient(
-        90deg,
-        transparent 0%,
-        #000000 26%,
-        #000000 78%,
-        transparent 100%
-    );
+    mask-image: linear-gradient(90deg, transparent 0%, #000000 26%, #000000 78%, transparent 100%);
 }
 
 @supports not (background: color-mix(in srgb, black, white)) {
@@ -695,18 +711,13 @@ h6,
     }
 
     .artwork-fade--right {
-        background: linear-gradient(
-            90deg,
-            transparent 64%,
-            var(--app-card-background) 100%
-        );
+        background: linear-gradient(90deg, transparent 64%, var(--app-card-background) 100%);
     }
 
     .artwork-fade--right::before {
         display: none;
     }
 }
-
 
 /* Semantic oversized title: exactly 1.6× the display role at every viewport width. */
 .app-heading-hero {

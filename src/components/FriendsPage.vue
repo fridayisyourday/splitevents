@@ -1,107 +1,108 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
-import { fetchFriends } from "../../js/api.js";
-import { getTelegramInitData } from "../../js/telegram.js";
-import { getSafeProfileImageUrl } from "../../js/pages/profile-presentation.js";
-import { getCurrentPage } from "../../js/navigation.js";
+    import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
+    import { fetchFriends } from "../../js/api.js";
+    import { getTelegramInitData } from "../../js/telegram.js";
+    import { getSafeProfileImageUrl } from "../../js/pages/profile-presentation.js";
+    import { getCurrentPage } from "../../js/navigation.js";
 
-const initData = getTelegramInitData();
-const status = ref("idle");
-const users = ref([]);
-const failedAvatarIds = reactive(new Set());
-const loadedAvatarIds = reactive(new Set());
-let requestRevision = 0;
+    const initData = getTelegramInitData();
+    const status = ref("idle");
+    const users = ref([]);
+    const failedAvatarIds = reactive(new Set());
+    const loadedAvatarIds = reactive(new Set());
+    let requestRevision = 0;
 
-const collator = new Intl.Collator("ru", {
-    sensitivity: "base",
-    numeric: true
-});
+    const collator = new Intl.Collator("ru", {
+        sensitivity: "base",
+        numeric: true,
+    });
 
-const sortedUsers = computed(() => users.value
-    .filter((user) => user && /^[0-9a-f]{32}$/i.test(user.public_id || ""))
-    .sort((left, right) => (
-        collator.compare(left.display_name || "", right.display_name || "") ||
-        collator.compare(left.username || "", right.username || "")
-    ))
-);
+    const sortedUsers = computed(() =>
+        users.value
+            .filter((user) => user && /^[0-9a-f]{32}$/i.test(user.public_id || ""))
+            .sort(
+                (left, right) =>
+                    collator.compare(left.display_name || "", right.display_name || "") ||
+                    collator.compare(left.username || "", right.username || ""),
+            ),
+    );
 
-function getAvatarUrl(user) {
-    if (failedAvatarIds.has(user.public_id)) return "";
-    return getSafeProfileImageUrl(user.avatar_url);
-}
-
-function getDisplayName(user) {
-    return typeof user.display_name === "string" && user.display_name.trim()
-        ? user.display_name.trim()
-        : "пользователь";
-}
-
-function getUsername(user) {
-    const username = typeof user.username === "string"
-        ? user.username.trim().replace(/^@/, "")
-        : "";
-    return username ? "@" + username : "тег не указан";
-}
-
-function markAvatarLoaded(publicId) {
-    loadedAvatarIds.add(publicId);
-}
-
-function markAvatarFailed(publicId) {
-    loadedAvatarIds.delete(publicId);
-    failedAvatarIds.add(publicId);
-}
-
-function openProfile(publicId) {
-    if (!/^[0-9a-f]{32}$/i.test(publicId || "")) return;
-    window.location.hash = "#/users/" + encodeURIComponent(publicId);
-}
-
-async function loadFriends() {
-    if (getCurrentPage() !== "friends") return;
-
-    const currentRevision = ++requestRevision;
-    failedAvatarIds.clear();
-    loadedAvatarIds.clear();
-
-    if (!initData) {
-        users.value = [];
-        status.value = "ready";
-        return;
+    function getAvatarUrl(user) {
+        if (failedAvatarIds.has(user.public_id)) return "";
+        return getSafeProfileImageUrl(user.avatar_url);
     }
 
-    status.value = "loading";
-
-    try {
-        const result = await fetchFriends(initData);
-        if (currentRevision !== requestRevision) return;
-        users.value = Array.isArray(result) ? result : [];
-        status.value = "ready";
-    } catch (error) {
-        if (currentRevision !== requestRevision) return;
-        console.error("SplitEvents: friends directory failed", error);
-        users.value = [];
-        status.value = "error";
+    function getDisplayName(user) {
+        return typeof user.display_name === "string" && user.display_name.trim()
+            ? user.display_name.trim()
+            : "пользователь";
     }
-}
 
-function handleRouteChange() {
-    if (getCurrentPage() === "friends") {
-        void loadFriends();
-    } else {
+    function getUsername(user) {
+        const username =
+            typeof user.username === "string" ? user.username.trim().replace(/^@/, "") : "";
+        return username ? "@" + username : "тег не указан";
+    }
+
+    function markAvatarLoaded(publicId) {
+        loadedAvatarIds.add(publicId);
+    }
+
+    function markAvatarFailed(publicId) {
+        loadedAvatarIds.delete(publicId);
+        failedAvatarIds.add(publicId);
+    }
+
+    function openProfile(publicId) {
+        if (!/^[0-9a-f]{32}$/i.test(publicId || "")) return;
+        window.location.hash = "#/users/" + encodeURIComponent(publicId);
+    }
+
+    async function loadFriends() {
+        if (getCurrentPage() !== "friends") return;
+
+        const currentRevision = ++requestRevision;
+        failedAvatarIds.clear();
+        loadedAvatarIds.clear();
+
+        if (!initData) {
+            users.value = [];
+            status.value = "ready";
+            return;
+        }
+
+        status.value = "loading";
+
+        try {
+            const result = await fetchFriends(initData);
+            if (currentRevision !== requestRevision) return;
+            users.value = Array.isArray(result) ? result : [];
+            status.value = "ready";
+        } catch (error) {
+            if (currentRevision !== requestRevision) return;
+            console.error("SplitEvents: friends directory failed", error);
+            users.value = [];
+            status.value = "error";
+        }
+    }
+
+    function handleRouteChange() {
+        if (getCurrentPage() === "friends") {
+            void loadFriends();
+        } else {
+            requestRevision += 1;
+        }
+    }
+
+    onMounted(() => {
+        window.addEventListener("hashchange", handleRouteChange);
+        if (getCurrentPage() === "friends") void loadFriends();
+    });
+
+    onBeforeUnmount(() => {
         requestRevision += 1;
-    }
-}
-
-onMounted(() => {
-    window.addEventListener("hashchange", handleRouteChange);
-    if (getCurrentPage() === "friends") void loadFriends();
-});
-
-onBeforeUnmount(() => {
-    requestRevision += 1;
-    window.removeEventListener("hashchange", handleRouteChange);
-});
+        window.removeEventListener("hashchange", handleRouteChange);
+    });
 </script>
 
 <template>
@@ -114,7 +115,9 @@ onBeforeUnmount(() => {
 
                 <div
                     class="section-page-body friends-page-body"
-                    :class="{ 'section-page-body--center': status !== 'ready' || !sortedUsers.length }"
+                    :class="{
+                        'section-page-body--center': status !== 'ready' || !sortedUsers.length,
+                    }"
                 >
                     <div
                         v-if="status === 'loading'"
@@ -123,7 +126,19 @@ onBeforeUnmount(() => {
                         aria-live="polite"
                         aria-label="загрузка списка друзей"
                     >
-                        <svg class="lucide-icon friends-loading-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-loader-circle"></use></svg>
+                        <svg
+                            class="lucide-icon friends-loading-spinner"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                        >
+                            <use href="#icon-loader-circle"></use>
+                        </svg>
                     </div>
 
                     <template v-else-if="status === 'error'">
@@ -135,7 +150,9 @@ onBeforeUnmount(() => {
                             class="ui-button ui-button--secondary friends-retry"
                             type="button"
                             @click="loadFriends"
-                        >повторить</button>
+                        >
+                            повторить
+                        </button>
                     </template>
 
                     <div
@@ -167,7 +184,19 @@ onBeforeUnmount(() => {
                                     :hidden="loadedAvatarIds.has(user.public_id)"
                                     aria-hidden="true"
                                 >
-                                    <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-user-round"></use></svg>
+                                    <svg
+                                        class="lucide-icon"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                        focusable="false"
+                                    >
+                                        <use href="#icon-user-round"></use>
+                                    </svg>
                                 </span>
                                 <img
                                     v-if="getAvatarUrl(user)"
@@ -179,7 +208,7 @@ onBeforeUnmount(() => {
                                     decoding="async"
                                     @load="markAvatarLoaded(user.public_id)"
                                     @error="markAvatarFailed(user.public_id)"
-                                >
+                                />
                             </span>
                             <span class="friend-card-copy">
                                 <span class="friend-card-name">{{ getDisplayName(user) }}</span>

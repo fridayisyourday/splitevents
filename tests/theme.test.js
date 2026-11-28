@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getStoredTheme, normalizeTheme, applyTheme, saveTheme, resolveTheme } from "../js/theme.js";
+import {
+    getStoredTheme,
+    normalizeTheme,
+    applyTheme,
+    saveTheme,
+    resolveTheme,
+} from "../js/theme.js";
 
 test("theme values normalize to light or dark", () => {
     assert.equal(normalizeTheme("dark"), "dark");
@@ -27,7 +33,11 @@ test("theme can be applied to a root object and saved", () => {
     assert.equal(applyTheme("dark", root), "dark");
     assert.deepEqual(root.dataset, { colorScheme: "dark" });
     const values = {};
-    const storage = { setItem: (key, value) => { values[key] = value; } };
+    const storage = {
+        setItem: (key, value) => {
+            values[key] = value;
+        },
+    };
     assert.equal(saveTheme("dark", storage), "dark");
     assert.equal(values["splitevents-color-scheme"], "dark");
 });

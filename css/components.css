@@ -38,7 +38,6 @@
     flex: 0 0 auto;
 }
 
-
 .ui-button--primary {
     background: var(--app-button-primary-background);
     color: var(--app-button-primary-color);
@@ -59,4 +58,3 @@
     padding: 0;
     border-radius: 50%;
 }
-

@@ -9,7 +9,7 @@ function captureNotification(callback) {
         dispatchEvent(value) {
             event = value;
             return true;
-        }
+        },
     };
 
     try {
@@ -22,10 +22,16 @@ function captureNotification(callback) {
 }
 
 test("notifyError dispatches a normalized error notification", () => {
-    const { result, event } = captureNotification(() => notifyError("  не удалось сохранить ", "  попробуй ещё раз  "));
+    const { result, event } = captureNotification(() =>
+        notifyError("  не удалось сохранить ", "  попробуй ещё раз  "),
+    );
     assert.equal(result, true);
     assert.equal(event.type, "splitevents:notification");
-    assert.deepEqual(event.detail, { type: "error", message: "не удалось сохранить", detail: "попробуй ещё раз" });
+    assert.deepEqual(event.detail, {
+        type: "error",
+        message: "не удалось сохранить",
+        detail: "попробуй ещё раз",
+    });
 });
 
 test("notifySuccess dispatches a success notification", () => {

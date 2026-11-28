@@ -240,7 +240,6 @@
     }
 }
 
-
 /* Profile media upload controls: fixed circular hit areas and explicit states. */
 #profile-card .profile-media-upload-button {
     width: 48px;
@@ -286,7 +285,9 @@
     transform: rotate(-90deg);
 }
 
-#profile-card .profile-media-upload-button[data-upload-state="loading"] .profile-media-icon--spinner {
+#profile-card
+    .profile-media-upload-button[data-upload-state="loading"]
+    .profile-media-icon--spinner {
     opacity: 1;
     transform: rotate(0deg);
     animation: profile-media-spin var(--app-status-spinner-duration) linear infinite;
@@ -303,7 +304,9 @@
         transition-duration: 80ms;
     }
 
-    #profile-card .profile-media-upload-button[data-upload-state="loading"] .profile-media-icon--spinner {
+    #profile-card
+        .profile-media-upload-button[data-upload-state="loading"]
+        .profile-media-icon--spinner {
         animation-duration: 1600ms;
     }
 }

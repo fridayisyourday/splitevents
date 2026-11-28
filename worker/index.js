@@ -5,7 +5,7 @@ function corsHeaders(origin = "") {
         "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
         "Access-Control-Allow-Headers": "Content-Type, X-Telegram-Init-Data",
         "Access-Control-Max-Age": "86400",
-        "Vary": "Origin"
+        Vary: "Origin",
     };
 
     if (origin === ALLOWED_ORIGIN) {
@@ -21,8 +21,8 @@ function json(data, status = 200, origin = "") {
         headers: {
             "Content-Type": "application/json; charset=utf-8",
             "Cache-Control": "no-store",
-            ...corsHeaders(origin)
-        }
+            ...corsHeaders(origin),
+        },
     });
 }
 
@@ -43,8 +43,9 @@ async function inspectTelegramBotToken(botToken) {
         } else if (!response.ok || payload?.ok !== true || !payload.result) {
             result = "telegram_api_unavailable";
         } else if (
-            String(payload.result.username || "").replace(/^@/, "").toLowerCase() !==
-            "spliteventsbot"
+            String(payload.result.username || "")
+                .replace(/^@/, "")
+                .toLowerCase() !== "spliteventsbot"
         ) {
             result = "bot_token_wrong_bot";
         } else {
@@ -56,7 +57,7 @@ async function inspectTelegramBotToken(botToken) {
 
     telegramBotProbe = {
         expiresAt: Date.now() + 60_000,
-        result
+        result,
     };
     return result;
 }
@@ -80,12 +81,8 @@ async function verifyTelegramInitData(initData, botToken) {
     params.delete("hash");
 
     // Use a locale-independent lexical sort, as required by Telegram's data-check format.
-    const entries = [...params.entries()].sort(([a], [b]) => (
-        a < b ? -1 : a > b ? 1 : 0
-    ));
-    const dataCheckString = entries
-        .map(([key, value]) => key + "=" + value)
-        .join("\n");
+    const entries = [...params.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    const dataCheckString = entries.map(([key, value]) => key + "=" + value).join("\n");
 
     const encoder = new TextEncoder();
     // Telegram specifies HMAC(key = "WebAppData", message = botToken).
@@ -94,25 +91,17 @@ async function verifyTelegramInitData(initData, botToken) {
         encoder.encode("WebAppData"),
         { name: "HMAC", hash: "SHA-256" },
         false,
-        ["sign"]
+        ["sign"],
     );
-    const secret = await crypto.subtle.sign(
-        "HMAC",
-        secretKey,
-        encoder.encode(botToken)
-    );
+    const secret = await crypto.subtle.sign("HMAC", secretKey, encoder.encode(botToken));
     const hmacKey = await crypto.subtle.importKey(
         "raw",
         secret,
         { name: "HMAC", hash: "SHA-256" },
         false,
-        ["sign"]
+        ["sign"],
     );
-    const digest = await crypto.subtle.sign(
-        "HMAC",
-        hmacKey,
-        encoder.encode(dataCheckString)
-    );
+    const digest = await crypto.subtle.sign("HMAC", hmacKey, encoder.encode(dataCheckString));
     const actualHash = [...new Uint8Array(digest)]
         .map((byte) => byte.toString(16).padStart(2, "0"))
         .join("");
@@ -129,9 +118,7 @@ async function verifyTelegramInitData(initData, botToken) {
         const tokenStatus = await inspectTelegramBotToken(botToken);
         return {
             user: null,
-            reason: tokenStatus === "bot_token_valid"
-                ? "signature_mismatch"
-                : tokenStatus
+            reason: tokenStatus === "bot_token_valid" ? "signature_mismatch" : tokenStatus,
         };
     }
 
@@ -182,15 +169,12 @@ async function authenticateUserForm(request, env) {
         return { error: "missing_telegram_init_data", status: 401 };
     }
 
-    const verification = await verifyTelegramInitData(
-        initData,
-        String(env.BOT_TOKEN).trim()
-    );
+    const verification = await verifyTelegramInitData(initData, String(env.BOT_TOKEN).trim());
     if (!verification.user) {
         return {
             error: "invalid_telegram_init_data",
             reason: verification.reason || "verification_failed",
-            status: 401
+            status: 401,
         };
     }
 
@@ -198,9 +182,7 @@ async function authenticateUserForm(request, env) {
 }
 
 function publicProfileName(row) {
-    const displayName = typeof row.display_name === "string"
-        ? row.display_name.trim()
-        : "";
+    const displayName = typeof row.display_name === "string" ? row.display_name.trim() : "";
     const telegramName = [row.first_name, row.last_name]
         .filter((part) => typeof part === "string" && part.trim())
         .map((part) => part.trim())
@@ -219,20 +201,26 @@ function getVerifiedTelegramPhotoUrl(user) {
     }
 }
 
-
 function isSupportedImageFile(file, bytes) {
     if (!file || file.size <= 0 || file.size > 5 * 1024 * 1024) return false;
 
     const matches = {
-        "image/jpeg": bytes.length >= 3 &&
-            bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff,
-        "image/png": bytes.length >= 8 &&
-            bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e &&
-            bytes[3] === 0x47 && bytes[4] === 0x0d && bytes[5] === 0x0a &&
-            bytes[6] === 0x1a && bytes[7] === 0x0a,
-        "image/webp": bytes.length >= 12 &&
+        "image/jpeg":
+            bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff,
+        "image/png":
+            bytes.length >= 8 &&
+            bytes[0] === 0x89 &&
+            bytes[1] === 0x50 &&
+            bytes[2] === 0x4e &&
+            bytes[3] === 0x47 &&
+            bytes[4] === 0x0d &&
+            bytes[5] === 0x0a &&
+            bytes[6] === 0x1a &&
+            bytes[7] === 0x0a,
+        "image/webp":
+            bytes.length >= 12 &&
             String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" &&
-            String.fromCharCode(...bytes.slice(8, 12)) === "WEBP"
+            String.fromCharCode(...bytes.slice(8, 12)) === "WEBP",
     };
 
     return matches[file.type] === true;
@@ -245,15 +233,12 @@ function imageKitAuthorization(privateKey) {
 async function deleteImageKitFile(privateKey, fileId) {
     if (!fileId) return true;
 
-    const response = await fetch(
-        "https://api.imagekit.io/v1/files/" + encodeURIComponent(fileId),
-        {
-            method: "DELETE",
-            headers: {
-                "Authorization": imageKitAuthorization(privateKey)
-            }
-        }
-    );
+    const response = await fetch("https://api.imagekit.io/v1/files/" + encodeURIComponent(fileId), {
+        method: "DELETE",
+        headers: {
+            Authorization: imageKitAuthorization(privateKey),
+        },
+    });
 
     return response.ok || response.status === 404;
 }
@@ -299,13 +284,17 @@ async function uploadProfileMedia(request, env, origin) {
 
     const verification = await verifyTelegramInitData(
         typeof initData === "string" ? initData : "",
-        String(env.BOT_TOKEN).trim()
+        String(env.BOT_TOKEN).trim(),
     );
     if (!verification.user) {
-        return json({
-            error: "invalid_telegram_init_data",
-            reason: verification.reason || "verification_failed"
-        }, 401, origin);
+        return json(
+            {
+                error: "invalid_telegram_init_data",
+                reason: verification.reason || "verification_failed",
+            },
+            401,
+            origin,
+        );
     }
 
     const telegramId = String(verification.user.id);
@@ -315,22 +304,24 @@ async function uploadProfileMedia(request, env, origin) {
     try {
         await env.DB.prepare(
             "INSERT INTO users (telegram_id, public_id, username, first_name, last_name, avatar_url, updated_at) " +
-            "VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP) " +
-            "ON CONFLICT(telegram_id) DO UPDATE SET " +
-            "public_id=COALESCE(users.public_id, excluded.public_id), " +
-            "avatar_url=CASE WHEN users.avatar_file_id IS NULL AND " +
-            "(users.avatar_url IS NULL OR users.avatar_url = '' OR users.avatar_url NOT LIKE 'https://%.imagekit.io/%') " +
-            "AND excluded.avatar_url IS NOT NULL THEN excluded.avatar_url ELSE users.avatar_url END, " +
-            "username=excluded.username, first_name=excluded.first_name, " +
-            "last_name=excluded.last_name, updated_at=CURRENT_TIMESTAMP"
-        ).bind(
-            telegramId,
-            crypto.randomUUID().replaceAll("-", ""),
-            verification.user.username || null,
-            verification.user.first_name || "",
-            verification.user.last_name || "",
-            getVerifiedTelegramPhotoUrl(verification.user)
-        ).run();
+                "VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP) " +
+                "ON CONFLICT(telegram_id) DO UPDATE SET " +
+                "public_id=COALESCE(users.public_id, excluded.public_id), " +
+                "avatar_url=CASE WHEN users.avatar_file_id IS NULL AND " +
+                "(users.avatar_url IS NULL OR users.avatar_url = '' OR users.avatar_url NOT LIKE 'https://%.imagekit.io/%') " +
+                "AND excluded.avatar_url IS NOT NULL THEN excluded.avatar_url ELSE users.avatar_url END, " +
+                "username=excluded.username, first_name=excluded.first_name, " +
+                "last_name=excluded.last_name, updated_at=CURRENT_TIMESTAMP",
+        )
+            .bind(
+                telegramId,
+                crypto.randomUUID().replaceAll("-", ""),
+                verification.user.username || null,
+                verification.user.first_name || "",
+                verification.user.last_name || "",
+                getVerifiedTelegramPhotoUrl(verification.user),
+            )
+            .run();
     } catch (error) {
         console.error("Split API: profile media user upsert failed", error?.name || "Error");
         return json({ error: "database_unavailable" }, 503, origin);
@@ -339,15 +330,17 @@ async function uploadProfileMedia(request, env, origin) {
     let previous;
     try {
         previous = await env.DB.prepare(
-            "SELECT " + fileIdColumn + " AS file_id FROM users WHERE telegram_id=?"
-        ).bind(telegramId).first();
+            "SELECT " + fileIdColumn + " AS file_id FROM users WHERE telegram_id=?",
+        )
+            .bind(telegramId)
+            .first();
     } catch (error) {
         console.error("Split API: profile media lookup failed", error?.name || "Error");
         return json({ error: "database_unavailable" }, 503, origin);
     }
 
-    const extension = file.type === "image/png" ? "png"
-        : file.type === "image/webp" ? "webp" : "jpg";
+    const extension =
+        file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
     const fileName = mediaType + "-" + crypto.randomUUID() + "." + extension;
     const uploadForm = new FormData();
     uploadForm.set("file", file, fileName);
@@ -358,23 +351,20 @@ async function uploadProfileMedia(request, env, origin) {
 
     let uploaded;
     try {
-        const uploadResponse = await fetch(
-            "https://upload.imagekit.io/api/v1/files/upload",
-            {
-                method: "POST",
-                headers: {
-                    "Authorization": imageKitAuthorization(env.IMAGEKIT_PRIVATE_KEY)
-                },
-                body: uploadForm
-            }
-        );
+        const uploadResponse = await fetch("https://upload.imagekit.io/api/v1/files/upload", {
+            method: "POST",
+            headers: {
+                Authorization: imageKitAuthorization(env.IMAGEKIT_PRIVATE_KEY),
+            },
+            body: uploadForm,
+        });
 
         const payload = await uploadResponse.json().catch(() => null);
         if (!uploadResponse.ok || !payload?.fileId || !payload?.url) {
             console.error(
                 "Split API: ImageKit upload failed",
                 uploadResponse.status,
-                uploadResponse.headers.get("x-ik-requestId") || "no_request_id"
+                uploadResponse.headers.get("x-ik-requestId") || "no_request_id",
             );
             return json({ error: "media_storage_unavailable" }, 502, origin);
         }
@@ -386,19 +376,29 @@ async function uploadProfileMedia(request, env, origin) {
 
     try {
         await env.DB.prepare(
-            "UPDATE users SET " + urlColumn + "=?, " + fileIdColumn +
-            "=?, updated_at=CURRENT_TIMESTAMP WHERE telegram_id=?"
-        ).bind(uploaded.url, uploaded.fileId, telegramId).run();
+            "UPDATE users SET " +
+                urlColumn +
+                "=?, " +
+                fileIdColumn +
+                "=?, updated_at=CURRENT_TIMESTAMP WHERE telegram_id=?",
+        )
+            .bind(uploaded.url, uploaded.fileId, telegramId)
+            .run();
 
         const user = await env.DB.prepare(
             "SELECT telegram_id, username, first_name, last_name, display_name, " +
-            "bio, avatar_url, banner_url, is_public, created_at " +
-            "FROM users WHERE telegram_id=?"
-        ).bind(telegramId).first();
+                "bio, avatar_url, banner_url, is_public, created_at " +
+                "FROM users WHERE telegram_id=?",
+        )
+            .bind(telegramId)
+            .first();
 
         if (previous?.file_id && previous.file_id !== uploaded.fileId) {
             try {
-                const deleted = await deleteImageKitFile(env.IMAGEKIT_PRIVATE_KEY, previous.file_id);
+                const deleted = await deleteImageKitFile(
+                    env.IMAGEKIT_PRIVATE_KEY,
+                    previous.file_id,
+                );
                 if (!deleted) {
                     console.warn("Split API: previous ImageKit asset could not be deleted");
                 }
@@ -426,7 +426,7 @@ export default {
         if (request.method === "OPTIONS") {
             return new Response(null, {
                 status: 204,
-                headers: corsHeaders(requestOrigin)
+                headers: corsHeaders(requestOrigin),
             });
         }
 
@@ -435,37 +435,46 @@ export default {
         if (request.method === "GET" && url.pathname === "/health") {
             try {
                 const result = await env.DB.prepare("SELECT 1 AS ok").first();
-                return json({
-                    ok: result?.ok === 1,
-                    service: "split-api",
-                    database: "connected"
-                }, 200, requestOrigin);
+                return json(
+                    {
+                        ok: result?.ok === 1,
+                        service: "split-api",
+                        database: "connected",
+                    },
+                    200,
+                    requestOrigin,
+                );
             } catch {
                 return json({ ok: false, error: "database_unavailable" }, 503, requestOrigin);
             }
         }
 
-
         if (request.method === "POST" && url.pathname === "/api/friends") {
             try {
                 const auth = await authenticateUserForm(request, env);
                 if (!auth.user) {
-                    return json({
-                        error: auth.error,
-                        ...(auth.reason ? { reason: auth.reason } : {})
-                    }, auth.status, requestOrigin);
+                    return json(
+                        {
+                            error: auth.error,
+                            ...(auth.reason ? { reason: auth.reason } : {}),
+                        },
+                        auth.status,
+                        requestOrigin,
+                    );
                 }
 
                 const result = await env.DB.prepare(
                     "SELECT public_id, display_name, first_name, last_name, username, avatar_url " +
-                    "FROM users WHERE telegram_id != ? AND public_id IS NOT NULL"
-                ).bind(String(auth.user.id)).all();
+                        "FROM users WHERE telegram_id != ? AND public_id IS NOT NULL",
+                )
+                    .bind(String(auth.user.id))
+                    .all();
 
                 const users = (result.results || []).map((row) => ({
                     public_id: row.public_id,
                     display_name: publicProfileName(row),
                     username: row.username || "",
-                    avatar_url: row.avatar_url || ""
+                    avatar_url: row.avatar_url || "",
                 }));
 
                 return json({ users }, 200, requestOrigin);
@@ -479,10 +488,14 @@ export default {
             try {
                 const auth = await authenticateUserForm(request, env);
                 if (!auth.user) {
-                    return json({
-                        error: auth.error,
-                        ...(auth.reason ? { reason: auth.reason } : {})
-                    }, auth.status, requestOrigin);
+                    return json(
+                        {
+                            error: auth.error,
+                            ...(auth.reason ? { reason: auth.reason } : {}),
+                        },
+                        auth.status,
+                        requestOrigin,
+                    );
                 }
 
                 const publicId = auth.form.get("public_id") || "";
@@ -492,23 +505,29 @@ export default {
 
                 const user = await env.DB.prepare(
                     "SELECT public_id, display_name, first_name, last_name, username, " +
-                    "avatar_url, banner_url " +
-                    "FROM users WHERE public_id = ? AND telegram_id != ?"
-                ).bind(publicId, String(auth.user.id)).first();
+                        "avatar_url, banner_url " +
+                        "FROM users WHERE public_id = ? AND telegram_id != ?",
+                )
+                    .bind(publicId, String(auth.user.id))
+                    .first();
 
                 if (!user) {
                     return json({ error: "user_not_found" }, 404, requestOrigin);
                 }
 
-                return json({
-                    user: {
-                        public_id: user.public_id,
-                        display_name: publicProfileName(user),
-                        username: user.username || "",
-                        avatar_url: user.avatar_url || "",
-                        banner_url: user.banner_url || ""
-                    }
-                }, 200, requestOrigin);
+                return json(
+                    {
+                        user: {
+                            public_id: user.public_id,
+                            display_name: publicProfileName(user),
+                            username: user.username || "",
+                            avatar_url: user.avatar_url || "",
+                            banner_url: user.banner_url || "",
+                        },
+                    },
+                    200,
+                    requestOrigin,
+                );
             } catch (error) {
                 console.error("Split API: public profile lookup failed", error?.name || "Error");
                 return json({ error: "database_unavailable" }, 503, requestOrigin);
@@ -545,33 +564,36 @@ export default {
                 } catch {
                     return json({ error: "invalid_json" }, 400, requestOrigin);
                 }
-                initData = initData || (body && typeof body.init_data === "string"
-                    ? body.init_data
-                    : "");
+                initData =
+                    initData || (body && typeof body.init_data === "string" ? body.init_data : "");
             }
 
             if (!initData) {
                 return json({ error: "missing_telegram_init_data" }, 401, requestOrigin);
             }
 
-            const verification = await verifyTelegramInitData(initData, String(env.BOT_TOKEN).trim());
+            const verification = await verifyTelegramInitData(
+                initData,
+                String(env.BOT_TOKEN).trim(),
+            );
             if (!verification.user) {
-                return json({
-                    error: "invalid_telegram_init_data",
-                    reason: verification.reason || "verification_failed"
-                }, 401, requestOrigin);
+                return json(
+                    {
+                        error: "invalid_telegram_init_data",
+                        reason: verification.reason || "verification_failed",
+                    },
+                    401,
+                    requestOrigin,
+                );
             }
             const user = verification.user;
 
-            if (body !== null && (
-                typeof body !== "object" ||
-                Array.isArray(body)
-            )) {
+            if (body !== null && (typeof body !== "object" || Array.isArray(body))) {
                 return json({ error: "invalid_profile_payload" }, 400, requestOrigin);
             }
 
-            const hasDisplayName = body !== null &&
-                Object.prototype.hasOwnProperty.call(body, "display_name");
+            const hasDisplayName =
+                body !== null && Object.prototype.hasOwnProperty.call(body, "display_name");
 
             if (hasDisplayName && typeof body.display_name !== "string") {
                 return json({ error: "invalid_display_name" }, 400, requestOrigin);
@@ -588,35 +610,41 @@ export default {
             try {
                 await env.DB.prepare(
                     "INSERT INTO users (telegram_id, public_id, username, first_name, last_name, avatar_url, updated_at) " +
-                    "VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP) " +
-                    "ON CONFLICT(telegram_id) DO UPDATE SET " +
-                    "public_id=COALESCE(users.public_id, excluded.public_id), " +
-                    "avatar_url=CASE WHEN users.avatar_file_id IS NULL AND " +
-                    "(users.avatar_url IS NULL OR users.avatar_url = '' OR users.avatar_url NOT LIKE 'https://%.imagekit.io/%') " +
-                    "AND excluded.avatar_url IS NOT NULL THEN excluded.avatar_url ELSE users.avatar_url END, " +
-                    "username=excluded.username, first_name=excluded.first_name, " +
-                    "last_name=excluded.last_name, updated_at=CURRENT_TIMESTAMP"
-                ).bind(
-                    telegramId,
-                    crypto.randomUUID().replaceAll("-", ""),
-                    user.username || null,
-                    user.first_name || "",
-                    user.last_name || "",
-                    getVerifiedTelegramPhotoUrl(user)
-                ).run();
+                        "VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP) " +
+                        "ON CONFLICT(telegram_id) DO UPDATE SET " +
+                        "public_id=COALESCE(users.public_id, excluded.public_id), " +
+                        "avatar_url=CASE WHEN users.avatar_file_id IS NULL AND " +
+                        "(users.avatar_url IS NULL OR users.avatar_url = '' OR users.avatar_url NOT LIKE 'https://%.imagekit.io/%') " +
+                        "AND excluded.avatar_url IS NOT NULL THEN excluded.avatar_url ELSE users.avatar_url END, " +
+                        "username=excluded.username, first_name=excluded.first_name, " +
+                        "last_name=excluded.last_name, updated_at=CURRENT_TIMESTAMP",
+                )
+                    .bind(
+                        telegramId,
+                        crypto.randomUUID().replaceAll("-", ""),
+                        user.username || null,
+                        user.first_name || "",
+                        user.last_name || "",
+                        getVerifiedTelegramPhotoUrl(user),
+                    )
+                    .run();
 
                 if (hasDisplayName) {
                     const displayName = body.display_name.trim() || null;
                     await env.DB.prepare(
-                        "UPDATE users SET display_name=?, updated_at=CURRENT_TIMESTAMP WHERE telegram_id=?"
-                    ).bind(displayName, telegramId).run();
+                        "UPDATE users SET display_name=?, updated_at=CURRENT_TIMESTAMP WHERE telegram_id=?",
+                    )
+                        .bind(displayName, telegramId)
+                        .run();
                 }
 
                 const profile = await env.DB.prepare(
                     "SELECT telegram_id, username, first_name, last_name, display_name, " +
-                    "bio, avatar_url, banner_url, is_public, created_at " +
-                    "FROM users WHERE telegram_id=?"
-                ).bind(telegramId).first();
+                        "bio, avatar_url, banner_url, is_public, created_at " +
+                        "FROM users WHERE telegram_id=?",
+                )
+                    .bind(telegramId)
+                    .first();
 
                 return json({ user: profile }, 200, requestOrigin);
             } catch (error) {
@@ -626,5 +654,5 @@ export default {
         }
 
         return json({ error: "not_found" }, 404, requestOrigin);
-    }
+    },
 };

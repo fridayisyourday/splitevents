@@ -27,7 +27,10 @@ const friendsCss = readProjectFile("css/friends.css");
 const componentsCss = readProjectFile("css/components.css");
 
 test("the seven typography roles remain constant across viewport widths", () => {
-    assert.match(baseCss, /html\s*\{[^}]*font-size:\s*16px;[^}]*-webkit-text-size-adjust:\s*100%;[^}]*text-size-adjust:\s*100%;/s);
+    assert.match(
+        baseCss,
+        /html\s*\{[^}]*font-size:\s*16px;[^}]*-webkit-text-size-adjust:\s*100%;[^}]*text-size-adjust:\s*100%;/s,
+    );
     assert.match(designCss, /--app-font-size-small:\s*0\.75rem;/);
     assert.match(designCss, /--app-font-size-normal:\s*1rem;/);
     assert.match(designCss, /--app-font-size-control:\s*1rem;/);
@@ -37,8 +40,14 @@ test("the seven typography roles remain constant across viewport widths", () => 
     assert.match(designCss, /--app-font-size-large:\s*1\.125rem;/);
     assert.match(designCss, /--app-font-size-display:\s*1\.5rem;/);
     assert.match(designCss, /--app-font-size-hero:\s*2\.4rem;/);
-    assert.match(designCss, /\.app-heading-hero\s*\{[^}]*font-size:\s*var\(--app-font-size-hero\)/s);
-    assert.match(designCss, /\.app-heading-hero\s*\{[^}]*font-weight:\s*var\(--app-font-weight-bold\)/s);
+    assert.match(
+        designCss,
+        /\.app-heading-hero\s*\{[^}]*font-size:\s*var\(--app-font-size-hero\)/s,
+    );
+    assert.match(
+        designCss,
+        /\.app-heading-hero\s*\{[^}]*font-weight:\s*var\(--app-font-weight-bold\)/s,
+    );
     assert.match(designGuide, /шесть семантических ролей/);
     assert.match(designGuide, /ровно \*\*1,6× титульного\*\*/);
 });
@@ -67,7 +76,10 @@ test("event title and description are never line-clamped or hidden", () => {
     assert.match(eventPage, /class="event-card-title app-heading-hero"/);
     assert.doesNotMatch(eventCss.match(/\.event-card-title\s*\{([^}]+)\}/)[1], /font-size\s*:/);
     assert.match(eventCss, /\.event-card-title\s*\{[^}]*width:\s*100%;[^}]*text-align:\s*center;/s);
-    assert.match(eventCss, /@media \(max-width: 640px\)[\s\S]*?\.event-card-artwork\s*\{[^}]*width:\s*42%;[\s\S]*?\.event-card-content\s*\{[^}]*width:\s*58%;/);
+    assert.match(
+        eventCss,
+        /@media \(max-width: 640px\)[\s\S]*?\.event-card-artwork\s*\{[^}]*width:\s*42%;[\s\S]*?\.event-card-content\s*\{[^}]*width:\s*58%;/,
+    );
     assert.match(serverCss, /\.server-card-title\s*\{[^}]*text-wrap:\s*balance;/s);
     assert.match(serverPage, /class="server-card-title app-heading-hero"/);
     assert.match(eventCss, /\.event-card-actions\s*\{[^}]*width:\s*100%;/s);
@@ -81,8 +93,14 @@ test("SQUASH masthead uses the shared hero role and its date remains small", () 
     assert.match(votingPage, /class="squash-hero-date app-meta"/);
     const dateBlock = squashCss.match(/\.squash-hero-date\s*\{([^}]+)\}/);
     assert.ok(dateBlock);
-    assert.doesNotMatch(dateBlock[1], /(?:font-size|font-weight|letter-spacing|line-height|color)\s*:/);
-    assert.match(squashCss, /\.squash-hero-title\s*\{[^}]*font-weight:\s*var\(--app-font-weight-bold\)/s);
+    assert.doesNotMatch(
+        dateBlock[1],
+        /(?:font-size|font-weight|letter-spacing|line-height|color)\s*:/,
+    );
+    assert.match(
+        squashCss,
+        /\.squash-hero-title\s*\{[^}]*font-weight:\s*var\(--app-font-weight-bold\)/s,
+    );
     assert.match(squashCss, /\.squash-hero-title\.app-heading-hero\s*\{[^}]*line-height:\s*\.92/s);
     assert.match(squashCss, /\.squash-hero-subtitle\s*\{[^}]*text-align:\s*left/s);
 });
@@ -93,7 +111,10 @@ test("server titles use the hero role and their text contributes to card height"
     assert.ok(title && content);
     assert.match(serverPage, /class="server-card-title app-heading-hero"/);
     assert.match(title[1], /text-wrap:\s*balance/);
-    assert.doesNotMatch(title[1], /text-overflow:\s*ellipsis|white-space:\s*nowrap|overflow:\s*hidden/);
+    assert.doesNotMatch(
+        title[1],
+        /text-overflow:\s*ellipsis|white-space:\s*nowrap|overflow:\s*hidden/,
+    );
     assert.match(content[1], /position:\s*relative/);
     assert.match(content[1], /grid-row:\s*1/);
 });
@@ -123,8 +144,14 @@ test("server detail labels are large, while capsule values stay compact", () => 
     assert.match(serverCss, /grid-template-columns:\s*minmax\(0, 0\.78fr\) minmax\(0, 1\.22fr\)/);
     assert.match(badge[1], /white-space:\s*nowrap/);
     assert.match(badge[1], /text-overflow:\s*ellipsis/);
-    assert.match(serverCss, /\.server-details-ip-button\s*\{[^}]*min-height:\s*var\(--app-space-11\)/s);
-    assert.match(serverCss, /\.server-details-download\s*\{[^}]*min-height:\s*var\(--app-space-11\)/s);
+    assert.match(
+        serverCss,
+        /\.server-details-ip-button\s*\{[^}]*min-height:\s*var\(--app-space-11\)/s,
+    );
+    assert.match(
+        serverCss,
+        /\.server-details-download\s*\{[^}]*min-height:\s*var\(--app-space-11\)/s,
+    );
 });
 
 test("voting buttons wrap and candidate cards can grow to fit labels", () => {
@@ -136,16 +163,37 @@ test("voting buttons wrap and candidate cards can grow to fit labels", () => {
     assert.match(button[1], /text-wrap:\s*balance/);
     assert.match(suggestion[1], /overflow:\s*visible/);
     assert.doesNotMatch(suggestion[1], /max-height|overflow:\s*hidden/);
-    assert.match(nominationCss, /\.vote-add-card \.vote-candidate-name--label\s*\{[^}]*font-size:\s*var\(--app-font-size-normal\)[^}]*font-weight:\s*var\(--app-font-weight-bold\)/s);
-    assert.match(nominationCss, /\.vote-button\s*\{[^}]*height:\s*auto;[^}]*font-size:\s*var\(--app-font-size-control\)/s);
-    assert.match(nominationCss, /@media \(max-width:\s*380px\)[\s\S]*?\.vote-button\s*\{[^}]*font-size:\s*var\(--app-font-size-control\)/);
-    assert.match(nominationPickerCss, /\.vote-dialog \.vote-candidate-card > \.vote-button\s*\{[^}]*min-height:\s*var\(--app-control-height\)[^}]*font-size:\s*var\(--app-font-size-control-compact\)/s);
-    assert.match(nominationPickerCss, /\.vote-dialog \.vote-grid > \.vote-candidate-card\s*\{[^}]*height:\s*auto/s);
+    assert.match(
+        nominationCss,
+        /\.vote-add-card \.vote-candidate-name--label\s*\{[^}]*font-size:\s*var\(--app-font-size-normal\)[^}]*font-weight:\s*var\(--app-font-weight-bold\)/s,
+    );
+    assert.match(
+        nominationCss,
+        /\.vote-button\s*\{[^}]*height:\s*auto;[^}]*font-size:\s*var\(--app-font-size-control\)/s,
+    );
+    assert.match(
+        nominationCss,
+        /@media \(max-width:\s*380px\)[\s\S]*?\.vote-button\s*\{[^}]*font-size:\s*var\(--app-font-size-control\)/,
+    );
+    assert.match(
+        nominationPickerCss,
+        /\.vote-dialog \.vote-candidate-card > \.vote-button\s*\{[^}]*min-height:\s*var\(--app-control-height\)[^}]*font-size:\s*var\(--app-font-size-control-compact\)/s,
+    );
+    assert.match(
+        nominationPickerCss,
+        /\.vote-dialog \.vote-grid > \.vote-candidate-card\s*\{[^}]*height:\s*auto/s,
+    );
     assert.match(votingPage, /предложить вариант/);
     assert.doesNotMatch(votingPage, /предложить другое/);
     assert.match(votingPage, /добавить номинанта/);
-    assert.match(nominationCardsCss, /\.vote-nomination-card\.vote-carousel-card \.vote-nomination-content \.vote-action-button\s*\{[^}]*min-height:\s*var\(--app-control-height\)/s);
-    assert.match(nominationCarouselCss, /\.vote-nomination-card\.vote-carousel-card\s*\{[^}]*height:\s*280px/s);
+    assert.match(
+        nominationCardsCss,
+        /\.vote-nomination-card\.vote-carousel-card \.vote-nomination-content \.vote-action-button\s*\{[^}]*min-height:\s*var\(--app-control-height\)/s,
+    );
+    assert.match(
+        nominationCarouselCss,
+        /\.vote-nomination-card\.vote-carousel-card\s*\{[^}]*height:\s*280px/s,
+    );
 });
 
 test("the shared text button supports natural height and wrapping", () => {
@@ -160,35 +208,81 @@ test("the shared text button supports natural height and wrapping", () => {
 });
 
 test("large and display roles stay bold across primary interface components", () => {
-    assert.match(pagesCss, /\.section-page-title\s*\{[^}]*font-size:\s*var\(--app-font-size-display\)[^}]*font-weight:\s*var\(--app-font-weight-bold\)/s);
-    assert.match(menuCss, /\.menu-panel-title\s*\{[^}]*font-size:\s*var\(--app-font-size-display\)[^}]*font-weight:\s*var\(--app-font-weight-bold\)/s);
-    assert.match(menuCss, /\.menu-item-label\s*\{[^}]*font-size:\s*var\(--app-font-size-large\)[^}]*font-weight:\s*var\(--app-font-weight-bold\)/s);
-    assert.match(profileCss, /\.profile-nickname\s*\{[^}]*font-size:\s*var\(--app-font-size-large\)[^}]*font-weight:\s*var\(--app-font-weight-bold\)/s);
-    assert.match(profileCss, /\.profile-telegram-tag\s*\{[^}]*font-size:\s*var\(--app-font-size-normal\)/s);
-    assert.match(friendsCss, /\.friend-card-tag\s*\{[^}]*font-size:\s*var\(--app-font-size-normal\)/s);
-    assert.match(nominationCss, /\.vote-nomination-title\s*\{[^}]*font-weight:\s*var\(--app-font-weight-bold\)/s);
-    assert.match(notificationCss, /\.app-notification__title\s*\{[^}]*font-weight:\s*var\(--app-font-weight-bold\)/s);
-    assert.match(friendsCss, /\.friend-card-name\s*\{[^}]*font-weight:\s*var\(--app-font-weight-bold\)/s);
-    assert.match(componentsCss, /\.ui-button\s*\{[^}]*font-weight:\s*var\(--app-button-font-weight\)/s);
+    assert.match(
+        pagesCss,
+        /\.section-page-title\s*\{[^}]*font-size:\s*var\(--app-font-size-display\)[^}]*font-weight:\s*var\(--app-font-weight-bold\)/s,
+    );
+    assert.match(
+        menuCss,
+        /\.menu-panel-title\s*\{[^}]*font-size:\s*var\(--app-font-size-display\)[^}]*font-weight:\s*var\(--app-font-weight-bold\)/s,
+    );
+    assert.match(
+        menuCss,
+        /\.menu-item-label\s*\{[^}]*font-size:\s*var\(--app-font-size-large\)[^}]*font-weight:\s*var\(--app-font-weight-bold\)/s,
+    );
+    assert.match(
+        profileCss,
+        /\.profile-nickname\s*\{[^}]*font-size:\s*var\(--app-font-size-large\)[^}]*font-weight:\s*var\(--app-font-weight-bold\)/s,
+    );
+    assert.match(
+        profileCss,
+        /\.profile-telegram-tag\s*\{[^}]*font-size:\s*var\(--app-font-size-normal\)/s,
+    );
+    assert.match(
+        friendsCss,
+        /\.friend-card-tag\s*\{[^}]*font-size:\s*var\(--app-font-size-normal\)/s,
+    );
+    assert.match(
+        nominationCss,
+        /\.vote-nomination-title\s*\{[^}]*font-weight:\s*var\(--app-font-weight-bold\)/s,
+    );
+    assert.match(
+        notificationCss,
+        /\.app-notification__title\s*\{[^}]*font-weight:\s*var\(--app-font-weight-bold\)/s,
+    );
+    assert.match(
+        friendsCss,
+        /\.friend-card-name\s*\{[^}]*font-weight:\s*var\(--app-font-weight-bold\)/s,
+    );
+    assert.match(
+        componentsCss,
+        /\.ui-button\s*\{[^}]*font-weight:\s*var\(--app-button-font-weight\)/s,
+    );
     assert.match(designCss, /--app-button-font-weight:\s*var\(--app-font-weight-bold\)/);
 });
 
 test("all CSS font sizes use one of the six semantic tokens", () => {
     const stylesheets = [
-        "css/base.css", "css/components.css", "css/design-system.css", "css/events.css",
-        "css/friends.css", "css/layout.css", "css/menu.css", "css/nominations.css",
-        "css/nominations-cards.css", "css/nominations-carousel.css", "css/nominations-picker.css",
-        "css/notifications.css", "css/pages.css", "css/profile.css", "css/servers.css", "css/squash.css"
+        "css/base.css",
+        "css/components.css",
+        "css/design-system.css",
+        "css/events.css",
+        "css/friends.css",
+        "css/layout.css",
+        "css/menu.css",
+        "css/nominations.css",
+        "css/nominations-cards.css",
+        "css/nominations-carousel.css",
+        "css/nominations-picker.css",
+        "css/notifications.css",
+        "css/pages.css",
+        "css/profile.css",
+        "css/servers.css",
+        "css/squash.css",
     ];
-    const allowed = /^var\(--app-font-size-(?:small|normal|control-compact|control|large|display|hero)\)$|^inherit$/;
+    const allowed =
+        /^var\(--app-font-size-(?:small|normal|control-compact|control|large|display|hero)\)$|^inherit$/;
     for (const path of stylesheets) {
         const css = readProjectFile(path);
-        assert.doesNotMatch(css, /--app-font-size-(?!small\b|normal\b|control-compact\b|control\b|large\b|display\b|hero\b)[A-Za-z0-9_-]+/);
+        assert.doesNotMatch(
+            css,
+            /--app-font-size-(?!small\b|normal\b|control-compact\b|control\b|large\b|display\b|hero\b)[A-Za-z0-9_-]+/,
+        );
         for (const match of css.matchAll(/font-size\s*:\s*([^;]+);/g)) {
             const isRootFontBaseline = path === "css/base.css" && match[1].trim() === "16px";
             assert.ok(
                 allowed.test(match[1].trim()) || isRootFontBaseline,
-                path + " has an unapproved font size: " + match[0]
+                path + " has an unapproved font size: " + match[0],
             );
         }
         assert.doesNotMatch(css, /word-break:\s*break-all/);
@@ -204,13 +298,24 @@ test("font weights use regular, medium and bold semantic tokens", () => {
 });
 
 test("server page resets expanded gallery state whenever navigation leaves it", () => {
-    assert.match(serverPage, /window\.addEventListener\("splitevents:menu-page", handleMenuPageChange\)/);
-    assert.match(serverPage, /window\.removeEventListener\("splitevents:menu-page", handleMenuPageChange\)/);
-    assert.match(serverPage, /if \(event\.detail\?\.page !== "servers"\)\s*\{\s*resetServerPageState\(\);/);
+    assert.match(
+        serverPage,
+        /window\.addEventListener\("splitevents:menu-page", handleMenuPageChange\)/,
+    );
+    assert.match(
+        serverPage,
+        /window\.removeEventListener\("splitevents:menu-page", handleMenuPageChange\)/,
+    );
+    assert.match(
+        serverPage,
+        /if \(event\.detail\?\.page !== "servers"\)\s*\{\s*resetServerPageState\(\);/,
+    );
 });
 
 test("event descriptions wrap into multiple lines on mobile", () => {
-    const mobileDescription = eventCss.match(/@media \(max-width: 760px\)[\s\S]*?\.event-card-description\s*\{([^}]+)\}/);
+    const mobileDescription = eventCss.match(
+        /@media \(max-width: 760px\)[\s\S]*?\.event-card-description\s*\{([^}]+)\}/,
+    );
     assert.ok(mobileDescription);
     assert.match(mobileDescription[1], /white-space:\s*normal;/);
     assert.doesNotMatch(mobileDescription[1], /text-overflow|overflow:\s*hidden/);

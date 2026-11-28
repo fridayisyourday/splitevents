@@ -1,95 +1,95 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import { fetchPublicProfile } from "../../js/api.js";
-import { getTelegramInitData } from "../../js/telegram.js";
-import { getSafeProfileImageUrl } from "../../js/pages/profile-presentation.js";
-import { getCurrentPage, getPublicUserId } from "../../js/navigation.js";
+    import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+    import { fetchPublicProfile } from "../../js/api.js";
+    import { getTelegramInitData } from "../../js/telegram.js";
+    import { getSafeProfileImageUrl } from "../../js/pages/profile-presentation.js";
+    import { getCurrentPage, getPublicUserId } from "../../js/navigation.js";
 
-const initData = getTelegramInitData();
-const status = ref("idle");
-const profile = ref(null);
-const avatarLoaded = ref(false);
-const bannerLoaded = ref(false);
-const avatarFailed = ref(false);
-const bannerFailed = ref(false);
-let requestRevision = 0;
+    const initData = getTelegramInitData();
+    const status = ref("idle");
+    const profile = ref(null);
+    const avatarLoaded = ref(false);
+    const bannerLoaded = ref(false);
+    const avatarFailed = ref(false);
+    const bannerFailed = ref(false);
+    let requestRevision = 0;
 
-const avatarUrl = computed(() => getSafeProfileImageUrl(profile.value?.avatar_url));
-const bannerUrl = computed(() => getSafeProfileImageUrl(profile.value?.banner_url));
+    const avatarUrl = computed(() => getSafeProfileImageUrl(profile.value?.avatar_url));
+    const bannerUrl = computed(() => getSafeProfileImageUrl(profile.value?.banner_url));
 
-function getDisplayName() {
-    const value = profile.value?.display_name;
-    return typeof value === "string" && value.trim() ? value.trim() : "пользователь";
-}
-
-function getUsername() {
-    const value = profile.value?.username;
-    const username = typeof value === "string" ? value.trim().replace(/^@/, "") : "";
-    return username ? "@" + username : "тег не указан";
-}
-
-async function loadProfile(publicId) {
-    const currentRevision = ++requestRevision;
-    profile.value = null;
-    avatarLoaded.value = false;
-    bannerLoaded.value = false;
-    avatarFailed.value = false;
-    bannerFailed.value = false;
-
-    if (!initData || !/^[0-9a-f]{32}$/i.test(publicId || "")) {
-        status.value = "error";
-        return;
+    function getDisplayName() {
+        const value = profile.value?.display_name;
+        return typeof value === "string" && value.trim() ? value.trim() : "пользователь";
     }
 
-    status.value = "loading";
-
-    try {
-        const user = await fetchPublicProfile(initData, publicId);
-        if (currentRevision !== requestRevision) return;
-        profile.value = user;
-        status.value = "ready";
-    } catch (error) {
-        if (currentRevision !== requestRevision) return;
-        console.error("SplitEvents: public profile failed", error);
-        status.value = "error";
+    function getUsername() {
+        const value = profile.value?.username;
+        const username = typeof value === "string" ? value.trim().replace(/^@/, "") : "";
+        return username ? "@" + username : "тег не указан";
     }
-}
 
-function handleRouteChange() {
-    if (getCurrentPage() === "users") {
-        void loadProfile(getPublicUserId());
-    } else {
+    async function loadProfile(publicId) {
+        const currentRevision = ++requestRevision;
+        profile.value = null;
+        avatarLoaded.value = false;
+        bannerLoaded.value = false;
+        avatarFailed.value = false;
+        bannerFailed.value = false;
+
+        if (!initData || !/^[0-9a-f]{32}$/i.test(publicId || "")) {
+            status.value = "error";
+            return;
+        }
+
+        status.value = "loading";
+
+        try {
+            const user = await fetchPublicProfile(initData, publicId);
+            if (currentRevision !== requestRevision) return;
+            profile.value = user;
+            status.value = "ready";
+        } catch (error) {
+            if (currentRevision !== requestRevision) return;
+            console.error("SplitEvents: public profile failed", error);
+            status.value = "error";
+        }
+    }
+
+    function handleRouteChange() {
+        if (getCurrentPage() === "users") {
+            void loadProfile(getPublicUserId());
+        } else {
+            requestRevision += 1;
+        }
+    }
+
+    function handleAvatarLoad() {
+        avatarLoaded.value = true;
+    }
+
+    function handleBannerLoad() {
+        bannerLoaded.value = true;
+    }
+
+    function handleAvatarError() {
+        avatarFailed.value = true;
+        avatarLoaded.value = false;
+    }
+
+    function handleBannerError() {
+        bannerFailed.value = true;
+        bannerLoaded.value = false;
+    }
+
+    onMounted(() => {
+        window.addEventListener("hashchange", handleRouteChange);
+        if (getCurrentPage() === "users") void loadProfile(getPublicUserId());
+    });
+
+    onBeforeUnmount(() => {
         requestRevision += 1;
-    }
-}
-
-function handleAvatarLoad() {
-    avatarLoaded.value = true;
-}
-
-function handleBannerLoad() {
-    bannerLoaded.value = true;
-}
-
-function handleAvatarError() {
-    avatarFailed.value = true;
-    avatarLoaded.value = false;
-}
-
-function handleBannerError() {
-    bannerFailed.value = true;
-    bannerLoaded.value = false;
-}
-
-onMounted(() => {
-    window.addEventListener("hashchange", handleRouteChange);
-    if (getCurrentPage() === "users") void loadProfile(getPublicUserId());
-});
-
-onBeforeUnmount(() => {
-    requestRevision += 1;
-    window.removeEventListener("hashchange", handleRouteChange);
-});
+        window.removeEventListener("hashchange", handleRouteChange);
+    });
 </script>
 
 <template>
@@ -104,13 +104,27 @@ onBeforeUnmount(() => {
                         aria-live="polite"
                         aria-label="загрузка профиля"
                     >
-                        <svg class="lucide-icon friends-loading-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-loader-circle"></use></svg>
+                        <svg
+                            class="lucide-icon friends-loading-spinner"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                        >
+                            <use href="#icon-loader-circle"></use>
+                        </svg>
                     </div>
 
                     <div v-else-if="status === 'error'" class="public-profile-status">
                         <div class="empty-state" role="status" aria-live="polite">
                             <p class="empty-state-message">не удалось открыть профиль</p>
-                            <p class="empty-state-note">возможно, пользователь больше не зарегистрирован</p>
+                            <p class="empty-state-note">
+                                возможно, пользователь больше не зарегистрирован
+                            </p>
                         </div>
                     </div>
 
@@ -129,7 +143,7 @@ onBeforeUnmount(() => {
                                 :hidden="!bannerLoaded"
                                 @load="handleBannerLoad"
                                 @error="handleBannerError"
-                            >
+                            />
 
                             <div class="profile-avatar">
                                 <img
@@ -141,13 +155,25 @@ onBeforeUnmount(() => {
                                     :hidden="!avatarLoaded"
                                     @load="handleAvatarLoad"
                                     @error="handleAvatarError"
-                                >
+                                />
                                 <div
                                     class="profile-avatar-placeholder"
                                     :hidden="Boolean(avatarUrl) && avatarLoaded && !avatarFailed"
                                     aria-hidden="true"
                                 >
-                                    <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-user-round"></use></svg>
+                                    <svg
+                                        class="lucide-icon"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                        focusable="false"
+                                    >
+                                        <use href="#icon-user-round"></use>
+                                    </svg>
                                 </div>
                             </div>
                         </div>

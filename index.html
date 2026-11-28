@@ -1,78 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    >
-    <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#FFFFFF">
-    <meta
-        name="description"
-        content="SplitEvents — приложение для совместных мероприятий, дружеских номинаций и сервера Minecraft."
-    >
-    <meta name="robots" content="index, follow">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="theme-color" content="#FFFFFF" />
+        <meta
+            name="description"
+            content="SplitEvents — приложение для совместных мероприятий, дружеских номинаций и сервера Minecraft."
+        />
+        <meta name="robots" content="index, follow" />
 
-    <title>Сплит — SplitEvents</title>
+        <title>Сплит — SplitEvents</title>
 
-    <link
-        rel="canonical"
-        href="https://fridayisyourday.github.io/splitevents/"
-    >
+        <link rel="canonical" href="https://fridayisyourday.github.io/splitevents/" />
 
-    <!-- Telegram SDK подключается до модулей приложения. -->
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script>
-        (function () {
-            const telegramScheme = window.Telegram && window.Telegram.WebApp
-                ? window.Telegram.WebApp.colorScheme
-                : null;
-            const systemDark = window.matchMedia
-                && window.matchMedia("(prefers-color-scheme: dark)").matches;
-            let savedScheme = null;
-            try {
-                savedScheme = window.localStorage.getItem("splitevents-color-scheme");
-            } catch {
-                savedScheme = null;
-            }
-            const scheme = savedScheme === "dark" || savedScheme === "light"
-                ? savedScheme
-                : (telegramScheme === "dark" || telegramScheme === "light"
-                    ? telegramScheme
-                    : (systemDark ? "dark" : "light"));
-            document.documentElement.dataset.colorScheme = scheme;
-            const themeColor = document.querySelector('meta[name="theme-color"]');
-            if (themeColor) themeColor.content = scheme === "dark" ? "#000000" : "#FFFFFF";
-        })();
-    </script>
+        <!-- Telegram SDK подключается до модулей приложения. -->
+        <script src="https://telegram.org/js/telegram-web-app.js"></script>
+        <script>
+            (function () {
+                const telegramScheme =
+                    window.Telegram && window.Telegram.WebApp
+                        ? window.Telegram.WebApp.colorScheme
+                        : null;
+                const systemDark =
+                    window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                let savedScheme = null;
+                try {
+                    savedScheme = window.localStorage.getItem("splitevents-color-scheme");
+                } catch {
+                    savedScheme = null;
+                }
+                const scheme =
+                    savedScheme === "dark" || savedScheme === "light"
+                        ? savedScheme
+                        : telegramScheme === "dark" || telegramScheme === "light"
+                          ? telegramScheme
+                          : systemDark
+                            ? "dark"
+                            : "light";
+                document.documentElement.dataset.colorScheme = scheme;
+                const themeColor = document.querySelector('meta[name="theme-color"]');
+                if (themeColor) themeColor.content = scheme === "dark" ? "#000000" : "#FFFFFF";
+            })();
+        </script>
 
-    <!-- Общие стили приложения. -->
-    <link rel="stylesheet" href="./css/base.css">
-    <link rel="stylesheet" href="./css/components.css">
-    <link rel="stylesheet" href="./css/layout.css">
-    <link rel="stylesheet" href="./css/menu.css">
-    <link rel="stylesheet" href="./css/profile.css">
-    <link rel="stylesheet" href="./css/friends.css">
-    <link rel="stylesheet" href="./css/pages.css">
-    <link rel="stylesheet" href="./css/events.css">
-    <link rel="stylesheet" href="./css/servers.css">
-    <link rel="stylesheet" href="./css/nominations.css">
-    <link rel="stylesheet" href="./css/nominations-carousel.css">
-    <link rel="stylesheet" href="./css/nominations-picker.css">
-    <link rel="stylesheet" href="./css/nominations-cards.css">
-    <link rel="stylesheet" href="./css/squash.css">
-    <link rel="stylesheet" href="./css/design-system.css">
-    <link rel="stylesheet" href="./css/notifications.css">
+        <!-- Общие стили приложения. -->
+        <link rel="stylesheet" href="./css/base.css" />
+        <link rel="stylesheet" href="./css/components.css" />
+        <link rel="stylesheet" href="./css/layout.css" />
+        <link rel="stylesheet" href="./css/menu.css" />
+        <link rel="stylesheet" href="./css/profile.css" />
+        <link rel="stylesheet" href="./css/friends.css" />
+        <link rel="stylesheet" href="./css/pages.css" />
+        <link rel="stylesheet" href="./css/events.css" />
+        <link rel="stylesheet" href="./css/servers.css" />
+        <link rel="stylesheet" href="./css/nominations.css" />
+        <link rel="stylesheet" href="./css/nominations-carousel.css" />
+        <link rel="stylesheet" href="./css/nominations-picker.css" />
+        <link rel="stylesheet" href="./css/nominations-cards.css" />
+        <link rel="stylesheet" href="./css/squash.css" />
+        <link rel="stylesheet" href="./css/design-system.css" />
+        <link rel="stylesheet" href="./css/notifications.css" />
 
-    <!-- ES-модуль приложения загружает остальные JS-модули. -->
-    <script type="module" src="/src/main.js"></script>
-</head>
+        <!-- ES-модуль приложения загружает остальные JS-модули. -->
+        <script type="module" src="/src/main.js"></script>
+    </head>
 
-<body>
-    <div id="app-root"></div>
-    <noscript>
-        <p>Для работы SplitEvents необходимо включить JavaScript.</p>
-    </noscript>
-</body>
+    <body>
+        <div id="app-root"></div>
+        <noscript>
+            <p>Для работы SplitEvents необходимо включить JavaScript.</p>
+        </noscript>
+    </body>
 </html>

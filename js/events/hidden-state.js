@@ -1,8 +1,5 @@
 /* Per-user, per-device hidden-event state. */
-import {
-    readEventIdSet,
-    writeEventIdSet
-} from "./storage.js";
+import { readEventIdSet, writeEventIdSet } from "./storage.js";
 
 const STORAGE_PREFIX = "splitevents:hidden-events:v1:";
 

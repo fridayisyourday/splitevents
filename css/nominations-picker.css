@@ -49,7 +49,6 @@
     }
 }
 
-
 /* Both nominee dialogs use the same fixed frame and scroll their contents internally. */
 .vote-dialog--nomination,
 .vote-picker-overlay .vote-dialog {
@@ -97,7 +96,6 @@
     border-radius: 50%;
 }
 
-
 /* A single card occupies one normal grid column instead of stretching across the row. */
 .vote-dialog--nomination .vote-grid > .vote-candidate-card:only-child,
 .vote-picker-overlay .vote-grid > .vote-candidate-card:only-child {
@@ -107,7 +105,6 @@
     max-width: none;
     margin: 0;
 }
-
 
 /* Keep every nominee-picker tile on the same grid and visual scale. */
 .vote-dialog {
@@ -226,7 +223,6 @@
     width: calc(100% - 12px);
     justify-self: center;
 }
-
 
 /* Keep long nominee actions fully inside narrow two-column picker cards. */
 .vote-dialog .vote-candidate-card > .vote-button {

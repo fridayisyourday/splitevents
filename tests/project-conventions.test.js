@@ -7,26 +7,21 @@ import test from "node:test";
 const projectRoot = fileURLToPath(new URL("../", import.meta.url));
 
 function collectFiles(directory) {
-    return readdirSync(join(projectRoot, directory), { withFileTypes: true })
-        .flatMap((entry) => {
-            const path = join(directory, entry.name);
-            return entry.isDirectory() ? collectFiles(path) : [path];
-        });
+    return readdirSync(join(projectRoot, directory), { withFileTypes: true }).flatMap((entry) => {
+        const path = join(directory, entry.name);
+        return entry.isDirectory() ? collectFiles(path) : [path];
+    });
 }
 
 test("local JavaScript and CSS assets rely on Vite fingerprinting", () => {
-    const sourceFiles = [
-        "index.html",
-        ...collectFiles("js"),
-        ...collectFiles("src")
-    ];
+    const sourceFiles = ["index.html", ...collectFiles("js"), ...collectFiles("src")];
 
     for (const path of sourceFiles) {
         const content = readFileSync(join(projectRoot, path), "utf8");
         assert.doesNotMatch(
             content,
             /\.(?:m?js|css)\?v=/,
-            path + " must not contain a manual cache-busting query"
+            path + " must not contain a manual cache-busting query",
         );
     }
 });

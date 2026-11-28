@@ -26,7 +26,10 @@
     gap: var(--app-content-gap);
     padding: var(--app-space-3);
     transform-origin: center center;
-    transition: transform 220ms ease, opacity 220ms ease, filter 220ms ease;
+    transition:
+        transform 220ms ease,
+        opacity 220ms ease,
+        filter 220ms ease;
     zoom: 0.86;
 }
 
