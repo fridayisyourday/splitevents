@@ -15,7 +15,9 @@ function readRule(source, selector) {
 
 function readMedia(source, query) {
     const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const match = source.match(new RegExp("@media \\(" + escaped + "\\) \\{([\\s\\S]*?)\\n\\}", "m"));
+    const match = source.match(
+        new RegExp("@media \\(" + escaped + "\\) \\{([\\s\\S]*?)\\n\\}", "m"),
+    );
 
     assert.ok(match, "expected media query: " + query);
     return match[1];
@@ -38,15 +40,12 @@ test("event mobile layout keeps only values that differ from the base card", () 
     assert.match(baseCard, /height: auto/);
     assert.deepEqual(declarations(mobileCard), ["min-height: 300px"]);
     assert.match(baseContent, /padding: var\(--app-container-padding\)/);
-    assert.deepEqual(
-        declarations(mobileContent),
-        [
-            "flex-basis: 58%",
-            "width: 58%",
-            "min-height: 300px",
-            "gap: var(--app-space-2-5)",
-        ],
-    );
+    assert.deepEqual(declarations(mobileContent), [
+        "flex-basis: 58%",
+        "width: 58%",
+        "min-height: 300px",
+        "gap: var(--app-space-2-5)",
+    ]);
 });
 
 test("event mobile actions and unchanged metadata rules reuse their base styles", () => {
@@ -92,10 +91,7 @@ test("friends responsive dimensions remain different from the base card", () => 
 
     assert.match(baseCard, /min-height: 84px/);
     assert.match(baseCard, /gap: var\(--app-content-gap-relaxed\)/);
-    assert.deepEqual(declarations(mobileCard), [
-        "min-height: 78px",
-        "gap: var(--app-space-3)",
-    ]);
+    assert.deepEqual(declarations(mobileCard), ["min-height: 78px", "gap: var(--app-space-3)"]);
     assert.deepEqual(declarations(mobileAvatar), [
         "flex-basis: 52px",
         "width: 52px",
