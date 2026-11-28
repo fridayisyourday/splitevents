@@ -46,15 +46,16 @@ test("server card button has equal horizontal and bottom inset", () => {
 
 test("all stylesheets are linked without manual cache keys", () => {
     const html = read("index.html");
-    const stylesheets = html.match(/<link\\s+rel="stylesheet"[^>]*>/g) || [];
+    const stylesheets = html
+        .split("\n")
+        .filter((line) => line.includes('<link rel="stylesheet"'));
 
     assert.equal(stylesheets.length, 16);
     for (const stylesheet of stylesheets) {
-        assert.match(stylesheet, /href="[^"]+\\.css"/);
-        assert.doesNotMatch(stylesheet, /\\?v=/);
+        assert.ok(stylesheet.includes(".css"));
+        assert.ok(!stylesheet.includes("?v="));
     }
 });
-
 test("all content gaps use the shared semantic spacing scale", () => {
     const design = read("css/design-system.css");
     for (const [token, value] of [
