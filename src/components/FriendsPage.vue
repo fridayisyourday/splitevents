@@ -2,7 +2,11 @@
     import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
     import { fetchFriends } from "../../js/api.js";
     import { getTelegramInitData } from "../../js/telegram.js";
-    import { getSafeProfileImageUrl } from "../../js/pages/profile-presentation.js";
+    import {
+        getProfileDisplayName,
+        getProfileUsername,
+        getSafeProfileImageUrl,
+    } from "../../js/pages/profile-presentation.js";
     import { getCurrentPage } from "../../js/navigation.js";
 
     const initData = getTelegramInitData();
@@ -32,17 +36,6 @@
         return getSafeProfileImageUrl(user.avatar_url);
     }
 
-    function getDisplayName(user) {
-        return typeof user.display_name === "string" && user.display_name.trim()
-            ? user.display_name.trim()
-            : "пользователь";
-    }
-
-    function getUsername(user) {
-        const username =
-            typeof user.username === "string" ? user.username.trim().replace(/^@/, "") : "";
-        return username ? "@" + username : "тег не указан";
-    }
 
     function markAvatarLoaded(publicId) {
         loadedAvatarIds.add(publicId);
@@ -175,7 +168,7 @@
                             :key="user.public_id"
                             class="friend-card"
                             type="button"
-                            :aria-label="'открыть профиль: ' + getDisplayName(user)"
+                            :aria-label="'открыть профиль: ' + getProfileDisplayName(user)"
                             @click="openProfile(user.public_id)"
                         >
                             <span class="friend-card-avatar">
@@ -211,8 +204,8 @@
                                 />
                             </span>
                             <span class="friend-card-copy">
-                                <span class="friend-card-name">{{ getDisplayName(user) }}</span>
-                                <span class="friend-card-tag">{{ getUsername(user) }}</span>
+                                <span class="friend-card-name">{{ getProfileDisplayName(user) }}</span>
+                                <span class="friend-card-tag">{{ getProfileUsername(user) }}</span>
                             </span>
                         </button>
                     </div>
