@@ -210,17 +210,6 @@
     border-radius: 0;
 }
 
-.vote-nomination-card .vote-duo-logo-part {
-    width: 50%;
-    max-width: 50%;
-    height: 100%;
-    min-width: 0;
-    flex: 0 0 50%;
-    border: 0;
-    border-radius: 0;
-    object-fit: cover;
-}
-
 /* Carousel controls are positioned below the current card by nominations-carousel.css. */
 
 @media (max-width: 640px) {
