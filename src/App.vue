@@ -11,6 +11,7 @@
     import UserProfilePage from "./components/UserProfilePage.vue";
     import { initTelegram, setTelegramBackButtonVisible } from "../js/telegram.js";
     import { VALID_PAGES, getCurrentPage, getPageHash } from "../js/navigation.js";
+    import { APP_EVENTS } from "../js/app-events.js";
 
     const pageTitles = {
         home: "Сплит — SplitEvents",
@@ -34,7 +35,7 @@
         currentPage.value = getCurrentPage();
 
         window.dispatchEvent(
-            new CustomEvent("splitevents:menu-page", {
+            new CustomEvent(APP_EVENTS.menuPage, {
                 detail: { page: currentPage.value },
             }),
         );
@@ -66,7 +67,7 @@
     function handleHashChange() {
         if (menuOpen) {
             window.dispatchEvent(
-                new CustomEvent("splitevents:menu-command", {
+                new CustomEvent(APP_EVENTS.menuCommand, {
                     detail: { action: "close", restoreFocus: false },
                 }),
             );
@@ -77,7 +78,7 @@
     function handleBack() {
         if (menuOpen) {
             window.dispatchEvent(
-                new CustomEvent("splitevents:menu-command", {
+                new CustomEvent(APP_EVENTS.menuCommand, {
                     detail: { action: "close", restoreFocus: true },
                 }),
             );
@@ -102,15 +103,15 @@
     }
 
     onMounted(() => {
-        window.addEventListener("splitevents:menu-state", handleMenuState);
-        window.addEventListener("splitevents:rerender", handleRerender);
+        window.addEventListener(APP_EVENTS.menuState, handleMenuState);
+        window.addEventListener(APP_EVENTS.rerender, handleRerender);
         window.addEventListener("hashchange", handleHashChange);
         window.addEventListener("pageshow", handlePageShow);
 
         initTelegram({ onBack: handleBack });
 
         window.dispatchEvent(
-            new CustomEvent("splitevents:menu-command", {
+            new CustomEvent(APP_EVENTS.menuCommand, {
                 detail: { action: "sync-state" },
             }),
         );
@@ -119,8 +120,8 @@
     });
 
     onBeforeUnmount(() => {
-        window.removeEventListener("splitevents:menu-state", handleMenuState);
-        window.removeEventListener("splitevents:rerender", handleRerender);
+        window.removeEventListener(APP_EVENTS.menuState, handleMenuState);
+        window.removeEventListener(APP_EVENTS.rerender, handleRerender);
         window.removeEventListener("hashchange", handleHashChange);
         window.removeEventListener("pageshow", handlePageShow);
     });
