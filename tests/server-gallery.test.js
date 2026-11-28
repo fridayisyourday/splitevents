@@ -67,7 +67,7 @@ test("carousel clone normalization is committed before transitions are restored"
         "utf8",
     );
     const handlerStart = component.indexOf("async function normalizeGalleryLoop");
-    const handlerEnd = component.indexOf("\nfunction toggleServerDetails", handlerStart);
+    const handlerEnd = component.indexOf("function toggleServerDetails", handlerStart);
     assert.ok(handlerStart >= 0 && handlerEnd > handlerStart);
 
     const handler = component.slice(handlerStart, handlerEnd);
