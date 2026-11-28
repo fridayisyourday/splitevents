@@ -33,7 +33,7 @@ async function inspectTelegramBotToken(botToken) {
         return telegramBotProbe.result;
     }
 
-    let result = "telegram_api_unavailable";
+    let result;
     try {
         const response = await fetch("https://api.telegram.org/bot" + botToken + "/getMe");
         const payload = await response.json();
