@@ -1,5 +1,6 @@
 <script setup>
     import { onBeforeUnmount, onMounted, ref } from "vue";
+    import { APP_EVENTS } from "../../js/app-events.js";
 
     const MAX_VISIBLE_NOTIFICATIONS = 3;
     const DEFAULT_DURATION = 5000;
@@ -40,11 +41,11 @@
     }
 
     onMounted(() => {
-        window.addEventListener("splitevents:notification", handleNotification);
+        window.addEventListener(APP_EVENTS.notification, handleNotification);
     });
 
     onBeforeUnmount(() => {
-        window.removeEventListener("splitevents:notification", handleNotification);
+        window.removeEventListener(APP_EVENTS.notification, handleNotification);
         Array.from(timers.keys()).forEach(dismiss);
     });
 </script>
