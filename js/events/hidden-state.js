@@ -2,7 +2,7 @@
 import {
     readEventIdSet,
     writeEventIdSet
-} from "./storage.js?v=20261126-1";
+} from "./storage.js";
 
 const STORAGE_PREFIX = "splitevents:hidden-events:v1:";
 

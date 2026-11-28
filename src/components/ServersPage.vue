@@ -1,6 +1,6 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, reactive, ref } from "vue";
-import { SERVERS } from "../../js/servers/data.js?v=20261127-5";
+import { SERVERS } from "../../js/servers/data.js";
 import {
     getInitialServerGalleryPosition,
     getNextServerGalleryPosition,
@@ -8,8 +8,8 @@ import {
     getServerGallerySlides,
     isServerGalleryClonePosition,
     normalizeServerGalleryPosition
-} from "../../js/servers/gallery.js?v=20261128-1";
-import { notifyError, notifySuccess } from "../../js/notifications.js?v=20261127-1";
+} from "../../js/servers/gallery.js";
+import { notifyError, notifySuccess } from "../../js/notifications.js";
 
 const expandedServerId = ref("");
 const galleryIndexes = ref({});

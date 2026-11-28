@@ -1,6 +1,6 @@
 /* Eligibility rules for each published nomination. Runtime selections live in state.js. */
-import { NOMINEES } from "./nominees.js?v=20261127-2";
-import { validateNominationDatabase } from "./validate.js?v=20261126-1";
+import { NOMINEES } from "./nominees.js";
+import { validateNominationDatabase } from "./validate.js";
 
 const NOMINATION_RECORDS = [
     {

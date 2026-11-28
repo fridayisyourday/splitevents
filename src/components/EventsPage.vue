@@ -1,18 +1,18 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import { EVENTS } from "../../js/events/data.js?v=20261126-10";
+import { EVENTS } from "../../js/events/data.js";
 import {
     getActiveEventsCount,
     getNextActiveEventExpiry
-} from "../../js/events/active-state.js?v=20261126-2";
+} from "../../js/events/active-state.js";
 import {
     getHiddenEventIds,
     hideEvent,
     unhideEvent
-} from "../../js/events/hidden-state.js?v=20261126-3";
-import { getTelegramUserId } from "../../js/telegram.js?v=20261126-6";
-import { getEventCoverUrl, getSafeImageKitUrl, IMAGEKIT_FOLDERS } from "../../js/media.js?v=20261127-3";
-import { getCurrentPage } from "../../js/navigation.js?v=20261127-1";
+} from "../../js/events/hidden-state.js";
+import { getTelegramUserId } from "../../js/telegram.js";
+import { getEventCoverUrl, getSafeImageKitUrl, IMAGEKIT_FOLDERS } from "../../js/media.js";
+import { getCurrentPage } from "../../js/navigation.js";
 
 const userId = getTelegramUserId();
 const hiddenIds = ref(getHiddenEventIds(userId));
