@@ -1,7 +1,7 @@
 import {
     getServerBannerUrl,
     getServerGalleryImageUrl
-} from "../media.js?v=20261127-3";
+} from "../media.js";
 
 export const SERVERS = [
     {

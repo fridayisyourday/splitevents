@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref, watch } from "vue";
-import { getSafeImageKitUrl, IMAGEKIT_FOLDERS } from "../../js/media.js?v=20261127-3";
+import { getSafeImageKitUrl, IMAGEKIT_FOLDERS } from "../../js/media.js";
 
 const props = defineProps({
     person: { type: Object, required: true },

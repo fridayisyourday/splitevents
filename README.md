@@ -8,6 +8,7 @@ Telegram Mini App для совместных мероприятий, профи
 - Точка входа: `index.html` → `src/main.js` → `src/App.vue`.
 - Frontend: Vue 3 + Vite. Все страницы, шапка, навигация, карточки номинаций, карусель и окна выбора реализованы Vue-компонентами. Общие разбор и генерация hash-маршрутов находятся в `js/navigation.js`; каталог номинантов, состояние выбора и расчёт локального бюллетеня — в отдельных JS-модулях.
 - Для разработки: `npm install`, затем `npm run dev`; production-сборка — `npm run build`.
+- Единые правила форматирования и вкладов в проект — `CONTRIBUTING.md` и `.editorconfig`.
 - Маршруты: `#/`, `#/profile`, `#/friends`, `#/users/<public_id>`, `#/events`, `#/servers`, `#/nominations?event=...`.
 - Backend: Cloudflare Worker (`worker/index.js`) + D1. Профиль пользователя, отображаемое имя, аватар и баннер синхронизируются с сервером после проверки Telegram `initData`.
 - Собственный аватар ImageKit имеет приоритет; до его загрузки используется фото Telegram, полученное из подписанного `initData`. Собственные аватары и баннеры профилей, обложки событий, изображения номинантов и изображения серверов хранятся в ImageKit Media Library; приватный ImageKit API key хранится только в секрете Worker. D1 хранит ссылки, file ID и случайный стабильный публичный ID для перехода к профилю.
@@ -18,83 +19,104 @@ Telegram Mini App для совместных мероприятий, профи
 
 ```text
 /
+├── .github/
+│   └── workflows/quality.yml
+├── .editorconfig
+├── .gitattributes
+├── .gitignore
+├── CONTRIBUTING.md
 ├── index.html
 ├── src/
 │   ├── main.js
 │   ├── App.vue
-│   ├── components/
-│   │   ├── AppHeader.vue
-│   │   ├── EventsPage.vue
-│   │   ├── FriendsPage.vue
-│   │   ├── HomePage.vue
-│   │   ├── NominationCard.vue
-│   │   ├── NominationsPage.vue
-│   │   ├── NotificationRegion.vue
-│   │   ├── NomineeVisual.vue
-│   │   ├── ProfilePage.vue
-│   │   ├── ServersPage.vue
-│   │   └── UserProfilePage.vue
-├── vite.config.js
-├── README.md
-├── assets/
-│   ├── events/
-│   └── nominees/
-├── .github/
-│   └── workflows/
-│       └── quality.yml
+│   └── components/
+│       ├── AppHeader.vue
+│       ├── EventsPage.vue
+│       ├── FriendsPage.vue
+│       ├── HomePage.vue
+│       ├── NominationCard.vue
+│       ├── NominationsPage.vue
+│       ├── NomineeVisual.vue
+│       ├── NotificationRegion.vue
+│       ├── ProfilePage.vue
+│       ├── ServersPage.vue
+│       └── UserProfilePage.vue
 ├── css/
 │   ├── base.css
-│   ├── design-system.css
-│   ├── notifications.css
 │   ├── components.css
-│   ├── layout.css
-│   ├── pages.css
-│   ├── menu.css
-│   ├── profile.css
-│   ├── friends.css
+│   ├── design-system.css
 │   ├── events.css
+│   ├── friends.css
+│   ├── layout.css
+│   ├── menu.css
 │   ├── nominations.css
+│   ├── nominations-cards.css
 │   ├── nominations-carousel.css
 │   ├── nominations-picker.css
-│   └── nominations-cards.css
+│   ├── notifications.css
+│   ├── pages.css
+│   ├── profile.css
+│   ├── servers.css
+│   └── squash.css
 ├── js/
+│   ├── api.js
 │   ├── media.js
 │   ├── navigation.js
-│   ├── api.js
-│   ├── telegram.js
+│   ├── notifications.js
 │   ├── storage.js
-│   ├── nominations/
-│   │   ├── database/
-│   │   │   ├── nominees.js
-│   │   │   ├── definitions.js
-│   │   │   └── validate.js
-│   │   ├── state.js
-│   │   └── model.js
+│   ├── telegram.js
+│   ├── theme.js
 │   ├── events/
+│   │   ├── active-state.js
 │   │   ├── data.js
-│   │   ├── storage.js
 │   │   ├── hidden-state.js
-│   │   └── active-state.js
-│   └── pages/
-│       ├── profile-presentation.js
+│   │   └── storage.js
+│   ├── nominations/
+│   │   ├── countdown.js
+│   │   ├── model.js
+│   │   ├── state.js
+│   │   └── database/
+│   │       ├── definitions.js
+│   │       ├── nominees.js
+│   │       └── validate.js
+│   ├── pages/profile-presentation.js
+│   └── servers/
+│       ├── data.js
+│       └── gallery.js
 ├── worker/
 │   ├── index.js
 │   └── migrations/
 │       ├── 0002_profile_media_file_ids.sql
 │       └── 0003_public_user_ids.sql
-├── package.json
-├── scripts/
-│   └── check-js.mjs
+├── scripts/check-js.mjs
 ├── tests/
-│   ├── navigation.test.js
+│   ├── button-motion.test.js
+│   ├── container-spacing.test.js
+│   ├── design-typography.test.js
 │   ├── events.test.js
+│   ├── navigation.test.js
 │   ├── nominations.test.js
-│   └── profile-media.test.js
-└── docs/
-    ├── architecture.md
-    ├── design-review.md
-    ├── events.md
-    └── media-library.md
+│   ├── notifications.test.js
+│   ├── profile-media.test.js
+│   ├── project-conventions.test.js
+│   ├── server-gallery.test.js
+│   ├── servers.test.js
+│   └── theme.test.js
+├── docs/
+│   ├── architecture.md
+│   ├── design-review.md
+│   ├── design-system.md
+│   ├── events.md
+│   └── media-library.md
+├── assets/
+│   ├── README.md
+│   ├── events/
+│   │   ├── README.md
+│   │   └── squash-award-2026/README.md
+│   ├── icons/LICENSE.txt
+│   └── nominees/README.md
+├── package.json
+└── vite.config.js
 ```
 
 ## Стандарты оформления
@@ -123,13 +145,13 @@ Telegram Mini App для совместных мероприятий, профи
 
 Не храните текущий выбор пользователя в файлах базы: выбор создаётся отдельно для каждого экземпляра виджета.
 
-## Правила изменения ресурсов
+## Кеширование и публикация
 
-После правки CSS увеличивайте версию соответствующего файла в `index.html`. После правки JavaScript увеличивайте версию импорта старого модуля, если он ещё подключается напрямую. Это сбрасывает старый кеш Telegram WebView.
+Локальные CSS- и JavaScript-файлы подключаются без ручных версий в query-параметрах. Vite формирует хешированные имена production-ресурсов, поэтому изменение файла автоматически меняет URL в сборке и сбрасывает старый кеш Telegram WebView. Не добавляйте `?v=...` к локальным импортам и ссылкам.
 
 Перед публикацией запускаются `npm run check`, `npm test` и `npm run build`. Первая команда проверяет синтаксис JavaScript-модулей, тесты проверяют маршруты, сроки событий и модель голосования, а сборка компилирует Vue-компоненты и формирует статический сайт в `dist/`. GitHub Actions выполняет все три проверки для pull request и публикует `dist/` в GitHub Pages после изменений в `main`.
 
-Подробная карта модулей и границы ответственности описаны в [docs/architecture.md](docs/architecture.md). Визуальные правила и результаты аудита — в [docs/design-review.md](docs/design-review.md).
+Подробная карта модулей и границы ответственности описаны в [docs/architecture.md](docs/architecture.md). Обязательные правила форматирования и разработки находятся в [CONTRIBUTING.md](CONTRIBUTING.md) и `.editorconfig`. Визуальные правила и результаты аудита — в [docs/design-review.md](docs/design-review.md).
 
 
 ## Локальная разработка

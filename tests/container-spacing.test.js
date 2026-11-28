@@ -44,9 +44,15 @@ test("server card button has equal horizontal and bottom inset", () => {
     );
 });
 
-test("all CSS bundles use the refreshed cache key", () => {
+test("all stylesheets are linked without manual cache keys", () => {
     const html = read("index.html");
-    assert.equal((html.match(/20261128-45/g) || []).length, 16);
+    const stylesheets = html.match(/<link\\s+rel="stylesheet"[^>]*>/g) || [];
+
+    assert.equal(stylesheets.length, 16);
+    for (const stylesheet of stylesheets) {
+        assert.match(stylesheet, /href="[^"]+\\.css"/);
+        assert.doesNotMatch(stylesheet, /\\?v=/);
+    }
 });
 
 test("all content gaps use the shared semantic spacing scale", () => {

@@ -12,12 +12,12 @@ import UserProfilePage from "./components/UserProfilePage.vue";
 import {
     initTelegram,
     setTelegramBackButtonVisible
-} from "../js/telegram.js?v=20261126-6";
+} from "../js/telegram.js";
 import {
     VALID_PAGES,
     getCurrentPage,
     getPageHash
-} from "../js/navigation.js?v=20261127-1";
+} from "../js/navigation.js";
 
 const pageTitles = {
     home: "Сплит — SplitEvents",

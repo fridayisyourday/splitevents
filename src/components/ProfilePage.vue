@@ -6,22 +6,22 @@ import {
     readImage,
     writeImage,
     optimizeImage
-} from "../../js/storage.js?v=20261126-1";
+} from "../../js/storage.js";
 import {
     syncTelegramUser,
     updateTelegramDisplayName,
     uploadProfileImage
-} from "../../js/api.js?v=20261127-1";
-import { notifyError, notifySuccess } from "../../js/notifications.js?v=20261127-1";
+} from "../../js/api.js";
+import { notifyError, notifySuccess } from "../../js/notifications.js";
 import {
     getTelegramUserId,
     getTelegramName,
     getTelegramTag,
     getTelegramPhotoUrl,
     getTelegramInitData
-} from "../../js/telegram.js?v=20261126-6";
-import { getSafeProfileImageUrl } from "../../js/pages/profile-presentation.js?v=20261127-2";
-import { getCurrentPage } from "../../js/navigation.js?v=20261127-1";
+} from "../../js/telegram.js";
+import { getSafeProfileImageUrl } from "../../js/pages/profile-presentation.js";
+import { getCurrentPage } from "../../js/navigation.js";
 
 const userId = getTelegramUserId();
 const telegramName = getTelegramName();

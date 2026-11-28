@@ -108,4 +108,4 @@ test("server cards share the hero title and animate between explicit mobile heig
         styles,
         /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.server-card[\s\S]*?transition:\s*none/
     );
-});;
+});

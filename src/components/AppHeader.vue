@@ -1,7 +1,7 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
-import { getCurrentPage, getPageHash } from "../../js/navigation.js?v=20261127-1";
-import { applyTheme, saveTheme } from "../../js/theme.js?v=20261127-1";
+import { getCurrentPage, getPageHash } from "../../js/navigation.js";
+import { applyTheme, saveTheme } from "../../js/theme.js";
 
 const navigationItems = [
     { page: "home", id: "home-nav-button", label: "Главная", icon: "house" },

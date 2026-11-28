@@ -1,7 +1,5 @@
 # Обложки событий
 
-Для каждого события создаётся отдельная папка с тем же идентификатором, который указан в `js/events/data.js`.
+Эта папка сохранена как справочная точка старой структуры хранения. Приложение больше не загружает обложки из Git.
 
-Имя файла всегда одинаковое: `cover.webp`.
-
-Пример: `assets/events/squash-award-2026/cover.webp`.
+Обложки хранятся в ImageKit по пути `/splitevents/events/<event-id>/cover.webp`. Для текущих правил см. [docs/media-library.md](../../docs/media-library.md) и [docs/events.md](../../docs/events.md).

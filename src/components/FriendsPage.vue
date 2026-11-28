@@ -1,9 +1,9 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
-import { fetchFriends } from "../../js/api.js?v=20261127-1";
-import { getTelegramInitData } from "../../js/telegram.js?v=20261126-6";
-import { getSafeProfileImageUrl } from "../../js/pages/profile-presentation.js?v=20261127-1";
-import { getCurrentPage } from "../../js/navigation.js?v=20261127-1";
+import { fetchFriends } from "../../js/api.js";
+import { getTelegramInitData } from "../../js/telegram.js";
+import { getSafeProfileImageUrl } from "../../js/pages/profile-presentation.js";
+import { getCurrentPage } from "../../js/navigation.js";
 
 const initData = getTelegramInitData();
 const status = ref("idle");
