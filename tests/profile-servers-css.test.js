@@ -4,19 +4,13 @@ import test from "node:test";
 
 const profileCss = readFileSync(new URL("../css/profile.css", import.meta.url), "utf8");
 const serversCss = readFileSync(new URL("../css/servers.css", import.meta.url), "utf8");
-const designSystemCss = readFileSync(
-    new URL("../css/design-system.css", import.meta.url),
-    "utf8",
-);
+const designSystemCss = readFileSync(new URL("../css/design-system.css", import.meta.url), "utf8");
 const tokensCss = readFileSync(new URL("../css/tokens.css", import.meta.url), "utf8");
 const serversPage = readFileSync(
     new URL("../src/components/ServersPage.vue", import.meta.url),
     "utf8",
 );
-const designSystemDoc = readFileSync(
-    new URL("../docs/design-system.md", import.meta.url),
-    "utf8",
-);
+const designSystemDoc = readFileSync(new URL("../docs/design-system.md", import.meta.url), "utf8");
 
 function readRule(source, selector) {
     const escaped = selector.replace(/[.*+?^$()|[\]\\]/g, "\\$&");
@@ -111,10 +105,7 @@ test("profile breakpoints and reduced-motion upload timings remain explicit", ()
 });
 
 test("TECHNOCRACY modpack download uses the primary button color treatment", () => {
-    assert.match(
-        serversPage,
-        /class="menu-item-badge menu-item-badge--primary"\s*>загрузить/,
-    );
+    assert.match(serversPage, /class="menu-item-badge menu-item-badge--primary"\s*>загрузить/);
 
     const primaryBadge = readRule(designSystemCss, ".menu-item-badge--primary");
     assert.ok(primaryBadge.includes("background: var(--app-button-primary-background)"));
