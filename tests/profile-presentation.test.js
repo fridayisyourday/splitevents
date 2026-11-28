@@ -1,9 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {
-    getProfileDisplayName,
-    getProfileUsername,
-} from "../js/pages/profile-presentation.js";
+import { getProfileDisplayName, getProfileUsername } from "../js/pages/profile-presentation.js";
 
 test("profile display names are trimmed and have a safe fallback", () => {
     assert.equal(getProfileDisplayName({ display_name: "  Friday  " }), "Friday");
@@ -13,7 +10,7 @@ test("profile display names are trimmed and have a safe fallback", () => {
     assert.equal(getProfileDisplayName(null), "пользователь");
 });
 
-test("profile usernames have one @ prefix and a safe fallback", () => {
+test("profile usernames are trimmed, normalized and have a safe fallback", () => {
     assert.equal(getProfileUsername({ username: "friday" }), "@friday");
     assert.equal(getProfileUsername({ username: "  @friday  " }), "@friday");
     assert.equal(getProfileUsername({ username: "@@friday" }), "@@friday");
