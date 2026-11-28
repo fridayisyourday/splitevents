@@ -36,7 +36,7 @@
     position: absolute;
     z-index: 2;
     left: clamp(var(--app-page-gutter), 5.5vw, 76px);
-    bottom: clamp(54px, 8vw, 92px);
+    bottom: var(--app-container-padding);
     width: min(640px, 66%);
     display: flex;
     flex-direction: column;
@@ -142,7 +142,6 @@
     }
     .squash-hero-content {
         left: var(--app-page-gutter);
-        bottom: 58px;
         width: calc(100% - 32px);
     }
     .squash-hero-title {

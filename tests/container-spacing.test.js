@@ -96,3 +96,17 @@ test("all content gaps use the shared semantic spacing scale", () => {
         assert.match(read(path), pattern, path + " should use the shared semantic gap scale");
     }
 });
+
+test("SQUASH hero content uses the shared responsive bottom inset", () => {
+    const squash = read("css/squash.css");
+    assert.match(
+        squash,
+        /\.squash-hero-content\s*\{[^}]*bottom:\s*var\(--app-container-padding\)/s,
+    );
+
+    const mobileContent = squash.match(
+        /@media \(max-width: 640px\)[\s\S]*?\.squash-hero-content\s*\{([^}]*)\}/,
+    );
+    assert.ok(mobileContent, "mobile hero content rule should exist");
+    assert.doesNotMatch(mobileContent[1], /\bbottom\s*:/);
+});
