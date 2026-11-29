@@ -18,17 +18,18 @@ const nominationsComponent = readFileSync(
 
 test("nomination dialogs use a taller frame within the available Telegram viewport", () => {
     const dialogFrame = nominationsPickerCss.match(
-        /\\.vote-dialog--nomination,\\s*\\.vote-picker-overlay \\.vote-dialog\\s*\\{([^}]*)\\}/,
+        /\n\.vote-dialog--nomination,\n\.vote-picker-overlay \.vote-dialog \{([\s\S]*?)\n\}/,
     )?.[1];
 
     assert.ok(dialogFrame, "nomination dialog frame should exist");
 
+    const expectedHeight =
+        "min(460px, calc(var(--tg-viewport-stable-height, 100dvh) - 32px))";
+
     for (const dimension of ["height", "min-height", "max-height"]) {
-        assert.match(
-            dialogFrame,
-            new RegExp(
-                `${dimension}:\\\\s*min\\\\(460px,\\\\s*calc\\\\(var\\\\(--tg-viewport-stable-height,\\\\s*100dvh\\\\)\\\\s*-\\\\s*32px\\\\)\\\\)`,
-            ),
+        assert.ok(
+            dialogFrame.includes(dimension + ": " + expectedHeight + ";"),
+            dimension + " should respect the 460px frame and Telegram viewport",
         );
     }
 });
