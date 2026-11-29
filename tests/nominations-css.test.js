@@ -130,3 +130,25 @@ test("event theme toggle stays secondary and reuses the Events menu icon", () =>
     );
     assert.doesNotMatch(designSystemCss, /\.event-theme-button\[aria-pressed="true"\]/);
 });
+
+
+test("event theme toggle is inside the menu, before the regular theme switch", () => {
+    const pageHeader = appHeaderComponent.match(/<header[\s\S]*?<\/header>/)?.[0];
+    const menuActions = appHeaderComponent.match(
+        /<div class="menu-panel-actions">([\s\S]*?)<\/div>/,
+    )?.[1];
+    const themeToggle = menuActions?.match(
+        /<button(?=[^>]*id="event-theme-toggle")[^>]*>[\s\S]*?<\/button>/,
+    )?.[0];
+
+    assert.ok(pageHeader, "page header should exist");
+    assert.ok(menuActions, "menu actions should exist");
+    assert.ok(themeToggle, "event theme toggle should exist in the menu actions");
+    assert.doesNotMatch(pageHeader, /event-theme-toggle/);
+    assert.match(themeToggle, /v-if="activePage === 'nominations'"/);
+    assert.ok(
+        menuActions.indexOf('id="event-theme-toggle"') <
+            menuActions.indexOf('id="menu-theme-toggle"'),
+        "event theme toggle should appear to the left of the regular theme switch",
+    );
+});
