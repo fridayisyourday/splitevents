@@ -775,7 +775,7 @@
                             role="dialog"
                             aria-modal="true"
                             aria-labelledby="vote-vote-title"
-                            aria-describedby="vote-vote-description"
+                            :aria-describedby="activeNomination?.description ? 'vote-vote-description' : undefined"
                             tabindex="-1"
                             @click.stop
                         >
@@ -784,7 +784,11 @@
                                 <h2 id="vote-vote-title" class="vote-dialog-title">
                                     {{ activeNomination?.title || "" }}
                                 </h2>
-                                <p id="vote-vote-description" class="vote-dialog-description">
+                                <p
+                                    v-if="activeNomination?.description"
+                                    id="vote-vote-description"
+                                    class="vote-dialog-description"
+                                >
                                     {{ activeNomination?.description || "" }}
                                 </p>
                             </header>
