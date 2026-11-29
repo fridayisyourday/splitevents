@@ -8,10 +8,17 @@
     import { getCountdownParts } from "../../js/nominations/countdown.js";
     import { getCurrentPage } from "../../js/navigation.js";
     import { sortCarouselNominations } from "../../js/nominations/presentation.js";
+    import { SQUASH_PARTNERS } from "../../js/nominations/partners.js";
+    import {
+        getPartnerLogoUrl,
+        getSafeImageKitUrl,
+        IMAGEKIT_FOLDERS,
+    } from "../../js/media.js";
 
     const nominations = reactive(createNominationState());
     const nominationsAnchor = ref(null);
     const countdownNow = ref(Date.now());
+    const failedSquashPartnerLogoIds = ref(new Set());
     const awardDeadline = new Date(2026, 11, 21, 0, 0, 0).getTime();
     const countdown = computed(() => {
         const parts = getCountdownParts(awardDeadline, countdownNow.value);
@@ -32,6 +39,17 @@
     const introMessageDirection = ref(1);
     let introCarouselInterval = null;
     const nominationModel = createNominationModel({ nomineeById, compareNames });
+
+    function squashPartnerLogoUrl(partner) {
+        if (failedSquashPartnerLogoIds.value.has(partner.id)) return "";
+        return getSafeImageKitUrl(getPartnerLogoUrl(partner.id), IMAGEKIT_FOLDERS.partners);
+    }
+
+    function markSquashPartnerLogoFailed(partnerId) {
+        const next = new Set(failedSquashPartnerLogoIds.value);
+        next.add(partnerId);
+        failedSquashPartnerLogoIds.value = next;
+    }
 
     const pageSize = ref(getPageSize());
     const activeNomination = ref(null);
@@ -565,10 +583,29 @@
                 <section class="squash-intro" aria-label="О премии SQUASH">
                     <div class="squash-partners">
                         <p class="squash-partners-label">совместно с</p>
-                        <div class="squash-partners-logos" aria-label="Партнёры премии">
-                            <div class="squash-partner-placeholder" aria-hidden="true"></div>
-                            <div class="squash-partner-placeholder" aria-hidden="true"></div>
-                            <div class="squash-partner-placeholder" aria-hidden="true"></div>
+                        <div
+                            class="squash-partners-logos"
+                            role="list"
+                            aria-label="Партнёры премии"
+                        >
+                            <div
+                                v-for="partner in SQUASH_PARTNERS"
+                                :key="partner.id"
+                                class="squash-partner-placeholder"
+                                role="listitem"
+                            >
+                                <img
+                                    v-if="squashPartnerLogoUrl(partner)"
+                                    class="squash-partner-logo"
+                                    :src="squashPartnerLogoUrl(partner)"
+                                    :alt="partner.name"
+                                    width="58"
+                                    height="58"
+                                    loading="lazy"
+                                    decoding="async"
+                                    @error="markSquashPartnerLogoFailed(partner.id)"
+                                />
+                            </div>
                         </div>
                     </div>
 
