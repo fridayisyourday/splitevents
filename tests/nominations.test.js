@@ -55,11 +55,22 @@ test("the eight new nominations are included in the wheel with their intended no
         mem: ["ip-picked", "a-vy-verite", "metaverse", "slenderman-mansion", "tadc-voiceover"],
         mog: ["cyathere", "dlv1190", "holydark"],
     };
+    const expectedTitles = {
+        nerd: "NERD ГОДА",
+        geek: "GEEK ГОДА",
+        gamer: "GAMER ГОДА",
+        creator: "CREATOR ГОДА",
+        gnil: "ГНИЛЬ ГОДА",
+        mit: "МИТ ГОДА",
+        mem: "МЕМ ГОДА",
+        mog: "MOGGER ГОДА",
+    };
 
     for (const [id, nomineeIds] of Object.entries(expected)) {
         const nomination = NOMINATION_DEFINITIONS.find((item) => item.id === id);
         assert.ok(nomination, id + " is present");
         assert.deepEqual(nomination.nomineeIds, nomineeIds, id + " nominee order");
+        assert.equal(nomination.title, expectedTitles[id], id + " title");
         assert.equal(nomination.type, ["mit", "mem"].includes(id) ? "image" : "individual");
         assert.equal(nomination.gender, ["mit", "mem"].includes(id) ? "I" : undefined);
         assert.deepEqual(
@@ -73,6 +84,17 @@ test("the eight new nominations are included in the wheel with their intended no
     }
 
     assert.equal(NOMINATION_DEFINITIONS.length, 13);
+});
+
+test("every nomination has a shared placeholder description", () => {
+    assert.ok(
+        NOMINATION_DEFINITIONS.every(
+            (nomination) => nomination.description === "описание номинации скоро!",
+        ),
+    );
+
+    const state = createNominationState();
+    assert.ok(state.every((nomination) => nomination.description === "описание номинации скоро!"));
 });
 
 test("new image nominees have square-image catalogue entries", () => {
