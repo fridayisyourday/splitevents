@@ -586,7 +586,10 @@
                     <div class="squash-partners">
                         <p class="squash-partners-label">совместно с</p>
                         <div class="squash-partners-logos" aria-label="Партнёры премии">
-                            <template v-for="partner in squashPartners" :key="partner.id">
+                            <template
+                                v-for="partner in squashPartners"
+                                :key="partner.id"
+                            >
                                 <img
                                     v-if="partnerLogoUrl(partner)"
                                     class="squash-partner-placeholder squash-partner-logo"
