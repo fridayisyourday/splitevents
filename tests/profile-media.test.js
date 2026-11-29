@@ -77,10 +77,7 @@ test("builds a dedicated ImageKit path for each nomination artwork", () => {
         "mem",
         "mog",
     ]) {
-        assert.equal(
-            getNominationArtworkUrl(id),
-            IMAGEKIT_BASE + "/nominations/" + id + ".webp",
-        );
+        assert.equal(getNominationArtworkUrl(id), IMAGEKIT_BASE + "/nominations/" + id + ".webp");
     }
     assert.equal(getNominationArtworkUrl("../outside"), "");
 });
