@@ -4,6 +4,14 @@ export function normalizeTheme(theme) {
     return VALID_THEMES.has(theme) ? theme : "light";
 }
 
+export function resolvePageTheme(page, baseTheme, savedEventTheme, currentTheme) {
+    const eventThemeActive =
+        page === "nominations" &&
+        (typeof savedEventTheme === "boolean" ? savedEventTheme : currentTheme === "event");
+
+    return eventThemeActive ? "event" : normalizeTheme(baseTheme);
+}
+
 export function getStoredTheme(storage) {
     try {
         const saved = storage?.getItem("splitevents-color-scheme");

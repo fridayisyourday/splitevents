@@ -1,5 +1,6 @@
 /* Telegram Mini Apps integration. */
-import { getStoredTheme, resolveTheme } from "./theme.js";
+import { getStoredEventTheme, getStoredTheme, resolvePageTheme, resolveTheme } from "./theme.js";
+import { getCurrentPage } from "./navigation.js";
 const webApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 
 const user = webApp && webApp.initDataUnsafe ? webApp.initDataUnsafe.user || null : null;
@@ -23,10 +24,23 @@ function applyTheme() {
         window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches,
     );
     const colorScheme = resolveTheme(savedTheme, getPreferredColorScheme(), systemDark);
-    const background = colorScheme === "dark" ? "#000000" : "#FFFFFF";
+    const root = document.documentElement;
+    const appliedTheme = resolvePageTheme(
+        getCurrentPage(),
+        colorScheme,
+        getStoredEventTheme(),
+        root.dataset.colorScheme,
+    );
+    const eventThemeActive = appliedTheme === "event";
+    const background = eventThemeActive
+        ? "#191919"
+        : colorScheme === "dark"
+          ? "#000000"
+          : "#FFFFFF";
 
-    document.documentElement.style.colorScheme = colorScheme;
-    document.documentElement.dataset.colorScheme = colorScheme;
+    root.style.colorScheme = eventThemeActive ? "dark" : colorScheme;
+    root.dataset.baseColorScheme = colorScheme;
+    root.dataset.colorScheme = appliedTheme;
 
     if (webApp) {
         try {
