@@ -48,45 +48,43 @@ test("accepts ImageKit Upload API URLs for profile avatar and banner", () => {
 });
 
 test("builds ImageKit paths with optimized delivery transformations", () => {
-    const cases = [
-        {
-            value: getEventCoverUrl("squash-award-2026"),
-            pathname: "/events/squash-award-2026/cover.webp",
-            transformation: IMAGEKIT_TRANSFORMATIONS.eventCover,
-        },
-        {
-            value: getPartnerLogoUrl("partner-id"),
-            pathname: "/partners/partner-id.webp",
-            transformation: IMAGEKIT_TRANSFORMATIONS.partnerLogo,
-        },
-        {
-            value: getNomineeAvatarUrl("fridayisyourday"),
-            pathname: "/nominees/fridayisyourday.webp",
-            transformation: IMAGEKIT_TRANSFORMATIONS.nomineeAvatar,
-        },
-        {
-            value: getNominationArtworkUrl("pumpkin-king"),
-            pathname: "/nominations/pumpkin-king.webp",
-            transformation: IMAGEKIT_TRANSFORMATIONS.nominationArtwork,
-        },
-        {
-            value: getServerBannerUrl("technocracy"),
-            pathname: "/servers/technocracy/banner.webp",
-            transformation: IMAGEKIT_TRANSFORMATIONS.serverBanner,
-        },
-        {
-            value: getServerGalleryImageUrl("technocracy", "gallery-01.webp"),
-            pathname: "/servers/technocracy/gallery-01.webp",
-            transformation: IMAGEKIT_TRANSFORMATIONS.serverGallery,
-        },
-    ];
-
-    for (const item of cases) {
-        const url = new URL(item.value);
-        assert.equal(url.origin + url.pathname, IMAGEKIT_BASE + item.pathname);
-        assert.equal(url.searchParams.get("tr"), item.transformation);
-    }
+    assertOptimizedImageUrl(
+        getEventCoverUrl("squash-award-2026"),
+        "/events/squash-award-2026/cover.webp",
+        IMAGEKIT_TRANSFORMATIONS.eventCover,
+    );
+    assertOptimizedImageUrl(
+        getPartnerLogoUrl("partner-id"),
+        "/partners/partner-id.webp",
+        IMAGEKIT_TRANSFORMATIONS.partnerLogo,
+    );
+    assertOptimizedImageUrl(
+        getNomineeAvatarUrl("fridayisyourday"),
+        "/nominees/fridayisyourday.webp",
+        IMAGEKIT_TRANSFORMATIONS.nomineeAvatar,
+    );
+    assertOptimizedImageUrl(
+        getNominationArtworkUrl("pumpkin-king"),
+        "/nominations/pumpkin-king.webp",
+        IMAGEKIT_TRANSFORMATIONS.nominationArtwork,
+    );
+    assertOptimizedImageUrl(
+        getServerBannerUrl("technocracy"),
+        "/servers/technocracy/banner.webp",
+        IMAGEKIT_TRANSFORMATIONS.serverBanner,
+    );
+    assertOptimizedImageUrl(
+        getServerGalleryImageUrl("technocracy", "gallery-01.webp"),
+        "/servers/technocracy/gallery-01.webp",
+        IMAGEKIT_TRANSFORMATIONS.serverGallery,
+    );
 });
+
+function assertOptimizedImageUrl(value, pathname, transformation) {
+    const url = new URL(value);
+    assert.equal(url.origin + url.pathname, IMAGEKIT_BASE + pathname);
+    assert.equal(url.searchParams.get("tr"), transformation);
+}
 
 test("partner logo paths accept only normalized safe partner IDs", () => {
     assert.equal(
