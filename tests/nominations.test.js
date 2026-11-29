@@ -44,7 +44,7 @@ test("featured SQUASH nominations use their updated titles", () => {
     );
 });
 
-test("the eight new nominations are included in the wheel with their intended nominee types", () => {
+test("new nomination titles and nominee rules are correct", () => {
     const expected = {
         nerd: ["dlv1190", "fridayisyourday", "otorgy", "vale"],
         geek: ["burgomister", "fridayisyourday", "holydark", "otorgy", "theriazon"],
