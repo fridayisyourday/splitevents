@@ -9,11 +9,7 @@
     import { getCurrentPage } from "../../js/navigation.js";
     import { sortCarouselNominations } from "../../js/nominations/presentation.js";
     import { SQUASH_PARTNERS } from "../../js/nominations/partners.js";
-    import {
-        getPartnerLogoUrl,
-        getSafeImageKitUrl,
-        IMAGEKIT_FOLDERS,
-    } from "../../js/media.js";
+    import { getPartnerLogoUrl, getSafeImageKitUrl, IMAGEKIT_FOLDERS } from "../../js/media.js";
 
     const nominations = reactive(createNominationState());
     const nominationsAnchor = ref(null);
