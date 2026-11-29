@@ -6,6 +6,9 @@ import {
     applyTheme,
     saveTheme,
     resolveTheme,
+    getStoredEventTheme,
+    saveEventTheme,
+    clearEventTheme,
 } from "../js/theme.js";
 
 test("theme values normalize to light or dark", () => {
@@ -42,11 +45,49 @@ test("theme can be applied to a root object and saved", () => {
     assert.equal(values["splitevents-color-scheme"], "dark");
 });
 
-test("event theme is a transient third scheme, not a stored user preference", () => {
+test("event theme remains separate from the saved light and dark preference", () => {
     const root = { dataset: {} };
     assert.equal(applyTheme("event", root), "event");
     assert.deepEqual(root.dataset, { colorScheme: "event" });
 
     assert.equal(normalizeTheme("event"), "light");
     assert.equal(getStoredTheme({ getItem: () => "event" }), null);
+});
+
+test("event theme selection survives a reload through session storage", () => {
+    const values = new Map();
+    const storage = {
+        getItem: key => values.get(key) ?? null,
+        setItem: (key, value) => values.set(key, value),
+        removeItem: key => values.delete(key),
+    };
+
+    assert.equal(getStoredEventTheme(storage), null);
+
+    assert.equal(saveEventTheme(false, storage), false);
+    assert.equal(getStoredEventTheme(storage), false);
+
+    assert.equal(saveEventTheme(true, storage), true);
+    assert.equal(getStoredEventTheme(storage), true);
+
+    clearEventTheme(storage);
+    assert.equal(getStoredEventTheme(storage), null);
+});
+
+test("event theme storage safely handles unavailable session storage", () => {
+    const storage = {
+        getItem: () => {
+            throw new Error("Storage unavailable");
+        },
+        setItem: () => {
+            throw new Error("Storage unavailable");
+        },
+        removeItem: () => {
+            throw new Error("Storage unavailable");
+        },
+    };
+
+    assert.equal(getStoredEventTheme(storage), null);
+    assert.equal(saveEventTheme(true, storage), true);
+    assert.doesNotThrow(() => clearEventTheme(storage));
 });
