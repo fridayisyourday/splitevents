@@ -124,10 +124,7 @@ test("approved nomination descriptions are present and the main awards remain un
         );
     }
 
-    assert.equal(
-        NOMINATION_DEFINITIONS.filter((nomination) => nomination.description).length,
-        11,
-    );
+    assert.equal(NOMINATION_DEFINITIONS.filter((nomination) => nomination.description).length, 11);
 });
 
 test("new image nominees have square-image catalogue entries", () => {
