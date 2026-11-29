@@ -7,6 +7,11 @@ const EVENT_RECORDS = [
         // The countdown runs until the end of December 20 in the visitor's local time.
         endsAt: "2026-12-20T23:59:59",
         description: "squash 2026 - главная премия ρumρkin ρie.",
+        partners: [
+            { id: "vvt", name: "VVT" },
+            { id: "pp", name: "PP" },
+            { id: "ts", name: "TS" },
+        ],
         actionLabel: "Принять участие",
     },
 

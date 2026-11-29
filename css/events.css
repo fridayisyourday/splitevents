@@ -133,11 +133,12 @@
     max-width: 100%;
 }
 
+/* Partner marks use square source images clipped to circular badges. */
 .event-card-partner-logo {
     display: block;
-    width: auto;
-    max-width: 96px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
     object-fit: contain;
     object-position: center;
 }

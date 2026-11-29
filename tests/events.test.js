@@ -48,8 +48,20 @@ test("event cards support ImageKit partner logos with a readable fallback", () =
     assert.match(component, /markPartnerLogoFailed/);
 });
 
-test("event records default to an empty partner list", () => {
-    assert.deepEqual(EVENTS[0].partners, []);
+test("SQUASH event includes the three ImageKit partner logos", () => {
+    assert.deepEqual(EVENTS[0].partners, [
+        { id: "vvt", name: "VVT" },
+        { id: "pp", name: "PP" },
+        { id: "ts", name: "TS" },
+    ]);
+});
+
+test("event records without partners default to an empty partner list", () => {
+    const [event] = createEventCatalog([
+        { id: "no-partners", title: "No partners", dateLabel: "01.01.2027" },
+    ]);
+
+    assert.deepEqual(event.partners, []);
 });
 
 test("event catalog normalizes and freezes partner metadata", () => {
