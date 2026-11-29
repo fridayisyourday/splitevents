@@ -579,11 +579,7 @@
                 <section class="squash-intro" aria-label="О премии SQUASH">
                     <div class="squash-partners">
                         <p class="squash-partners-label">совместно с</p>
-                        <div
-                            class="squash-partners-logos"
-                            role="list"
-                            aria-label="Партнёры премии"
-                        >
+                        <div class="squash-partners-logos" role="list" aria-label="Партнёры">
                             <div
                                 v-for="partner in SQUASH_PARTNERS"
                                 :key="partner.id"
