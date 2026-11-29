@@ -56,10 +56,8 @@ test("nomination descriptions appear only in the regular selection dialog", () =
 
     assert.ok(nominationDialog, "regular nomination dialog should exist");
     assert.ok(pickerDialog, "add-nominee dialog should exist");
-    assert.match(
-        nominationDialog,
-        /:aria-describedby="activeNomination\?\.description\s*\?\s*['"]vote-vote-description['"]\s*:\s*undefined"/,
-    );
+    assert.match(nominationDialog, /:aria-describedby="voteDescriptionId"/);
+    assert.ok(nominationsComponent.includes("const voteDescriptionId = computed("));
     assert.match(
         nominationDialog,
         /v-if="activeNomination\?\.description"[\s\S]*?id="vote-vote-description"[\s\S]*?class="vote-dialog-description"[\s\S]*?activeNomination\?\.description/,
