@@ -784,10 +784,7 @@
                                 <h2 id="vote-vote-title" class="vote-dialog-title">
                                     {{ activeNomination?.title || "" }}
                                 </h2>
-                                <p
-                                    id="vote-vote-description"
-                                    class="vote-dialog-description"
-                                >
+                                <p id="vote-vote-description" class="vote-dialog-description">
                                     {{ activeNomination?.description || "" }}
                                 </p>
                             </header>
