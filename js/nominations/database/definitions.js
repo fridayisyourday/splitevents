@@ -2,6 +2,8 @@
 import { NOMINEES } from "./nominees.js";
 import { validateNominationDatabase } from "./validate.js";
 
+const DEFAULT_NOMINATION_DESCRIPTION = "описание номинации скоро!";
+
 const NOMINATION_RECORDS = [
     {
         id: "pumpkin-king",
@@ -57,37 +59,37 @@ const NOMINATION_RECORDS = [
     },
     {
         id: "nerd",
-        title: "NERD",
+        title: "NERD ГОДА",
         type: "individual",
         nomineeIds: ["dlv1190", "fridayisyourday", "otorgy", "vale"],
     },
     {
         id: "geek",
-        title: "GEEK",
+        title: "GEEK ГОДА",
         type: "individual",
         nomineeIds: ["burgomister", "fridayisyourday", "holydark", "otorgy", "theriazon"],
     },
     {
         id: "gamer",
-        title: "GAMER",
+        title: "GAMER ГОДА",
         type: "individual",
         nomineeIds: ["burgomister", "dlv1190", "theriazon"],
     },
     {
         id: "creator",
-        title: "CREATOR",
+        title: "CREATOR ГОДА",
         type: "individual",
         nomineeIds: ["burgomister", "cyathere", "fridayisyourday", "holydark", "vamorii"],
     },
     {
         id: "gnil",
-        title: "ГНИЛЬ",
+        title: "ГНИЛЬ ГОДА",
         type: "individual",
         nomineeIds: ["burgomister", "dlv1190", "fridayisyourday", "otorgy", "tr1ckl"],
     },
     {
         id: "mit",
-        title: "МИТ",
+        title: "МИТ ГОДА",
         type: "image",
         gender: "I",
         nomineeIds: [
@@ -100,7 +102,7 @@ const NOMINATION_RECORDS = [
     },
     {
         id: "mem",
-        title: "МЕМ",
+        title: "МЕМ ГОДА",
         type: "image",
         gender: "I",
         nomineeIds: [
@@ -113,7 +115,7 @@ const NOMINATION_RECORDS = [
     },
     {
         id: "mog",
-        title: "MOG",
+        title: "MOGGER ГОДА",
         type: "individual",
         nomineeIds: ["cyathere", "dlv1190", "holydark"],
     },
@@ -123,6 +125,7 @@ export const NOMINATION_DEFINITIONS = Object.freeze(
     NOMINATION_RECORDS.map((nomination) =>
         Object.freeze({
             ...nomination,
+            description: nomination.description || DEFAULT_NOMINATION_DESCRIPTION,
             nomineeIds: nomination.nomineeIds
                 ? Object.freeze([...nomination.nomineeIds])
                 : undefined,
