@@ -8,6 +8,7 @@ import {
     getSafeImageKitUrl,
     getEventCoverUrl,
     getNomineeAvatarUrl,
+    getNominationArtworkUrl,
     getServerBannerUrl,
     getServerGalleryImageUrl,
 } from "../js/media.js";
@@ -23,6 +24,7 @@ test("uses one configured ImageKit endpoint and library root for all media", () 
         servers: "servers",
         events: "events",
         nominees: "nominees",
+        nominations: "nominations",
     });
 });
 
@@ -46,6 +48,10 @@ test("builds stable URLs for events, nominees, server banners and gallery images
         IMAGEKIT_BASE + "/nominees/fridayisyourday.webp",
     );
     assert.equal(
+        getNominationArtworkUrl("pumpkin-king"),
+        IMAGEKIT_BASE + "/nominations/pumpkin-king.webp",
+    );
+    assert.equal(
         getServerBannerUrl("technocracy"),
         IMAGEKIT_BASE + "/servers/technocracy/banner.webp",
     );
@@ -53,6 +59,30 @@ test("builds stable URLs for events, nominees, server banners and gallery images
         getServerGalleryImageUrl("technocracy", "gallery-01.webp"),
         IMAGEKIT_BASE + "/servers/technocracy/gallery-01.webp",
     );
+});
+
+test("builds a dedicated ImageKit path for each nomination artwork", () => {
+    for (const id of [
+        "pumpkin-king",
+        "pumpkin-queen",
+        "duo-of-the-year",
+        "drip-of-the-year",
+        "nextgen",
+        "nerd",
+        "geek",
+        "gamer",
+        "creator",
+        "gnil",
+        "mit",
+        "mem",
+        "mog",
+    ]) {
+        assert.equal(
+            getNominationArtworkUrl(id),
+            IMAGEKIT_BASE + "/nominations/" + id + ".webp",
+        );
+    }
+    assert.equal(getNominationArtworkUrl("../outside"), "");
 });
 
 test("validates every managed media folder through the same URL validator", () => {
