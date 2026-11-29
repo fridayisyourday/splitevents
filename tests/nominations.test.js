@@ -230,14 +230,16 @@ test("countdown clamps after the deadline", () => {
     });
 });
 
-
 test("SQUASH partner logos render in the existing partner area on the nominations page", () => {
     const component = readFileSync(
         new URL("../src/components/NominationsPage.vue", import.meta.url),
         "utf8",
     );
 
-    assert.match(component, /import \{ getPartnerLogoUrl \} from "..\/..\/js\/media\.js"/);
+    assert.match(
+        component,
+        /import \{ getPartnerLogoUrl \} from "..\/..\/js\/media\.js"/,
+    );
     assert.match(component, /const squashPartners = \[/);
     assert.match(component, /id: "vvt", name: "VVT"/);
     assert.match(component, /id: "pp", name: "PP"/);
