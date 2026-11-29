@@ -23,8 +23,7 @@ test("nomination dialogs use a taller frame within the available Telegram viewpo
 
     assert.ok(dialogFrame, "nomination dialog frame should exist");
 
-    const expectedHeight =
-        "min(460px, calc(var(--tg-viewport-stable-height, 100dvh) - 32px))";
+    const expectedHeight = "min(460px, calc(var(--tg-viewport-stable-height, 100dvh) - 32px))";
 
     for (const dimension of ["height", "min-height", "max-height"]) {
         assert.ok(
