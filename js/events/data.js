@@ -58,7 +58,7 @@ export function createEventCatalog(records) {
                 throw new Error(`SplitEvents: event "${id}" has an invalid endsAt date.`);
             }
 
-            return Object.freeze({ ...event, id });            return Object.freeze({ ...event, id, partners: Object.freeze(normalizedPartners) });
+            return Object.freeze({ ...event, id });
         }),
     );
 }
