@@ -5,6 +5,7 @@ import { NOMINEES, compareNames, nomineeById } from "../js/nominations/database/
 import { validateNominationDatabase } from "../js/nominations/database/validate.js";
 import { createNominationModel } from "../js/nominations/model.js";
 import { createNominationState } from "../js/nominations/state.js";
+import { sortCarouselNominations } from "../js/nominations/presentation.js";
 import { getCountdownParts } from "../js/nominations/countdown.js";
 
 const model = createNominationModel({ nomineeById, compareNames });
@@ -86,19 +87,51 @@ test("new nomination titles and nominee rules are correct", () => {
     assert.equal(NOMINATION_DEFINITIONS.length, 13);
 });
 
-test("approved nomination descriptions are present and the main awards remain unset", () => {
+test("carousel nominations are grouped and alphabetized by Russian title order", () => {
+    const nominations = createNominationState();
+    const originalCarouselIds = nominations.slice(2).map((nomination) => nomination.id);
+    const sortedCarousel = sortCarouselNominations(nominations.slice(2));
+
+    assert.deepEqual(
+        sortedCarousel.map((nomination) => nomination.id),
+        [
+            "gnil",
+            "creator",
+            "duo-of-the-year",
+            "gamer",
+            "geek",
+            "mog",
+            "nerd",
+            "nextgen",
+            "mem",
+            "mit",
+            "drip-of-the-year",
+        ],
+    );
+    assert.ok(sortedCarousel.slice(0, 8).every((nomination) => nomination.gender !== "I"));
+    assert.ok(sortedCarousel.slice(8).every((nomination) => nomination.gender === "I"));
+    assert.deepEqual(
+        nominations.slice(2).map((nomination) => nomination.id),
+        originalCarouselIds,
+        "sorting the carousel must not mutate ballot nomination order",
+    );
+});
+
+test("approved descriptions are present for all nominations", () => {
     const expectedDescriptions = {
+        "pumpkin-king": "Тыква высшего сорта",
+        "pumpkin-queen": "Тыква высшего сорта",
         "duo-of-the-year": "Самый культовый дуэт этого года",
         "drip-of-the-year": "Образ, что сиял ярче всех",
-        nextgen: "Новичок, лучше всего прижившийся в компании",
-        nerd: "Человек, речи которого стали самыми удушающими за год",
-        geek: "Тот, чьё увлечение переросло в зависимость",
-        gamer: "Тот, который провёл в играх больше времени, чем в реальности",
-        creator: "Тот, чьё творчество стало эталоном качества в этом году",
-        gnil: "Тот, чей моральный компас весь год показывал на дно",
+        nextgen: "Лучше всего прижившаяся молодая тыква",
+        nerd: "Тыква, что своей духотой усыпляла других больше всего",
+        geek: "Тыква, чьё увлечение уже переросло в зависимость",
+        gamer: "Тыква, которой действительно стоило бы потрогать траву",
+        creator: "Тыква, творения которой слаще других пирогов",
+        gnil: "Самая прогнившая тыква этого сезона",
         mit: "Встреча, ставшая главным событием года",
         mem: "Мем, что стал лучшим за год, возможно, к сожалению",
-        mog: "Тот, который моггал остальных, даже не пытаясь",
+        mog: "Тыква, что моггала остальных, даже не пытаясь",
     };
     const state = createNominationState();
 
@@ -109,22 +142,8 @@ test("approved nomination descriptions are present and the main awards remain un
         assert.equal(stateNomination?.description, description, id + " state description");
     }
 
-    for (const id of ["pumpkin-king", "pumpkin-queen"]) {
-        const nomination = NOMINATION_DEFINITIONS.find((item) => item.id === id);
-        const stateNomination = state.find((item) => item.id === id);
-        assert.equal(
-            nomination?.description,
-            undefined,
-            id + " description is intentionally unset",
-        );
-        assert.equal(
-            stateNomination?.description,
-            undefined,
-            id + " state description is intentionally unset",
-        );
-    }
-
-    assert.equal(NOMINATION_DEFINITIONS.filter((nomination) => nomination.description).length, 11);
+    assert.equal(NOMINATION_DEFINITIONS.length, 13);
+    assert.equal(NOMINATION_DEFINITIONS.filter((nomination) => nomination.description).length, 13);
 });
 
 test("new image nominees have square-image catalogue entries", () => {
