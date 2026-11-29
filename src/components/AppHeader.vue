@@ -335,31 +335,6 @@
             </svg>
         </button>
 
-        <button
-            v-if="activePage === 'nominations'"
-            id="event-theme-toggle"
-            class="header-button header-button--end event-theme-button ui-button ui-button--icon ui-button--secondary"
-            type="button"
-            :aria-label="eventThemeActive ? 'Выключить тему события' : 'Включить тему события'"
-            :aria-pressed="String(eventThemeActive)"
-            :title="eventThemeActive ? 'Выключить тему события' : 'Включить тему события'"
-            @click="toggleEventTheme"
-        >
-            <svg
-                class="lucide-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-                focusable="false"
-            >
-                <use href="#icon-ticket"></use>
-            </svg>
-        </button>
-
         <div class="header-logo" aria-label="Сплит">сплит</div>
     </header>
 
@@ -392,6 +367,30 @@
                     <h2 id="menu-title" class="menu-panel-title">Меню</h2>
                 </div>
                 <div class="menu-panel-actions">
+                    <button
+                        v-if="activePage === 'nominations'"
+                        id="event-theme-toggle"
+                        class="menu-theme-toggle ui-button ui-button--icon ui-button--secondary"
+                        type="button"
+                        aria-label="Переключить тему события"
+                        :aria-pressed="String(eventThemeActive)"
+                        title="Переключить тему события"
+                        @click="toggleEventTheme"
+                    >
+                        <svg
+                            class="lucide-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                        >
+                            <use href="#icon-ticket"></use>
+                        </svg>
+                    </button>
                     <button
                         id="menu-theme-toggle"
                         class="menu-theme-toggle ui-button ui-button--icon ui-button--secondary"
