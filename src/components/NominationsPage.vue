@@ -775,7 +775,11 @@
                             role="dialog"
                             aria-modal="true"
                             aria-labelledby="vote-vote-title"
-                            :aria-describedby="activeNomination?.description ? 'vote-vote-description' : undefined"
+                            :aria-describedby="
+                                activeNomination?.description
+                                    ? 'vote-vote-description'
+                                    : undefined
+                            "
                             tabindex="-1"
                             @click.stop
                         >
