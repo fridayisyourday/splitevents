@@ -3,6 +3,10 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 const nominationsCss = readFileSync(new URL("../css/nominations.css", import.meta.url), "utf8");
+const nominationsPickerCss = readFileSync(
+    new URL("../css/nominations-picker.css", import.meta.url),
+    "utf8",
+);
 const nominationCardsCss = readFileSync(
     new URL("../css/nominations-cards.css", import.meta.url),
     "utf8",
@@ -11,6 +15,23 @@ const nominationsComponent = readFileSync(
     new URL("../src/components/NominationsPage.vue", import.meta.url),
     "utf8",
 );
+
+test("nomination dialogs use a taller frame within the available Telegram viewport", () => {
+    const dialogFrame = nominationsPickerCss.match(
+        /\\.vote-dialog--nomination,\\s*\\.vote-picker-overlay \\.vote-dialog\\s*\\{([^}]*)\\}/,
+    )?.[1];
+
+    assert.ok(dialogFrame, "nomination dialog frame should exist");
+
+    for (const dimension of ["height", "min-height", "max-height"]) {
+        assert.match(
+            dialogFrame,
+            new RegExp(
+                `${dimension}:\\\\s*min\\\\(460px,\\\\s*calc\\\\(var\\\\(--tg-viewport-stable-height,\\\\s*100dvh\\\\)\\\\s*-\\\\s*32px\\\\)\\\\)`,
+            ),
+        );
+    }
+});
 
 test("nomination artwork and avatar styles reuse shared base declarations", () => {
     assert.match(
