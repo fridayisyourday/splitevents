@@ -204,13 +204,13 @@
     --app-black: #191919;
     --app-white: #f4984d;
     --app-gray: #a45536;
-    --app-gray-dark: #a45536;
+    --app-gray-dark: #191919;
     --app-background: #191919;
     --app-card-background: #191919;
     --app-text: #f4984d;
     --app-hint: rgba(244, 152, 77, 0.8);
-    --app-secondary: #a45536;
-    --app-on-secondary: #191919;
+    --app-secondary: #191919;
+    --app-on-secondary: #f4984d;
     --app-border: #a45536;
     --app-placeholder: #a45536;
     --app-accent: #f4984d;
