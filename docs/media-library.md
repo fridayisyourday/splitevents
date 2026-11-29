@@ -76,21 +76,21 @@ URL endpoint проекта: `https://ik.imagekit.io/firdayywh/`
 
 Для каждой из 13 карточек голосования предусмотрено собственное фоновое изображение. Все файлы лежат непосредственно в `/splitevents/nominations/`; имя совпадает с ID номинации из `js/nominations/database/definitions.js`.
 
-| Номинация | Файл |
-| --- | --- |
-| PUMPKING | `pumpkin-king.webp` |
-| PUMPQUEEN | `pumpkin-queen.webp` |
-| DUO ГОДА | `duo-of-the-year.webp` |
-| DRIP ГОДА | `drip-of-the-year.webp` |
-| NEXTGEN | `nextgen.webp` |
-| NERD ГОДА | `nerd.webp` |
-| GEEK ГОДА | `geek.webp` |
-| GAMER ГОДА | `gamer.webp` |
-| CREATOR ГОДА | `creator.webp` |
-| ГНИЛЬ ГОДА | `gnil.webp` |
-| МИТ ГОДА | `mit.webp` |
-| МЕМ ГОДА | `mem.webp` |
-| MOGGER ГОДА | `mog.webp` |
+| Номинация    | Файл                    |
+| ------------ | ----------------------- |
+| PUMPKING     | `pumpkin-king.webp`     |
+| PUMPQUEEN    | `pumpkin-queen.webp`    |
+| DUO ГОДА     | `duo-of-the-year.webp`  |
+| DRIP ГОДА    | `drip-of-the-year.webp` |
+| NEXTGEN      | `nextgen.webp`          |
+| NERD ГОДА    | `nerd.webp`             |
+| GEEK ГОДА    | `geek.webp`             |
+| GAMER ГОДА   | `gamer.webp`            |
+| CREATOR ГОДА | `creator.webp`          |
+| ГНИЛЬ ГОДА   | `gnil.webp`             |
+| МИТ ГОДА     | `mit.webp`              |
+| МЕМ ГОДА     | `mem.webp`              |
+| MOGGER ГОДА  | `mog.webp`              |
 
 Рекомендуемый формат — WebP, квадрат 1000 × 1000 px. Карточка кадрирует изображение через `object-fit: cover`; важные детали и текст внутри изображения держите ближе к центру. Для PUMPKING и PUMPQUEEN карточки крупнее, но используют те же квадратные исходники.
 
