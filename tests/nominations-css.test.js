@@ -101,12 +101,12 @@ test("nomination descriptions appear only in the regular selection dialog", () =
 
 test("event theme distinguishes primary and secondary button colors", () => {
     const eventTheme = themeTokens.match(
-        /:root\\[data-color-scheme="event"\\]\\s*\\{([\\s\\S]*?)\\n\\}/,
+        /:root\[data-color-scheme="event"\]\s*\{([\s\S]*?)\n\}/,
     )?.[1];
 
     assert.ok(eventTheme, "event theme tokens should exist");
-    assert.match(eventTheme, /--app-button-primary-background:\\s*#f4984d;/);
-    assert.match(eventTheme, /--app-button-primary-color:\\s*#191919;/);
-    assert.match(eventTheme, /--app-button-secondary-background:\\s*#3e231c;/);
-    assert.match(eventTheme, /--app-button-secondary-color:\\s*#f4984d;/);
+    assert.match(eventTheme, /--app-button-primary-background:\s*#f4984d;/);
+    assert.match(eventTheme, /--app-button-primary-color:\s*#191919;/);
+    assert.match(eventTheme, /--app-button-secondary-background:\s*#3e231c;/);
+    assert.match(eventTheme, /--app-button-secondary-color:\s*#f4984d;/);
 });
