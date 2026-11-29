@@ -1,12 +1,7 @@
 <script setup>
     import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
     import { getCurrentPage, getPageHash } from "../../js/navigation.js";
-    import {
-        applyTheme,
-        clearEventTheme,
-        saveEventTheme,
-        saveTheme,
-    } from "../../js/theme.js";
+    import { applyTheme, clearEventTheme, saveEventTheme, saveTheme } from "../../js/theme.js";
     import { APP_EVENTS } from "../../js/app-events.js";
 
     const navigationItems = [
