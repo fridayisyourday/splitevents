@@ -18,8 +18,8 @@
     const bannerFailed = ref(false);
     let requestRevision = 0;
 
-    const avatarUrl = computed(() => getSafeProfileImageUrl(profile.value?.avatar_url));
-    const bannerUrl = computed(() => getSafeProfileImageUrl(profile.value?.banner_url));
+    const avatarUrl = computed(() => getSafeProfileImageUrl(profile.value?.avatar_url, "avatar"));
+    const bannerUrl = computed(() => getSafeProfileImageUrl(profile.value?.banner_url, "banner"));
     const displayName = computed(() => getProfileDisplayName(profile.value));
     const username = computed(() => getProfileUsername(profile.value));
 
@@ -135,6 +135,8 @@
                                 class="profile-banner-image"
                                 :src="bannerUrl"
                                 alt=""
+                                loading="lazy"
+                                decoding="async"
                                 :hidden="!bannerLoaded"
                                 @load="handleBannerLoad"
                                 @error="handleBannerError"
@@ -146,6 +148,8 @@
                                     class="profile-avatar-image"
                                     :src="avatarUrl"
                                     alt="фотография профиля"
+                                    loading="lazy"
+                                    decoding="async"
                                     referrerpolicy="no-referrer"
                                     :hidden="!avatarLoaded"
                                     @load="handleAvatarLoad"

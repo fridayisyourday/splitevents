@@ -134,7 +134,7 @@ export function writeImage(key, blob) {
     );
 }
 
-export function optimizeImage(file, maxDimension) {
+export function optimizeImage(file, maxDimension, quality = 0.8) {
     return new Promise((resolve, reject) => {
         let sourceUrl;
 
@@ -147,7 +147,7 @@ export function optimizeImage(file, maxDimension) {
 
         const image = new Image();
 
-        image.onload = () => {
+        image.onload = async () => {
             try {
                 const width = image.naturalWidth;
                 const height = image.naturalHeight;
@@ -156,7 +156,8 @@ export function optimizeImage(file, maxDimension) {
                     throw new Error("Invalid image dimensions");
                 }
 
-                const scale = Math.min(1, maxDimension / Math.max(width, height));
+                const dimension = Number.isFinite(maxDimension) ? Math.max(1, maxDimension) : 1600;
+                const scale = Math.min(1, dimension / Math.max(width, height));
 
                 const canvas = document.createElement("canvas");
                 canvas.width = Math.max(1, Math.round(width * scale));
@@ -167,15 +168,30 @@ export function optimizeImage(file, maxDimension) {
                     throw new Error("Canvas export is not supported");
                 }
 
+                const normalizedQuality = Number.isFinite(quality)
+                    ? Math.min(1, Math.max(0.1, quality))
+                    : 0.8;
                 context.drawImage(image, 0, 0, canvas.width, canvas.height);
-                canvas.toBlob(
-                    (blob) => {
-                        if (blob) resolve(blob);
-                        else reject(new Error("Image conversion failed"));
-                    },
-                    "image/jpeg",
-                    0.86,
-                );
+
+                const webpBlob = await new Promise((resolveBlob) => {
+                    canvas.toBlob(resolveBlob, "image/webp", normalizedQuality);
+                });
+
+                if (webpBlob && webpBlob.type === "image/webp" && webpBlob.size > 0) {
+                    resolve(webpBlob);
+                    return;
+                }
+
+                // Older embedded browsers may not support WebP canvas export.
+                const jpegBlob = await new Promise((resolveBlob) => {
+                    canvas.toBlob(resolveBlob, "image/jpeg", normalizedQuality);
+                });
+
+                if (!jpegBlob || jpegBlob.type !== "image/jpeg" || jpegBlob.size <= 0) {
+                    throw new Error("Image conversion failed");
+                }
+
+                resolve(jpegBlob);
             } catch (error) {
                 reject(error);
             } finally {

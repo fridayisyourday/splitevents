@@ -33,7 +33,7 @@
 
     function getAvatarUrl(user) {
         if (failedAvatarIds.has(user.public_id)) return "";
-        return getSafeProfileImageUrl(user.avatar_url);
+        return getSafeProfileImageUrl(user.avatar_url, "avatar");
     }
 
     function markAvatarLoaded(publicId) {

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { getActiveEventsCount, getNextActiveEventExpiry } from "../js/events/active-state.js";
 
@@ -31,4 +32,17 @@ test("no future expiry returns positive infinity", () => {
         ),
         Number.POSITIVE_INFINITY,
     );
+});
+
+test("event cards support ImageKit partner logos with a readable fallback", () => {
+    const component = readFileSync(
+        new URL("../src/components/EventsPage.vue", import.meta.url),
+        "utf8",
+    );
+
+    assert.match(component, /getPartnerLogoUrl/);
+    assert.match(component, /IMAGEKIT_FOLDERS\.partners/);
+    assert.match(component, /class="event-card-partners"/);
+    assert.match(component, /v-else class="event-card-partner-name"/);
+    assert.match(component, /markPartnerLogoFailed/);
 });

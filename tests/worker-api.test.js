@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import worker, { verifyTelegramInitData } from "../worker/index.js";
+import worker, {
+    verifyTelegramInitData,
+    PROFILE_MEDIA_PRE_TRANSFORMATIONS,
+} from "../worker/index.js";
 import { uploadProfileImage } from "../js/api.js";
 
 const BOT_TOKEN = "123456789:split-events-test-token";
@@ -242,7 +245,7 @@ test("returns only public directory fields from /api/friends", async () => {
 
 test("keeps an uploaded image when the profile response read fails after a successful D1 update", async () => {
     const initData = await createInitData();
-    const uploadedUrl = "https://ik.imagekit.io/firdayywh/splitevents/profile/avatar-test.png";
+    const uploadedUrl = "https://ik.imagekit.io/firdayywh/splitevents/profile/avatar-test.webp";
     const database = {
         prepare(sql) {
             return {
@@ -278,10 +281,12 @@ test("keeps an uploaded image when the profile response read fails after a succe
     });
     const originalFetch = globalThis.fetch;
     const externalRequests = [];
+    let imageKitUploadForm = null;
 
-    globalThis.fetch = async (url) => {
+    globalThis.fetch = async (url, options = {}) => {
         externalRequests.push(String(url));
         if (String(url) === "https://upload.imagekit.io/api/v1/files/upload") {
+            imageKitUploadForm = options.body;
             return new Response(JSON.stringify({ fileId: "imagekit-file-1", url: uploadedUrl }), {
                 status: 200,
                 headers: { "Content-Type": "application/json" },
@@ -301,6 +306,10 @@ test("keeps an uploaded image when the profile response read fails after a succe
         assert.equal(response.status, 200);
         assert.equal(payload.user.avatar_url, uploadedUrl);
         assert.deepEqual(externalRequests, ["https://upload.imagekit.io/api/v1/files/upload"]);
+        assert.equal(imageKitUploadForm.get("fileName").endsWith(".webp"), true);
+        assert.deepEqual(JSON.parse(imageKitUploadForm.get("transformation")), {
+            pre: "w-640,h-640,c-at_max,q-80,f-webp",
+        });
     } finally {
         globalThis.fetch = originalFetch;
     }
@@ -324,4 +333,11 @@ test("rejects profile images above the API client limit before sending a request
     } finally {
         globalThis.fetch = originalFetch;
     }
+});
+
+test("profile media is pre-transformed before it is stored by ImageKit", () => {
+    assert.deepEqual(PROFILE_MEDIA_PRE_TRANSFORMATIONS, {
+        avatar: "w-640,h-640,c-at_max,q-80,f-webp",
+        banner: "w-1600,h-1600,c-at_max,q-80,f-webp",
+    });
 });

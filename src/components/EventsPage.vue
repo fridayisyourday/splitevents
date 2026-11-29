@@ -7,7 +7,13 @@
     } from "../../js/events/active-state.js";
     import { getHiddenEventIds, hideEvent, unhideEvent } from "../../js/events/hidden-state.js";
     import { getTelegramUserId } from "../../js/telegram.js";
-    import { getEventCoverUrl, getSafeImageKitUrl, IMAGEKIT_FOLDERS } from "../../js/media.js";
+    import {
+        getEventCoverUrl,
+        getPartnerLogoUrl,
+        getSafeImageKitUrl,
+        IMAGEKIT_FOLDERS,
+        IMAGEKIT_TRANSFORMATIONS,
+    } from "../../js/media.js";
     import { getCurrentPage } from "../../js/navigation.js";
     import { APP_EVENTS } from "../../js/app-events.js";
 
@@ -16,6 +22,7 @@
     const showingHidden = ref(false);
     const now = ref(Date.now());
     const failedImageIds = ref(new Set());
+    const failedPartnerLogoIds = ref(new Set());
     let countdownInterval = null;
     let expiryTimeout = null;
     let lastBadgeCount = null;
@@ -37,7 +44,11 @@
     function eventImageUrl(event) {
         if (failedImageIds.value.has(event.id)) return "";
         return (
-            getSafeImageKitUrl(event.image, IMAGEKIT_FOLDERS.events) || getEventCoverUrl(event.id)
+            getSafeImageKitUrl(
+                event.image,
+                IMAGEKIT_FOLDERS.events,
+                IMAGEKIT_TRANSFORMATIONS.eventCover,
+            ) || getEventCoverUrl(event.id)
         );
     }
 
@@ -45,6 +56,21 @@
         const next = new Set(failedImageIds.value);
         next.add(eventId);
         failedImageIds.value = next;
+    }
+
+    function partnerLogoKey(eventId, partnerId) {
+        return eventId + ":" + partnerId;
+    }
+
+    function partnerLogoUrl(event, partner) {
+        if (failedPartnerLogoIds.value.has(partnerLogoKey(event.id, partner.id))) return "";
+        return getSafeImageKitUrl(getPartnerLogoUrl(partner.id), IMAGEKIT_FOLDERS.partners);
+    }
+
+    function markPartnerLogoFailed(eventId, partnerId) {
+        const next = new Set(failedPartnerLogoIds.value);
+        next.add(partnerLogoKey(eventId, partnerId));
+        failedPartnerLogoIds.value = next;
     }
 
     function eventDateTime(event) {
@@ -245,6 +271,37 @@
                                 >
                                     {{ event.description || "" }}
                                 </p>
+
+                                <div
+                                    v-if="event.partners.length"
+                                    class="event-card-partners"
+                                    role="group"
+                                    :aria-label="'совместно с: ' + event.partners.map((partner) => partner.name).join(', ')"
+                                >
+                                    <span class="event-card-partners-label">совместно с</span>
+                                    <div class="event-card-partner-list">
+                                        <span
+                                            v-for="partner in event.partners"
+                                            :key="partner.id"
+                                            class="event-card-partner"
+                                        >
+                                            <img
+                                                v-if="partnerLogoUrl(event, partner)"
+                                                class="event-card-partner-logo"
+                                                :src="partnerLogoUrl(event, partner)"
+                                                :alt="partner.name"
+                                                width="100"
+                                                height="36"
+                                                loading="lazy"
+                                                decoding="async"
+                                                @error="markPartnerLogoFailed(event.id, partner.id)"
+                                            />
+                                            <span v-else class="event-card-partner-name">{{
+                                                partner.name
+                                            }}</span>
+                                        </span>
+                                    </div>
+                                </div>
 
                                 <div class="event-card-meta app-meta">
                                     <time class="event-card-date" :datetime="eventDateTime(event)">

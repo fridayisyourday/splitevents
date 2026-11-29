@@ -4,10 +4,12 @@ import {
     IMAGEKIT_ENDPOINT_ID,
     IMAGEKIT_LIBRARY_ROOT,
     IMAGEKIT_FOLDERS,
+    IMAGEKIT_TRANSFORMATIONS,
     getImageKitAssetUrl,
     getSafeImageKitUrl,
     getEventCoverUrl,
     getNomineeAvatarUrl,
+    getPartnerLogoUrl,
     getNominationArtworkUrl,
     getServerBannerUrl,
     getServerGalleryImageUrl,
@@ -25,6 +27,7 @@ test("uses one configured ImageKit endpoint and library root for all media", () 
         events: "events",
         nominees: "nominees",
         nominations: "nominations",
+        partners: "partners",
     });
 });
 
@@ -32,33 +35,41 @@ test("accepts ImageKit Upload API URLs for profile avatar and banner", () => {
     const avatarUrl = IMAGEKIT_BASE + "/profile/avatar-123.webp?updatedAt=1795814309498";
     const bannerUrl = IMAGEKIT_BASE + "/profile/banner-456.jpg";
 
-    assert.equal(getSafeProfileImageUrl(avatarUrl), avatarUrl);
-    assert.equal(getSafeProfileImageUrl(bannerUrl), bannerUrl);
+    assert.equal(
+        new URL(getSafeProfileImageUrl(avatarUrl, "avatar")).searchParams.get("tr"),
+        IMAGEKIT_TRANSFORMATIONS.profileAvatar,
+    );
+    assert.equal(
+        new URL(getSafeProfileImageUrl(bannerUrl, "banner")).searchParams.get("tr"),
+        IMAGEKIT_TRANSFORMATIONS.profileBanner,
+    );
     assert.equal(getSafeImageKitUrl(avatarUrl, IMAGEKIT_FOLDERS.profile), avatarUrl);
     assert.equal(getSafeImageKitUrl(bannerUrl, IMAGEKIT_FOLDERS.profile), bannerUrl);
 });
 
-test("builds stable URLs for events, nominees, server banners and gallery images", () => {
+test("builds ImageKit paths with optimized delivery transformations", () => {
+    const cases = [
+        [getEventCoverUrl("squash-award-2026"), "/events/squash-award-2026/cover.webp", IMAGEKIT_TRANSFORMATIONS.eventCover],
+        [getPartnerLogoUrl("partner-id"), "/partners/partner-id.webp", IMAGEKIT_TRANSFORMATIONS.partnerLogo],
+        [getNomineeAvatarUrl("fridayisyourday"), "/nominees/fridayisyourday.webp", IMAGEKIT_TRANSFORMATIONS.nomineeAvatar],
+        [getNominationArtworkUrl("pumpkin-king"), "/nominations/pumpkin-king.webp", IMAGEKIT_TRANSFORMATIONS.nominationArtwork],
+        [getServerBannerUrl("technocracy"), "/servers/technocracy/banner.webp", IMAGEKIT_TRANSFORMATIONS.serverBanner],
+        [getServerGalleryImageUrl("technocracy", "gallery-01.webp"), "/servers/technocracy/gallery-01.webp", IMAGEKIT_TRANSFORMATIONS.serverGallery],
+    ];
+
+    for (const [value, pathname, transformation] of cases) {
+        const url = new URL(value);
+        assert.equal(url.origin + url.pathname, IMAGEKIT_BASE + pathname);
+        assert.equal(url.searchParams.get("tr"), transformation);
+    }
+});
+
+test("partner logo paths accept only normalized safe partner IDs", () => {
     assert.equal(
-        getEventCoverUrl("squash-award-2026"),
-        IMAGEKIT_BASE + "/events/squash-award-2026/cover.webp",
+        getPartnerLogoUrl("partner-id").includes("/partners/partner-id.webp"),
+        true,
     );
-    assert.equal(
-        getNomineeAvatarUrl("fridayisyourday"),
-        IMAGEKIT_BASE + "/nominees/fridayisyourday.webp",
-    );
-    assert.equal(
-        getNominationArtworkUrl("pumpkin-king"),
-        IMAGEKIT_BASE + "/nominations/pumpkin-king.webp",
-    );
-    assert.equal(
-        getServerBannerUrl("technocracy"),
-        IMAGEKIT_BASE + "/servers/technocracy/banner.webp",
-    );
-    assert.equal(
-        getServerGalleryImageUrl("technocracy", "gallery-01.webp"),
-        IMAGEKIT_BASE + "/servers/technocracy/gallery-01.webp",
-    );
+    assert.equal(getPartnerLogoUrl("../outside"), "");
 });
 
 test("builds a dedicated ImageKit path for each nomination artwork", () => {

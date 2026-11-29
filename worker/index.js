@@ -28,6 +28,10 @@ function json(data, status = 200, origin = "") {
 
 const MAX_API_REQUEST_BYTES = 32 * 1024;
 const MAX_PROFILE_MEDIA_REQUEST_BYTES = 6 * 1024 * 1024;
+const PROFILE_MEDIA_PRE_TRANSFORMATIONS = Object.freeze({
+    avatar: "w-640,h-640,c-at_max,q-80,f-webp",
+    banner: "w-1600,h-1600,c-at_max,q-80,f-webp",
+});
 
 function getContentType(request) {
     return (request.headers.get("Content-Type") || "").split(";", 1)[0].trim().toLowerCase();
@@ -417,15 +421,17 @@ async function uploadProfileMedia(request, env, origin) {
         return json({ error: "database_unavailable" }, 503, origin);
     }
 
-    const extension =
-        file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
-    const fileName = mediaType + "-" + crypto.randomUUID() + "." + extension;
+    const fileName = mediaType + "-" + crypto.randomUUID() + ".webp";
     const uploadForm = new FormData();
     uploadForm.set("file", file, fileName);
     uploadForm.set("fileName", fileName);
     uploadForm.set("folder", "/splitevents/profile");
     uploadForm.set("useUniqueFileName", "false");
     uploadForm.set("overwriteFile", "false");
+    uploadForm.set(
+        "transformation",
+        JSON.stringify({ pre: PROFILE_MEDIA_PRE_TRANSFORMATIONS[mediaType] }),
+    );
 
     let uploaded;
     try {
@@ -751,4 +757,4 @@ export default {
     },
 };
 
-export { verifyTelegramInitData };
+export { verifyTelegramInitData, PROFILE_MEDIA_PRE_TRANSFORMATIONS };
