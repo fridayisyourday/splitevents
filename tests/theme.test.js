@@ -57,9 +57,9 @@ test("event theme remains separate from the saved light and dark preference", ()
 test("event theme selection survives a reload through session storage", () => {
     const values = new Map();
     const storage = {
-        getItem: key => values.get(key) ?? null,
+        getItem: (key) => values.get(key) ?? null,
         setItem: (key, value) => values.set(key, value),
-        removeItem: key => values.delete(key),
+        removeItem: (key) => values.delete(key),
     };
 
     assert.equal(getStoredEventTheme(storage), null);
