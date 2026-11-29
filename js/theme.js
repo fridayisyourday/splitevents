@@ -20,7 +20,7 @@ export function resolveTheme(savedTheme, telegramTheme, systemDark) {
 }
 
 export function applyTheme(theme, root = document.documentElement) {
-    const normalized = normalizeTheme(theme);
+    const normalized = theme === "event" ? "event" : normalizeTheme(theme);
     root.dataset.colorScheme = normalized;
     return normalized;
 }
