@@ -219,6 +219,10 @@
     background: var(--app-placeholder);
     box-shadow: var(--app-shadow-card);
 }
+.squash-partner-logo {
+    object-fit: contain;
+    object-position: center;
+}
 .squash-details {
     width: min(100%, var(--app-content-width-reading));
     margin: 0 auto clamp(46px, 7vw, 72px);
