@@ -131,7 +131,6 @@ test("event theme toggle stays secondary and reuses the Events menu icon", () =>
     assert.doesNotMatch(designSystemCss, /\.event-theme-button\[aria-pressed="true"\]/);
 });
 
-
 test("event theme toggle is inside the menu, before the regular theme switch", () => {
     const pageHeader = appHeaderComponent.match(/<header[\s\S]*?<\/header>/)?.[0];
     const menuActions = appHeaderComponent.match(

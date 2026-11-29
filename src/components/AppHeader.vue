@@ -372,9 +372,17 @@
                         id="event-theme-toggle"
                         class="menu-theme-toggle ui-button ui-button--icon ui-button--secondary"
                         type="button"
-                        :aria-label="eventThemeActive ? 'Выключить тему события' : 'Включить тему события'"
+                        :aria-label="
+                            eventThemeActive
+                                ? 'Выключить тему события'
+                                : 'Включить тему события'
+                        "
                         :aria-pressed="String(eventThemeActive)"
-                        :title="eventThemeActive ? 'Выключить тему события' : 'Включить тему события'"
+                        :title="
+                            eventThemeActive
+                                ? 'Выключить тему события'
+                                : 'Включить тему события'
+                        "
                         @click="toggleEventTheme"
                     >
                         <svg
