@@ -7,9 +7,7 @@ export function normalizeTheme(theme) {
 export function resolvePageTheme(page, baseTheme, savedEventTheme, currentTheme) {
     const eventThemeActive =
         page === "nominations" &&
-        (typeof savedEventTheme === "boolean"
-            ? savedEventTheme
-            : currentTheme === "event");
+        (typeof savedEventTheme === "boolean" ? savedEventTheme : currentTheme === "event");
 
     return eventThemeActive ? "event" : normalizeTheme(baseTheme);
 }

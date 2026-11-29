@@ -1,10 +1,5 @@
 /* Telegram Mini Apps integration. */
-import {
-    getStoredEventTheme,
-    getStoredTheme,
-    resolvePageTheme,
-    resolveTheme,
-} from "./theme.js";
+import { getStoredEventTheme, getStoredTheme, resolvePageTheme, resolveTheme } from "./theme.js";
 import { getCurrentPage } from "./navigation.js";
 const webApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 
