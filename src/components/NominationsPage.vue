@@ -58,6 +58,9 @@
 
     const featuredNominations = computed(() => nominations.slice(0, 2));
     const carouselNominations = computed(() => nominations.slice(2));
+    const voteDescriptionId = computed(() =>
+        activeNomination.value?.description ? "vote-vote-description" : undefined,
+    );
 
     const carouselCards = computed(() => {
         const items = carouselNominations.value;
@@ -775,11 +778,7 @@
                             role="dialog"
                             aria-modal="true"
                             aria-labelledby="vote-vote-title"
-                            :aria-describedby="
-                                activeNomination?.description
-                                    ? 'vote-vote-description'
-                                    : undefined
-                            "
+                            :aria-describedby="voteDescriptionId"
                             tabindex="-1"
                             @click.stop
                         >
