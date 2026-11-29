@@ -17,6 +17,11 @@ body,
     box-shadow: var(--app-shadow-header);
 }
 
+.event-theme-button[aria-pressed="true"] {
+    background: var(--app-button-primary-background);
+    color: var(--app-button-primary-color);
+}
+
 .header-logo,
 .section-page-title,
 .menu-panel-title {
