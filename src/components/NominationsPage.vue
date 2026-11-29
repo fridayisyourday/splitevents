@@ -8,9 +8,18 @@
     import { getCountdownParts } from "../../js/nominations/countdown.js";
     import { getCurrentPage } from "../../js/navigation.js";
     import { sortCarouselNominations } from "../../js/nominations/presentation.js";
+    import { EVENTS } from "../../js/events/data.js";
+    import {
+        getPartnerLogoUrl,
+        getSafeImageKitUrl,
+        IMAGEKIT_FOLDERS,
+    } from "../../js/media.js";
 
     const nominations = reactive(createNominationState());
     const nominationsAnchor = ref(null);
+    const squashPartners =
+        EVENTS.find((event) => event.id === "squash-award-2026")?.partners || [];
+    const failedPartnerLogoIds = ref(new Set());
     const countdownNow = ref(Date.now());
     const awardDeadline = new Date(2026, 11, 21, 0, 0, 0).getTime();
     const countdown = computed(() => {
@@ -172,6 +181,17 @@
     }
     function scrollToNominations() {
         nominationsAnchor.value?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function partnerLogoUrl(partner) {
+        if (failedPartnerLogoIds.value.has(partner.id)) return "";
+        return getSafeImageKitUrl(getPartnerLogoUrl(partner.id), IMAGEKIT_FOLDERS.partners);
+    }
+
+    function markPartnerLogoFailed(partnerId) {
+        const next = new Set(failedPartnerLogoIds.value);
+        next.add(partnerId);
+        failedPartnerLogoIds.value = next;
     }
 
     function advanceIntroMessage() {
@@ -566,9 +586,24 @@
                     <div class="squash-partners">
                         <p class="squash-partners-label">совместно с</p>
                         <div class="squash-partners-logos" aria-label="Партнёры премии">
-                            <div class="squash-partner-placeholder" aria-hidden="true"></div>
-                            <div class="squash-partner-placeholder" aria-hidden="true"></div>
-                            <div class="squash-partner-placeholder" aria-hidden="true"></div>
+                            <template v-for="partner in squashPartners" :key="partner.id">
+                                <img
+                                    v-if="partnerLogoUrl(partner)"
+                                    class="squash-partner-placeholder squash-partner-logo"
+                                    :src="partnerLogoUrl(partner)"
+                                    :alt="partner.name"
+                                    width="58"
+                                    height="58"
+                                    loading="lazy"
+                                    decoding="async"
+                                    @error="markPartnerLogoFailed(partner.id)"
+                                />
+                                <div
+                                    v-else
+                                    class="squash-partner-placeholder"
+                                    aria-hidden="true"
+                                ></div>
+                            </template>
                         </div>
                     </div>
 
