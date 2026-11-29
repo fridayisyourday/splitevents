@@ -22,7 +22,10 @@
 
     const activePage = ref("home");
     const colorScheme = ref(
-        document.documentElement.dataset.baseColorScheme === "dark" ? "dark" : "light",
+        document.documentElement.dataset.baseColorScheme === "dark" ||
+            document.documentElement.dataset.colorScheme === "dark"
+            ? "dark"
+            : "light",
     );
     const eventThemeActive = ref(document.documentElement.dataset.colorScheme === "event");
     const activeEventsCount = ref(0);
@@ -382,11 +385,21 @@
                         class="menu-theme-toggle ui-button ui-button--icon ui-button--secondary"
                         type="button"
                         :aria-label="
-                            colorScheme === 'light'
-                                ? 'Переключить на тёмную тему'
-                                : 'Переключить на светлую тему'
+                            eventThemeActive
+                                ? colorScheme === 'light'
+                                    ? 'Выключить тему события и включить тёмную тему'
+                                    : 'Выключить тему события и включить светлую тему'
+                                : colorScheme === 'light'
+                                  ? 'Переключить на тёмную тему'
+                                  : 'Переключить на светлую тему'
                         "
-                        :title="colorScheme === 'light' ? 'Тёмная тема' : 'Светлая тема'"
+                        :title="
+                            eventThemeActive
+                                ? 'Выключить тему события и сменить обычную тему'
+                                : colorScheme === 'light'
+                                  ? 'Тёмная тема'
+                                  : 'Светлая тема'
+                        "
                         @click="toggleTheme"
                     >
                         <svg
