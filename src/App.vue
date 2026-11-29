@@ -157,7 +157,8 @@
                 ></path>
                 <path d="m6.2 5.3 3.1 3.9"></path>
                 <path d="m12.4 3.4 3.1 4"></path>
-                <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path>
+                <path d="m18.6 1.6 3.1 3.9"></path>
+                <path d="M3 11v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8"></path>
             </symbol>
             <symbol id="icon-x" viewBox="0 0 24 24">
                 <path d="M18 6 6 18"></path>
