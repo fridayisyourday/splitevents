@@ -4,6 +4,7 @@ import test from "node:test";
 
 const eventsCss = readFileSync(new URL("../css/events.css", import.meta.url), "utf8");
 const friendsCss = readFileSync(new URL("../css/friends.css", import.meta.url), "utf8");
+const squashCss = readFileSync(new URL("../css/squash.css", import.meta.url), "utf8");
 
 function readRule(source, selector) {
     const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -107,11 +108,11 @@ test("friends reduced-motion overrides remain explicit", () => {
     assert.match(readRule(reducedMotion, ".friend-card-avatar-image"), /transition: none/);
 });
 
-test("event partner logos render as square circular marks", () => {
-    const logo = readRule(eventsCss, ".event-card-partner-logo");
+test("SQUASH partner logos reuse the existing circular placeholders", () => {
+    const placeholder = readRule(squashCss, ".squash-partner-placeholder");
+    const logo = readRule(squashCss, ".squash-partner-logo");
 
-    assert.match(logo, /width: 36px/);
-    assert.match(logo, /height: 36px/);
-    assert.match(logo, /border-radius: 50%/);
+    assert.match(placeholder, /border-radius: 50%/);
     assert.match(logo, /object-fit: contain/);
+    assert.match(logo, /object-position: center/);
 });
