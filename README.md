@@ -115,11 +115,7 @@ Telegram Mini App для совместных мероприятий, профи
 │   └── media-library.md
 ├── assets/
 │   ├── README.md
-│   ├── events/
-│   │   ├── README.md
-│   │   └── squash-award-2026/README.md
-│   ├── icons/LICENSE.txt
-│   └── nominees/README.md
+│   └── icons/LICENSE.txt
 ├── package-lock.json
 ├── package.json
 └── vite.config.js
@@ -132,6 +128,8 @@ Telegram Mini App для совместных мероприятий, профи
 Код форматирует Prettier; JavaScript и Vue проверяет ESLint, CSS — Stylelint. SQL-миграции форматируются SQL-плагином Prettier под SQLite. Конфигурация находится в `.prettierrc.json`, `eslint.config.js` и `stylelint.config.js`.
 
 ## Где что менять
+
+**Изображения.** Все изображения номинантов и карточек номинаций, событий и серверов загружаются из ImageKit Media Library через общий модуль `js/media.js`. Структура папок, ID файлов и размеры описаны в [docs/media-library.md](docs/media-library.md). В GitHub `assets/` оставлены только README и лицензия интерфейсных иконок; папок для пользовательских изображений там нет.
 
 **Номинанты и номинации.** Каталог людей находится в `js/nominations/database/nominees.js`. Правила номинаций и списки допустимых участников — в `js/nominations/database/definitions.js`. Проверка ID и ссылок находится рядом в `validate.js`. Начальное изменяемое состояние создаёт `state.js`, пары DUO, проверку завершённости и сборку локального бюллетеня выполняет `model.js`. Интерфейс, карусель и окна выбора находятся в `src/components/NominationsPage.vue`, повторно используемая карточка — в `NominationCard.vue`, отображение аватаров и изображений — в `NomineeVisual.vue`.
 

@@ -15,6 +15,18 @@ const nominationsComponent = readFileSync(
     new URL("../src/components/NominationsPage.vue", import.meta.url),
     "utf8",
 );
+const nominationCardComponent = readFileSync(
+    new URL("../src/components/NominationCard.vue", import.meta.url),
+    "utf8",
+);
+
+test("nomination card artwork is loaded from the shared ImageKit media module", () => {
+    assert.match(nominationCardComponent, /getNominationArtworkUrl/);
+    assert.match(nominationCardComponent, /getSafeImageKitUrl/);
+    assert.match(nominationCardComponent, /IMAGEKIT_FOLDERS\.nominations/);
+    assert.match(nominationCardComponent, /v-else-if="artworkUrl && !artworkFailed"/);
+    assert.match(nominationCardComponent, /@error="markArtworkFailed"/);
+});
 
 test("nomination dialogs use a taller frame within the available Telegram viewport", () => {
     const dialogFrame = nominationsPickerCss.match(

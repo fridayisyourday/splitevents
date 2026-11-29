@@ -5,6 +5,16 @@ URL endpoint проекта: `https://ik.imagekit.io/firdayywh/`
 
 Все изображения, которыми управляет сайт, находятся в Media Library под корневой папкой `/splitevents`. Исключение — временная стартовая аватарка профиля: до первой собственной загрузки приложение может показывать фото Telegram. Папка `/splitevents` — это корень библиотеки проекта внутри Media Library. URL endpoint имеет идентификатор `firdayywh`, поэтому полный публичный URL имеет вид `https://ik.imagekit.io/firdayywh/splitevents/<folder>/<file>`. Endpoint ID и имя папки Media Library — разные значения; не подменяйте одно другим.
 
+## Как создать папки в ImageKit
+
+1. Откройте **Media Library** в ImageKit Dashboard.
+2. Перейдите в корень библиотеки и создайте папку `splitevents` (если её ещё нет).
+3. Откройте `splitevents` и создайте внутри папки `profile`, `servers`, `events`, `nominations` и `nominees`.
+4. Загружайте изображения в соответствующую папку. Для событий и серверов создавайте вложенные папки по ID, как показано ниже.
+5. При загрузке публикуйте файлы: непубликованные файлы доступны только из Media Library.
+
+Это реальные папки **ImageKit Media Library**, а не каталоги GitHub. GitHub хранит только код, который формирует URL к ним. Публичный адрес строится от `https://ik.imagekit.io/firdayywh/splitevents/`; секретный API key в браузер и исходники не добавляется.
+
 ## Структура папок
 
 ```text
@@ -19,6 +29,10 @@ URL endpoint проекта: `https://ik.imagekit.io/firdayywh/`
 ├── events/
 │   └── squash-award-2026/
 │       └── cover.webp
+├── nominations/
+│   ├── pumpkin-king.webp
+│   ├── pumpkin-queen.webp
+│   └── ... (13 files, by nomination ID)
 └── nominees/
     ├── fridayisyourday.webp
     ├── burgomister.webp
@@ -58,6 +72,30 @@ URL endpoint проекта: `https://ik.imagekit.io/firdayywh/`
 
 Для будущего события с ID `summer-meetup-2027` путь будет `/splitevents/events/summer-meetup-2027/cover.webp`. ID события нельзя менять после публикации, поскольку он определяет путь обложки.
 
+## Номинации
+
+Для каждой из 13 карточек голосования предусмотрено собственное фоновое изображение. Все файлы лежат непосредственно в `/splitevents/nominations/`; имя совпадает с ID номинации из `js/nominations/database/definitions.js`.
+
+| Номинация    | Файл                    |
+| ------------ | ----------------------- |
+| PUMPKING     | `pumpkin-king.webp`     |
+| PUMPQUEEN    | `pumpkin-queen.webp`    |
+| DUO ГОДА     | `duo-of-the-year.webp`  |
+| DRIP ГОДА    | `drip-of-the-year.webp` |
+| NEXTGEN      | `nextgen.webp`          |
+| NERD ГОДА    | `nerd.webp`             |
+| GEEK ГОДА    | `geek.webp`             |
+| GAMER ГОДА   | `gamer.webp`            |
+| CREATOR ГОДА | `creator.webp`          |
+| ГНИЛЬ ГОДА   | `gnil.webp`             |
+| МИТ ГОДА     | `mit.webp`              |
+| МЕМ ГОДА     | `mem.webp`              |
+| MOGGER ГОДА  | `mog.webp`              |
+
+Рекомендуемый формат — WebP, квадрат 1000 × 1000 px. Карточка кадрирует изображение через `object-fit: cover`; важные детали и текст внутри изображения держите ближе к центру. Для PUMPKING и PUMPQUEEN карточки крупнее, но используют те же квадратные исходники.
+
+Путь строится автоматически функцией `getNominationArtworkUrl(id)` из `js/media.js`. Если файл ещё не загружен или ImageKit не отвечает, остаётся штатная заглушка. Добавлять URL или локальные файлы в каталог номинаций не требуется.
+
 ## Номинанты
 
 Все изображения номинантов размещаются в одной папке `/splitevents/nominees/`. Имя файла совпадает с ID номинанта из `js/nominations/database/nominees.js`, расширение — `.webp`. Рекомендуемый размер — 800 × 800 px (квадрат); для изображений типа I особенно важно не обрезать объект по краям.
@@ -86,6 +124,16 @@ fridayisyourday-42.webp
 shalker.webp
 misterion.webp
 windigo.webp
+halloween.webp
+isada-birthday.webp
+loft.webp
+kemerovo-dumplings.webp
+burgomister-dacha.webp
+slenderman-mansion.webp
+a-vy-verite.webp
+tadc-voiceover.webp
+metaverse.webp
+ip-picked.webp
 ```
 
 ## Проверка и резервные состояния
