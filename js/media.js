@@ -1,12 +1,24 @@
-/* Shared ImageKit URL construction and validation for all site-managed media. */
+/* Shared ImageKit URL construction, validation and delivery optimization. */
 export const IMAGEKIT_ENDPOINT_ID = "firdayywh";
 export const IMAGEKIT_LIBRARY_ROOT = "splitevents";
 export const IMAGEKIT_FOLDERS = Object.freeze({
     profile: "profile",
     servers: "servers",
     events: "events",
+    partners: "partners",
     nominees: "nominees",
     nominations: "nominations",
+});
+
+export const IMAGEKIT_TRANSFORMATIONS = Object.freeze({
+    eventCover: "w-1000,q-78,f-webp",
+    partnerLogo: "w-400,q-88,f-webp",
+    nomineeAvatar: "w-400,q-78,f-webp",
+    nominationArtwork: "w-750,q-80,f-webp",
+    serverBanner: "w-1200,q-78,f-webp",
+    serverGallery: "w-900,q-80,f-webp",
+    profileAvatar: "w-320,q-78,f-webp",
+    profileBanner: "w-1400,q-78,f-webp",
 });
 
 const IMAGEKIT_ORIGIN = "https://ik.imagekit.io";
@@ -34,22 +46,32 @@ function isValidId(value) {
     return typeof value === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 }
 
+function applyTransformation(value, transformation) {
+    if (!transformation) return value;
+
+    const url = new URL(value);
+    url.searchParams.set("tr", transformation);
+    return url.href;
+}
+
 /**
- * Builds a public URL for a file stored under the shared ImageKit library root.
- * Pass a path relative to /splitevents, e.g. "servers/technocracy/banner.webp".
+ * Builds a public URL for an asset under /splitevents.
+ * Pass a path relative to the library root and an optional ImageKit transformation.
  */
-export function getImageKitAssetUrl(relativePath) {
+export function getImageKitAssetUrl(relativePath, transformation = "") {
     const segments = getAssetSegments(relativePath);
     if (!segments.length || !IMAGEKIT_FOLDER_NAMES.has(segments[0])) return "";
 
-    return IMAGEKIT_ROOT + "/" + segments.map((segment) => encodeURIComponent(segment)).join("/");
+    const url =
+        IMAGEKIT_ROOT + "/" + segments.map((segment) => encodeURIComponent(segment)).join("/");
+    return applyTransformation(url, transformation);
 }
 
 /**
  * Validates URLs returned by ImageKit Upload API or stored as asset references.
- * All folders share the same endpoint, library root and URL validation rules.
+ * Optional transformations affect delivery only; they do not create another stored original.
  */
-export function getSafeImageKitUrl(value, expectedFolder = "") {
+export function getSafeImageKitUrl(value, expectedFolder = "", transformation = "") {
     if (typeof value !== "string" || !value.trim()) return "";
 
     try {
@@ -79,7 +101,7 @@ export function getSafeImageKitUrl(value, expectedFolder = "") {
             return "";
         }
 
-        return url.href;
+        return applyTransformation(url.href, transformation);
     } catch {
         return "";
     }
@@ -87,22 +109,42 @@ export function getSafeImageKitUrl(value, expectedFolder = "") {
 
 export function getEventCoverUrl(eventId) {
     if (!isValidId(eventId)) return "";
-    return getImageKitAssetUrl(IMAGEKIT_FOLDERS.events + "/" + eventId + "/cover.webp");
+    return getImageKitAssetUrl(
+        IMAGEKIT_FOLDERS.events + "/" + eventId + "/cover.webp",
+        IMAGEKIT_TRANSFORMATIONS.eventCover,
+    );
+}
+
+export function getPartnerLogoUrl(partnerId) {
+    if (!isValidId(partnerId)) return "";
+    return getImageKitAssetUrl(
+        IMAGEKIT_FOLDERS.partners + "/" + partnerId + ".webp",
+        IMAGEKIT_TRANSFORMATIONS.partnerLogo,
+    );
 }
 
 export function getNomineeAvatarUrl(nomineeId) {
     if (!isValidId(nomineeId)) return "";
-    return getImageKitAssetUrl(IMAGEKIT_FOLDERS.nominees + "/" + nomineeId + ".webp");
+    return getImageKitAssetUrl(
+        IMAGEKIT_FOLDERS.nominees + "/" + nomineeId + ".webp",
+        IMAGEKIT_TRANSFORMATIONS.nomineeAvatar,
+    );
 }
 
 export function getNominationArtworkUrl(nominationId) {
     if (!isValidId(nominationId)) return "";
-    return getImageKitAssetUrl(IMAGEKIT_FOLDERS.nominations + "/" + nominationId + ".webp");
+    return getImageKitAssetUrl(
+        IMAGEKIT_FOLDERS.nominations + "/" + nominationId + ".webp",
+        IMAGEKIT_TRANSFORMATIONS.nominationArtwork,
+    );
 }
 
 export function getServerBannerUrl(serverId) {
     if (!isValidId(serverId)) return "";
-    return getImageKitAssetUrl(IMAGEKIT_FOLDERS.servers + "/" + serverId + "/banner.webp");
+    return getImageKitAssetUrl(
+        IMAGEKIT_FOLDERS.servers + "/" + serverId + "/banner.webp",
+        IMAGEKIT_TRANSFORMATIONS.serverBanner,
+    );
 }
 
 export function getServerGalleryImageUrl(serverId, fileName) {
@@ -114,5 +156,8 @@ export function getServerGalleryImageUrl(serverId, fileName) {
         return "";
     }
 
-    return getImageKitAssetUrl(IMAGEKIT_FOLDERS.servers + "/" + serverId + "/" + fileName);
+    return getImageKitAssetUrl(
+        IMAGEKIT_FOLDERS.servers + "/" + serverId + "/" + fileName,
+        IMAGEKIT_TRANSFORMATIONS.serverGallery,
+    );
 }
