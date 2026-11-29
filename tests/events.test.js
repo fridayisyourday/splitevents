@@ -35,16 +35,28 @@ test("no future expiry returns positive infinity", () => {
     );
 });
 
-test("event cards support ImageKit partner logos with a readable fallback", () => {
+test("event cards do not render partner labels or logos", () => {
     const component = readFileSync(
         new URL("../src/components/EventsPage.vue", import.meta.url),
         "utf8",
     );
 
+    assert.doesNotMatch(component, /event-card-partners/);
+    assert.doesNotMatch(component, /getPartnerLogoUrl/);
+    assert.doesNotMatch(component, /совместно с/);
+});
+
+test("SQUASH page renders the configured partner logos in its existing slot", () => {
+    const component = readFileSync(
+        new URL("../src/components/NominationsPage.vue", import.meta.url),
+        "utf8",
+    );
+
+    assert.match(component, /squashPartners/);
     assert.match(component, /getPartnerLogoUrl/);
     assert.match(component, /IMAGEKIT_FOLDERS\.partners/);
-    assert.match(component, /class="event-card-partners"/);
-    assert.match(component, /v-else class="event-card-partner-name"/);
+    assert.match(component, /class="squash-partners-logos"/);
+    assert.match(component, /class="squash-partner-placeholder squash-partner-logo"/);
     assert.match(component, /markPartnerLogoFailed/);
 });
 
