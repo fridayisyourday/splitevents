@@ -106,4 +106,3 @@ test("friends reduced-motion overrides remain explicit", () => {
     assert.match(readRule(reducedMotion, ".friends-loading-spinner"), /animation-duration: 1600ms/);
     assert.match(readRule(reducedMotion, ".friend-card-avatar-image"), /transition: none/);
 });
-
