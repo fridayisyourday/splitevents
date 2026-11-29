@@ -16,6 +16,11 @@ const nominationsComponent = readFileSync(
     new URL("../src/components/NominationsPage.vue", import.meta.url),
     "utf8",
 );
+const appHeaderComponent = readFileSync(
+    new URL("../src/components/AppHeader.vue", import.meta.url),
+    "utf8",
+);
+const designSystemCss = readFileSync(new URL("../css/design-system.css", import.meta.url), "utf8");
 const nominationCardComponent = readFileSync(
     new URL("../src/components/NominationCard.vue", import.meta.url),
     "utf8",
@@ -109,4 +114,19 @@ test("event theme distinguishes primary and secondary button colors", () => {
     assert.match(eventTheme, /--app-button-primary-color:\s*#191919;/);
     assert.match(eventTheme, /--app-button-secondary-background:\s*#3e231c;/);
     assert.match(eventTheme, /--app-button-secondary-color:\s*#f4984d;/);
+});
+
+test("event theme toggle stays secondary and reuses the Events menu icon", () => {
+    const themeToggle = appHeaderComponent.match(
+        /<button(?=[^>]*id="event-theme-toggle")[^>]*>[\s\S]*?<\/button>/,
+    )?.[0];
+
+    assert.ok(themeToggle, "event theme toggle should exist");
+    assert.match(themeToggle, /ui-button--secondary/);
+    assert.match(themeToggle, /<use href="#icon-ticket"><\/use>/);
+    assert.match(
+        appHeaderComponent,
+        /page: "events", id: "events-nav-button", label: "События", icon: "ticket"/,
+    );
+    assert.doesNotMatch(designSystemCss, /\.event-theme-button\[aria-pressed="true"\]/);
 });

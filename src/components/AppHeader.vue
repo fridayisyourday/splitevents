@@ -356,7 +356,7 @@
                 aria-hidden="true"
                 focusable="false"
             >
-                <use href="#icon-clapperboard"></use>
+                <use href="#icon-ticket"></use>
             </svg>
         </button>
 
