@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { NOMINATION_DEFINITIONS } from "../js/nominations/database/definitions.js";
 import { NOMINEES, compareNames, nomineeById } from "../js/nominations/database/nominees.js";
@@ -227,4 +228,30 @@ test("countdown clamps after the deadline", () => {
         minutes: 0,
         finished: true,
     });
+});
+
+
+test("SQUASH partner logos render in the existing partner area on the nominations page", () => {
+    const component = readFileSync(
+        new URL("../src/components/NominationsPage.vue", import.meta.url),
+        "utf8",
+    );
+
+    assert.match(component, /import \{ getPartnerLogoUrl \} from "..\/..\/js\/media\.js"/);
+    assert.match(component, /const squashPartners = \[/);
+    assert.match(component, /id: "vvt", name: "VVT"/);
+    assert.match(component, /id: "pp", name: "PP"/);
+    assert.match(component, /id: "ts", name: "TS"/);
+    assert.match(component, /class="squash-partners"/);
+    assert.match(component, /class="squash-partner-logo"/);
+});
+
+test("event cards do not contain the SQUASH partner block", () => {
+    const component = readFileSync(
+        new URL("../src/components/EventsPage.vue", import.meta.url),
+        "utf8",
+    );
+
+    assert.doesNotMatch(component, /event-card-partners/);
+    assert.doesNotMatch(component, /getPartnerLogoUrl/);
 });
