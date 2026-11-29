@@ -7,11 +7,6 @@ const EVENT_RECORDS = [
         // The countdown runs until the end of December 20 in the visitor's local time.
         endsAt: "2026-12-20T23:59:59",
         description: "squash 2026 - главная премия ρumρkin ρie.",
-        partners: [
-            { id: "vvt", name: "VVT" },
-            { id: "pp", name: "PP" },
-            { id: "ts", name: "TS" },
-        ],
         actionLabel: "Принять участие",
     },
 
@@ -63,44 +58,7 @@ export function createEventCatalog(records) {
                 throw new Error(`SplitEvents: event "${id}" has an invalid endsAt date.`);
             }
 
-            const partners = event.partners === undefined ? [] : event.partners;
-            if (!Array.isArray(partners)) {
-                throw new Error(`SplitEvents: event "${id}" partners must be an array.`);
-            }
-
-            const seenPartnerIds = new Set();
-            const normalizedPartners = partners.map((partner, partnerIndex) => {
-                if (!partner || typeof partner !== "object" || Array.isArray(partner)) {
-                    throw new TypeError(
-                        `SplitEvents: partner at index ${partnerIndex} in event "${id}" is not an object.`,
-                    );
-                }
-
-                const partnerId =
-                    typeof partner.id === "string" ? partner.id.trim().toLowerCase() : "";
-                const partnerName = typeof partner.name === "string" ? partner.name.trim() : "";
-
-                if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(partnerId)) {
-                    throw new Error(
-                        `SplitEvents: event "${id}" has an invalid partner id at index ${partnerIndex}.`,
-                    );
-                }
-                if (!partnerName) {
-                    throw new Error(
-                        `SplitEvents: partner "${partnerId}" in event "${id}" is missing a name.`,
-                    );
-                }
-                if (seenPartnerIds.has(partnerId)) {
-                    throw new Error(
-                        `SplitEvents: duplicate partner id "${partnerId}" in event "${id}".`,
-                    );
-                }
-
-                seenPartnerIds.add(partnerId);
-                return Object.freeze({ id: partnerId, name: partnerName });
-            });
-
-            return Object.freeze({ ...event, id, partners: Object.freeze(normalizedPartners) });
+            return Object.freeze({ ...event, id });            return Object.freeze({ ...event, id, partners: Object.freeze(normalizedPartners) });
         }),
     );
 }
