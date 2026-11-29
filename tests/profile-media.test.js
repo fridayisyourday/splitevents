@@ -49,12 +49,36 @@ test("accepts ImageKit Upload API URLs for profile avatar and banner", () => {
 
 test("builds ImageKit paths with optimized delivery transformations", () => {
     const cases = [
-        [getEventCoverUrl("squash-award-2026"), "/events/squash-award-2026/cover.webp", IMAGEKIT_TRANSFORMATIONS.eventCover],
-        [getPartnerLogoUrl("partner-id"), "/partners/partner-id.webp", IMAGEKIT_TRANSFORMATIONS.partnerLogo],
-        [getNomineeAvatarUrl("fridayisyourday"), "/nominees/fridayisyourday.webp", IMAGEKIT_TRANSFORMATIONS.nomineeAvatar],
-        [getNominationArtworkUrl("pumpkin-king"), "/nominations/pumpkin-king.webp", IMAGEKIT_TRANSFORMATIONS.nominationArtwork],
-        [getServerBannerUrl("technocracy"), "/servers/technocracy/banner.webp", IMAGEKIT_TRANSFORMATIONS.serverBanner],
-        [getServerGalleryImageUrl("technocracy", "gallery-01.webp"), "/servers/technocracy/gallery-01.webp", IMAGEKIT_TRANSFORMATIONS.serverGallery],
+        [
+            getEventCoverUrl("squash-award-2026"),
+            "/events/squash-award-2026/cover.webp",
+            IMAGEKIT_TRANSFORMATIONS.eventCover,
+        ],
+        [
+            getPartnerLogoUrl("partner-id"),
+            "/partners/partner-id.webp",
+            IMAGEKIT_TRANSFORMATIONS.partnerLogo,
+        ],
+        [
+            getNomineeAvatarUrl("fridayisyourday"),
+            "/nominees/fridayisyourday.webp",
+            IMAGEKIT_TRANSFORMATIONS.nomineeAvatar,
+        ],
+        [
+            getNominationArtworkUrl("pumpkin-king"),
+            "/nominations/pumpkin-king.webp",
+            IMAGEKIT_TRANSFORMATIONS.nominationArtwork,
+        ],
+        [
+            getServerBannerUrl("technocracy"),
+            "/servers/technocracy/banner.webp",
+            IMAGEKIT_TRANSFORMATIONS.serverBanner,
+        ],
+        [
+            getServerGalleryImageUrl("technocracy", "gallery-01.webp"),
+            "/servers/technocracy/gallery-01.webp",
+            IMAGEKIT_TRANSFORMATIONS.serverGallery,
+        ],
     ];
 
     for (const [value, pathname, transformation] of cases) {
