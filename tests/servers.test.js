@@ -36,22 +36,14 @@ test("server entries have unique ids and use the expected ImageKit artwork paths
             bannerUrl.origin + bannerUrl.pathname,
             IMAGEKIT_BASE + "/servers/" + server.id + "/banner.webp",
         );
-        assert.equal(
-            bannerUrl.searchParams.get("tr"),
-            IMAGEKIT_TRANSFORMATIONS.serverBanner,
-        );
+        assert.equal(bannerUrl.searchParams.get("tr"), IMAGEKIT_TRANSFORMATIONS.serverBanner);
 
         assert.deepEqual(
             server.gallery.map((imageUrl, index) => {
                 const url = new URL(imageUrl);
                 assert.equal(
                     url.origin + url.pathname,
-                    IMAGEKIT_BASE +
-                        "/servers/" +
-                        server.id +
-                        "/gallery-0" +
-                        (index + 1) +
-                        ".webp",
+                    IMAGEKIT_BASE + "/servers/" + server.id + "/gallery-0" + (index + 1) + ".webp",
                 );
                 return url.searchParams.get("tr");
             }),
