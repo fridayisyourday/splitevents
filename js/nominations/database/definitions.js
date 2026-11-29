@@ -2,8 +2,6 @@
 import { NOMINEES } from "./nominees.js";
 import { validateNominationDatabase } from "./validate.js";
 
-const DEFAULT_NOMINATION_DESCRIPTION = "описание номинации скоро!";
-
 const NOMINATION_RECORDS = [
     {
         id: "pumpkin-king",
@@ -22,6 +20,7 @@ const NOMINATION_RECORDS = [
     {
         id: "duo-of-the-year",
         title: "DUO ГОДА",
+        description: "Самый культовый дуэт этого года",
         type: "duo",
         duoPairs: [
             {
@@ -39,6 +38,7 @@ const NOMINATION_RECORDS = [
     {
         id: "drip-of-the-year",
         title: "DRIP ГОДА",
+        description: "Образ, что сиял ярче всех",
         type: "image",
         gender: "I",
         nomineeIds: [
@@ -54,42 +54,49 @@ const NOMINATION_RECORDS = [
     {
         id: "nextgen",
         title: "NEXTGEN",
+        description: "Новичок, лучше всего прижившийся в компании",
         type: "fixed",
         nomineeIds: ["tr1ckl", "theriazon", "fork", "yaarbuzik"],
     },
     {
         id: "nerd",
         title: "NERD ГОДА",
+        description: "Человек, речи которого стали самыми удушающими за год",
         type: "individual",
         nomineeIds: ["dlv1190", "fridayisyourday", "otorgy", "vale"],
     },
     {
         id: "geek",
         title: "GEEK ГОДА",
+        description: "Тот, чьё увлечение переросло в зависимость",
         type: "individual",
         nomineeIds: ["burgomister", "fridayisyourday", "holydark", "otorgy", "theriazon"],
     },
     {
         id: "gamer",
         title: "GAMER ГОДА",
+        description: "Тот, который провёл в играх больше времени, чем в реальности",
         type: "individual",
         nomineeIds: ["burgomister", "dlv1190", "theriazon"],
     },
     {
         id: "creator",
         title: "CREATOR ГОДА",
+        description: "Тот, чьё творчество стало эталоном качества в этом году",
         type: "individual",
         nomineeIds: ["burgomister", "cyathere", "fridayisyourday", "holydark", "vamorii"],
     },
     {
         id: "gnil",
         title: "ГНИЛЬ ГОДА",
+        description: "Тот, чей моральный компас весь год показывал на дно",
         type: "individual",
         nomineeIds: ["burgomister", "dlv1190", "fridayisyourday", "otorgy", "tr1ckl"],
     },
     {
         id: "mit",
         title: "МИТ ГОДА",
+        description: "Встреча, ставшая главным событием года",
         type: "image",
         gender: "I",
         nomineeIds: [
@@ -103,6 +110,7 @@ const NOMINATION_RECORDS = [
     {
         id: "mem",
         title: "МЕМ ГОДА",
+        description: "Мем, что стал лучшим за год, возможно, к сожалению",
         type: "image",
         gender: "I",
         nomineeIds: [
@@ -116,6 +124,7 @@ const NOMINATION_RECORDS = [
     {
         id: "mog",
         title: "MOGGER ГОДА",
+        description: "Тот, который моггал остальных, даже не пытаясь",
         type: "individual",
         nomineeIds: ["cyathere", "dlv1190", "holydark"],
     },
@@ -125,7 +134,6 @@ export const NOMINATION_DEFINITIONS = Object.freeze(
     NOMINATION_RECORDS.map((nomination) =>
         Object.freeze({
             ...nomination,
-            description: nomination.description || DEFAULT_NOMINATION_DESCRIPTION,
             nomineeIds: nomination.nomineeIds
                 ? Object.freeze([...nomination.nomineeIds])
                 : undefined,
