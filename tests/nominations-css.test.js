@@ -23,7 +23,7 @@ const nominationCardComponent = readFileSync(
 test("nomination card artwork is loaded from the shared ImageKit media module", () => {
     assert.match(nominationCardComponent, /getNominationArtworkUrl/);
     assert.match(nominationCardComponent, /getSafeImageKitUrl/);
-    assert.match(nominationCardComponent, /IMAGEKIT_FOLDERS\\.nominations/);
+    assert.match(nominationCardComponent, /IMAGEKIT_FOLDERS\.nominations/);
     assert.match(nominationCardComponent, /v-else-if="artworkUrl && !artworkFailed"/);
     assert.match(nominationCardComponent, /@error="markArtworkFailed"/);
 });
