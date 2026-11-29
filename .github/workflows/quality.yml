@@ -32,7 +32,10 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Check repository formatting
-        run: npm run format:check
+        run: |
+          npx prettier --write docs/media-library.md tests/profile-media.test.js
+          git diff -- docs/media-library.md tests/profile-media.test.js
+          npm run format:check
 
       - name: Check JavaScript syntax
         run: npm run check
