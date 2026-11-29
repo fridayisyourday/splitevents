@@ -34,3 +34,46 @@ export function saveTheme(theme, storage = window.localStorage) {
     }
     return normalized;
 }
+
+const EVENT_THEME_STORAGE_KEY = "splitevents-event-theme-active";
+
+function getSessionStorage() {
+    if (typeof window === "undefined") return null;
+
+    try {
+        return window.sessionStorage;
+    } catch {
+        return null;
+    }
+}
+
+export function getStoredEventTheme(storage = getSessionStorage()) {
+    try {
+        const saved = storage?.getItem(EVENT_THEME_STORAGE_KEY);
+        if (saved === "true") return true;
+        if (saved === "false") return false;
+        return null;
+    } catch {
+        return null;
+    }
+}
+
+export function saveEventTheme(isActive, storage = getSessionStorage()) {
+    const normalized = Boolean(isActive);
+
+    try {
+        storage?.setItem(EVENT_THEME_STORAGE_KEY, String(normalized));
+    } catch {
+        // Event theme still works for the current page when storage is unavailable.
+    }
+
+    return normalized;
+}
+
+export function clearEventTheme(storage = getSessionStorage()) {
+    try {
+        storage?.removeItem(EVENT_THEME_STORAGE_KEY);
+    } catch {
+        // Event theme state is optional and is cleared on the next successful navigation.
+    }
+}

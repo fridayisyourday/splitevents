@@ -1,7 +1,7 @@
 <script setup>
     import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
     import { getCurrentPage, getPageHash } from "../../js/navigation.js";
-    import { applyTheme, saveTheme } from "../../js/theme.js";
+    import { applyTheme, clearEventTheme, saveEventTheme, saveTheme } from "../../js/theme.js";
     import { APP_EVENTS } from "../../js/app-events.js";
 
     const navigationItems = [
@@ -20,7 +20,8 @@
         { page: "profile", id: "profile-nav-button", label: "Профиль", icon: "user-round" },
     ];
 
-    const activePage = ref("home");
+    const currentPage = getCurrentPage();
+    const activePage = ref(currentPage === "users" ? "friends" : currentPage);
     const colorScheme = ref(
         document.documentElement.dataset.baseColorScheme === "dark" ||
             document.documentElement.dataset.colorScheme === "dark"
@@ -78,6 +79,7 @@
 
     function toggleEventTheme() {
         eventThemeActive.value = !eventThemeActive.value;
+        saveEventTheme(eventThemeActive.value);
         applyCurrentTheme();
     }
 
@@ -86,6 +88,7 @@
         colorScheme.value = saveTheme(nextTheme);
         document.documentElement.dataset.baseColorScheme = colorScheme.value;
         eventThemeActive.value = false;
+        saveEventTheme(false);
         applyCurrentTheme();
     }
 
@@ -93,8 +96,17 @@
         const nextPage = page === "users" ? "friends" : page;
         if (nextPage === activePage.value) return;
 
+        const previousPage = activePage.value;
         activePage.value = nextPage;
-        eventThemeActive.value = nextPage === "nominations";
+
+        if (nextPage === "nominations") {
+            eventThemeActive.value = true;
+            saveEventTheme(true);
+        } else {
+            if (previousPage === "nominations") clearEventTheme();
+            eventThemeActive.value = false;
+        }
+
         applyCurrentTheme();
     }
 
