@@ -106,3 +106,13 @@ test("friends reduced-motion overrides remain explicit", () => {
     assert.match(readRule(reducedMotion, ".friends-loading-spinner"), /animation-duration: 1600ms/);
     assert.match(readRule(reducedMotion, ".friend-card-avatar-image"), /transition: none/);
 });
+
+
+test("event partner logos render as square circular marks", () => {
+    const logo = readRule(eventsCss, ".event-card-partner-logo");
+
+    assert.match(logo, /width: 36px/);
+    assert.match(logo, /height: 36px/);
+    assert.match(logo, /border-radius: 50%/);
+    assert.match(logo, /object-fit: contain/);
+});
