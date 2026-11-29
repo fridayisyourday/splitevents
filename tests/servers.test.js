@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { SERVERS } from "../js/servers/data.js";
-import { IMAGEKIT_ENDPOINT_ID, IMAGEKIT_LIBRARY_ROOT } from "../js/media.js";
+import {
+    IMAGEKIT_ENDPOINT_ID,
+    IMAGEKIT_LIBRARY_ROOT,
+    IMAGEKIT_TRANSFORMATIONS,
+} from "../js/media.js";
 
 const IMAGEKIT_BASE =
     "https://ik.imagekit.io/" + IMAGEKIT_ENDPOINT_ID + "/" + IMAGEKIT_LIBRARY_ROOT;
@@ -27,12 +31,24 @@ test("server entries have unique ids and use the expected ImageKit artwork paths
     for (const server of SERVERS) {
         assert.ok(server.name);
         assert.ok(server.address);
-        assert.equal(server.banner, IMAGEKIT_BASE + "/servers/" + server.id + "/banner.webp");
-        assert.deepEqual(server.gallery, [
-            IMAGEKIT_BASE + "/servers/" + server.id + "/gallery-01.webp",
-            IMAGEKIT_BASE + "/servers/" + server.id + "/gallery-02.webp",
-            IMAGEKIT_BASE + "/servers/" + server.id + "/gallery-03.webp",
-        ]);
+        const bannerUrl = new URL(server.banner);
+        assert.equal(
+            bannerUrl.origin + bannerUrl.pathname,
+            IMAGEKIT_BASE + "/servers/" + server.id + "/banner.webp",
+        );
+        assert.equal(bannerUrl.searchParams.get("tr"), IMAGEKIT_TRANSFORMATIONS.serverBanner);
+
+        assert.deepEqual(
+            server.gallery.map((imageUrl, index) => {
+                const url = new URL(imageUrl);
+                assert.equal(
+                    url.origin + url.pathname,
+                    IMAGEKIT_BASE + "/servers/" + server.id + "/gallery-0" + (index + 1) + ".webp",
+                );
+                return url.searchParams.get("tr");
+            }),
+            Array(3).fill(IMAGEKIT_TRANSFORMATIONS.serverGallery),
+        );
         assert.equal(Object.hasOwn(server, "logo"), false);
     }
 });

@@ -98,6 +98,57 @@
     hyphens: manual;
 }
 
+.event-card-partners {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--app-space-1-5);
+    max-width: 100%;
+    color: var(--app-hint);
+    font-size: var(--app-font-size-small);
+    line-height: var(--app-line-height-label);
+}
+
+.event-card-partners-label {
+    flex: 0 0 auto;
+    color: inherit;
+    font: inherit;
+}
+
+.event-card-partner-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--app-space-2);
+    min-width: 0;
+}
+
+.event-card-partner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.event-card-partner-logo {
+    display: block;
+    width: auto;
+    max-width: 96px;
+    height: 32px;
+    object-fit: contain;
+    object-position: center;
+}
+
+.event-card-partner-name {
+    color: var(--app-text);
+    font-size: var(--app-font-size-small);
+    line-height: var(--app-line-height-label);
+    overflow-wrap: anywhere;
+}
+
 .event-card-meta {
     display: flex;
     flex-wrap: wrap;

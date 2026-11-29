@@ -25,7 +25,7 @@ const EVENT_RECORDS = [
      */
 ];
 
-function createEventCatalog(records) {
+export function createEventCatalog(records) {
     const seenIds = new Set();
 
     return Object.freeze(
@@ -58,7 +58,44 @@ function createEventCatalog(records) {
                 throw new Error(`SplitEvents: event "${id}" has an invalid endsAt date.`);
             }
 
-            return Object.freeze({ ...event, id });
+            const partners = event.partners === undefined ? [] : event.partners;
+            if (!Array.isArray(partners)) {
+                throw new Error(`SplitEvents: event "${id}" partners must be an array.`);
+            }
+
+            const seenPartnerIds = new Set();
+            const normalizedPartners = partners.map((partner, partnerIndex) => {
+                if (!partner || typeof partner !== "object" || Array.isArray(partner)) {
+                    throw new TypeError(
+                        `SplitEvents: partner at index ${partnerIndex} in event "${id}" is not an object.`,
+                    );
+                }
+
+                const partnerId =
+                    typeof partner.id === "string" ? partner.id.trim().toLowerCase() : "";
+                const partnerName = typeof partner.name === "string" ? partner.name.trim() : "";
+
+                if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(partnerId)) {
+                    throw new Error(
+                        `SplitEvents: event "${id}" has an invalid partner id at index ${partnerIndex}.`,
+                    );
+                }
+                if (!partnerName) {
+                    throw new Error(
+                        `SplitEvents: partner "${partnerId}" in event "${id}" is missing a name.`,
+                    );
+                }
+                if (seenPartnerIds.has(partnerId)) {
+                    throw new Error(
+                        `SplitEvents: duplicate partner id "${partnerId}" in event "${id}".`,
+                    );
+                }
+
+                seenPartnerIds.add(partnerId);
+                return Object.freeze({ id: partnerId, name: partnerName });
+            });
+
+            return Object.freeze({ ...event, id, partners: Object.freeze(normalizedPartners) });
         }),
     );
 }

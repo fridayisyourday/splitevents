@@ -92,7 +92,9 @@ export async function uploadProfileImage(initData, mediaType, blob) {
     const form = new FormData();
     form.set("init_data", initData);
     form.set("media_type", mediaType);
-    form.set("file", blob, mediaType + ".jpg");
+    const extension =
+        blob.type === "image/webp" ? "webp" : blob.type === "image/png" ? "png" : "jpg";
+    form.set("file", blob, mediaType + "." + extension);
 
     const response = await fetch(API_BASE_URL + "/api/profile/media", {
         method: "POST",

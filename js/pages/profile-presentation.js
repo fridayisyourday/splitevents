@@ -1,5 +1,5 @@
 /* Shared validation for profile media returned by the API. */
-import { getSafeImageKitUrl, IMAGEKIT_FOLDERS } from "../media.js";
+import { getSafeImageKitUrl, IMAGEKIT_FOLDERS, IMAGEKIT_TRANSFORMATIONS } from "../media.js";
 
 export function getProfileDisplayName(user) {
     const value = user?.display_name;
@@ -12,6 +12,10 @@ export function getProfileUsername(user) {
     return username ? "@" + username : "тег не указан";
 }
 
-export function getSafeProfileImageUrl(value) {
-    return getSafeImageKitUrl(value, IMAGEKIT_FOLDERS.profile);
+export function getSafeProfileImageUrl(value, mediaType = "avatar") {
+    const transformation =
+        mediaType === "banner"
+            ? IMAGEKIT_TRANSFORMATIONS.profileBanner
+            : IMAGEKIT_TRANSFORMATIONS.profileAvatar;
+    return getSafeImageKitUrl(value, IMAGEKIT_FOLDERS.profile, transformation);
 }

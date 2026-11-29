@@ -127,7 +127,7 @@
 
         for (const type of ["avatar", "banner"]) {
             if (imageRevisions[type] > 0) continue;
-            const safeUrl = getSafeProfileImageUrl(serverProfile[type + "_url"]);
+            const safeUrl = getSafeProfileImageUrl(serverProfile[type + "_url"], type);
             if (safeUrl) remoteImages[type] = safeUrl;
         }
     }
@@ -284,14 +284,21 @@
                 throw new Error("image_too_large_input");
             }
 
-            const blob = await optimizeImage(file, type === "avatar" ? 900 : 1800);
+            const blob = await optimizeImage(
+                file,
+                type === "avatar" ? 640 : 1600,
+                type === "avatar" ? 0.8 : 0.78,
+            );
             if (revision !== imageRevisions[type] || disposed) return;
 
             if (!telegramInitData) throw new Error("missing_telegram_init_data");
             if (blob.size > 5 * 1024 * 1024) throw new Error("image_too_large");
 
             const serverProfile = await uploadProfileImage(telegramInitData, type, blob);
-            const remoteUrl = getSafeProfileImageUrl(serverProfile && serverProfile[type + "_url"]);
+            const remoteUrl = getSafeProfileImageUrl(
+                serverProfile && serverProfile[type + "_url"],
+                type,
+            );
             if (!remoteUrl) throw new Error("invalid_media_response");
             if (revision !== imageRevisions[type] || disposed) return;
 
