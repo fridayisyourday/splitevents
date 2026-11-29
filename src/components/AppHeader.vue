@@ -22,8 +22,12 @@
 
     const activePage = ref("home");
     const colorScheme = ref(
-        document.documentElement.dataset.colorScheme === "dark" ? "dark" : "light",
+        document.documentElement.dataset.baseColorScheme === "dark" ||
+            document.documentElement.dataset.colorScheme === "dark"
+            ? "dark"
+            : "light",
     );
+    const eventThemeActive = ref(document.documentElement.dataset.colorScheme === "event");
     const activeEventsCount = ref(0);
     const isOpen = ref(false);
     const isVisible = ref(false);
@@ -56,17 +60,46 @@
         return count + " " + word;
     });
 
+    function updateThemeColor() {
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (!themeColor) return;
+
+        themeColor.content = eventThemeActive.value
+            ? "#191919"
+            : colorScheme.value === "dark"
+              ? "#000000"
+              : "#FFFFFF";
+    }
+
+    function applyCurrentTheme() {
+        applyTheme(eventThemeActive.value ? "event" : colorScheme.value);
+        updateThemeColor();
+    }
+
+    function toggleEventTheme() {
+        eventThemeActive.value = !eventThemeActive.value;
+        applyCurrentTheme();
+    }
+
     function toggleTheme() {
         const nextTheme = colorScheme.value === "light" ? "dark" : "light";
         colorScheme.value = saveTheme(nextTheme);
-        applyTheme(colorScheme.value);
-        const themeColor = document.querySelector('meta[name="theme-color"]');
-        if (themeColor) themeColor.content = colorScheme.value === "dark" ? "#000000" : "#FFFFFF";
+        document.documentElement.dataset.baseColorScheme = colorScheme.value;
+        eventThemeActive.value = false;
+        applyCurrentTheme();
+    }
+
+    function setActivePage(page) {
+        const nextPage = page === "users" ? "friends" : page;
+        if (nextPage === activePage.value) return;
+
+        activePage.value = nextPage;
+        eventThemeActive.value = nextPage === "nominations";
+        applyCurrentTheme();
     }
 
     function updateActivePage() {
-        const page = getCurrentPage();
-        activePage.value = page === "users" ? "friends" : page;
+        setActivePage(getCurrentPage());
     }
 
     function notifyMenuState() {
@@ -235,9 +268,7 @@
 
     function handleMenuPage(event) {
         const page = event.detail?.page;
-        if (typeof page === "string") {
-            activePage.value = page === "users" ? "friends" : page;
-        }
+        if (typeof page === "string") setActivePage(page);
     }
 
     onMounted(() => {
@@ -292,6 +323,31 @@
             </svg>
         </button>
 
+        <button
+            v-if="activePage === 'nominations'"
+            id="event-theme-toggle"
+            class="header-button header-button--end event-theme-button ui-button ui-button--icon ui-button--secondary"
+            type="button"
+            :aria-label="eventThemeActive ? 'Выключить тему события' : 'Включить тему события'"
+            :aria-pressed="String(eventThemeActive)"
+            :title="eventThemeActive ? 'Выключить тему события' : 'Включить тему события'"
+            @click="toggleEventTheme"
+        >
+            <svg
+                class="lucide-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+            >
+                <use href="#icon-clapperboard"></use>
+            </svg>
+        </button>
+
         <div class="header-logo" aria-label="Сплит">сплит</div>
     </header>
 
@@ -329,11 +385,21 @@
                         class="menu-theme-toggle ui-button ui-button--icon ui-button--secondary"
                         type="button"
                         :aria-label="
-                            colorScheme === 'light'
-                                ? 'Переключить на тёмную тему'
-                                : 'Переключить на светлую тему'
+                            eventThemeActive
+                                ? colorScheme === 'light'
+                                    ? 'Выключить тему события и включить тёмную тему'
+                                    : 'Выключить тему события и включить светлую тему'
+                                : colorScheme === 'light'
+                                  ? 'Переключить на тёмную тему'
+                                  : 'Переключить на светлую тему'
                         "
-                        :title="colorScheme === 'light' ? 'Тёмная тема' : 'Светлая тема'"
+                        :title="
+                            eventThemeActive
+                                ? 'Выключить тему события и сменить обычную тему'
+                                : colorScheme === 'light'
+                                  ? 'Тёмная тема'
+                                  : 'Светлая тема'
+                        "
                         @click="toggleTheme"
                     >
                         <svg

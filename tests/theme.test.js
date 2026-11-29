@@ -41,3 +41,12 @@ test("theme can be applied to a root object and saved", () => {
     assert.equal(saveTheme("dark", storage), "dark");
     assert.equal(values["splitevents-color-scheme"], "dark");
 });
+
+test("event theme is a transient third scheme, not a stored user preference", () => {
+    const root = { dataset: {} };
+    assert.equal(applyTheme("event", root), "event");
+    assert.deepEqual(root.dataset, { colorScheme: "event" });
+
+    assert.equal(normalizeTheme("event"), "light");
+    assert.equal(getStoredTheme({ getItem: () => "event" }), null);
+});

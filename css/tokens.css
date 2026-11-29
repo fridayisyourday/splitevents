@@ -197,6 +197,45 @@
     --app-drawer-shadow: 12px 0 32px rgba(238, 238, 238, 0.16);
 }
 
+/* Temporary third palette used by the SQUASH voting page. */
+:root[data-color-scheme="event"] {
+    color-scheme: dark;
+
+    --app-black: #191919;
+    --app-white: #f4984d;
+    --app-gray: #a45536;
+    --app-gray-dark: #191919;
+    --app-background: #191919;
+    --app-card-background: #191919;
+    --app-text: #f4984d;
+    --app-hint: rgba(244, 152, 77, 0.8);
+    --app-secondary: #191919;
+    --app-on-secondary: #f4984d;
+    --app-border: #a45536;
+    --app-placeholder: #191919;
+    --app-accent: #f4984d;
+    --app-card-outline-color: #191919;
+
+    --app-nav-active-background: #f4984d;
+    --app-nav-active-color: #191919;
+    --app-badge-background: #f4984d;
+    --app-badge-color: #191919;
+    --app-badge-active-background: #f4984d;
+    --app-badge-active-color: #191919;
+
+    --app-button-primary-background: #f4984d;
+    --app-button-primary-color: #191919;
+    --app-button-secondary-background: #f4984d;
+    --app-button-secondary-color: #191919;
+
+    --app-shadow-card: 0 12px 24px rgba(244, 152, 77, 0.1), 0 4px 8px rgba(164, 85, 54, 0.16);
+    --app-shadow-control: 0 4px 12px rgba(244, 152, 77, 0.18);
+    --app-shadow-header: 0 8px 16px rgba(244, 152, 77, 0.08);
+    --app-overlay-backdrop: rgba(0, 0, 0, 0.72);
+    --app-media-overlay: rgba(0, 0, 0, 0.64);
+    --app-drawer-shadow: 12px 0 32px rgba(244, 152, 77, 0.16);
+}
+
 /* Artwork fade and media-transition tokens. */
 :root {
     --app-artwork-transition-blur: 12px;
