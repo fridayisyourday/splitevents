@@ -1,5 +1,7 @@
 <script setup>
+    import { computed, ref, watch } from "vue";
     import NomineeVisual from "./NomineeVisual.vue";
+    import { getNominationArtworkUrl, getSafeImageKitUrl, IMAGEKIT_FOLDERS } from "../../js/media.js";
 
     const props = defineProps({
         nomination: { type: Object, required: true },
@@ -12,6 +14,22 @@
     });
 
     const emit = defineEmits(["open", "slide"]);
+
+    const artworkFailed = ref(false);
+    const artworkUrl = computed(() =>
+        getSafeImageKitUrl(
+            getNominationArtworkUrl(props.nomination?.id),
+            IMAGEKIT_FOLDERS.nominations,
+        ),
+    );
+
+    watch([artworkUrl, () => props.nomination?.id], () => {
+        artworkFailed.value = false;
+    });
+
+    function markArtworkFailed() {
+        artworkFailed.value = true;
+    }
 
     function handleCardClick(event) {
         if (
@@ -56,6 +74,17 @@
                 :alt-kind="
                     nomination.type === 'image' || nomination.type === 'fixed' ? 'image' : 'avatar'
                 "
+            />
+            <img
+                v-else-if="artworkUrl && !artworkFailed"
+                class="vote-nomination-logo"
+                :src="artworkUrl"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                @error="markArtworkFailed"
             />
             <div v-else class="vote-logo-placeholder" aria-hidden="true"></div>
         </div>
