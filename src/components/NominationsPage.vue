@@ -7,6 +7,7 @@
     import { createNominationModel } from "../../js/nominations/model.js";
     import { getCountdownParts } from "../../js/nominations/countdown.js";
     import { getCurrentPage } from "../../js/navigation.js";
+    import { sortCarouselNominations } from "../../js/nominations/presentation.js";
 
     const nominations = reactive(createNominationState());
     const nominationsAnchor = ref(null);
@@ -57,7 +58,7 @@
     let voteTriggerNominationId = "";
 
     const featuredNominations = computed(() => nominations.slice(0, 2));
-    const carouselNominations = computed(() => nominations.slice(2));
+    const carouselNominations = computed(() => sortCarouselNominations(nominations.slice(2)));
     const voteDescriptionId = computed(() =>
         activeNomination.value?.description ? "vote-vote-description" : undefined,
     );
