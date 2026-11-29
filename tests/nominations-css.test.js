@@ -97,3 +97,14 @@ test("nomination descriptions appear only in the regular selection dialog", () =
     );
     assert.doesNotMatch(pickerDialog, /vote-dialog-description/);
 });
+
+
+test("SQUASH partner logos fit the existing circular placeholders", () => {
+    const squashCss = readFileSync(new URL("../css/squash.css", import.meta.url), "utf8");
+
+    assert.match(squashCss, /\.squash-partner-logo\s*\{[^}]*object-fit:\s*contain/s);
+    assert.match(
+        squashCss,
+        /\.squash-partner-placeholder\s*\{[^}]*border-radius:\s*50%/s,
+    );
+});
