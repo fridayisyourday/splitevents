@@ -6,6 +6,7 @@ export const IMAGEKIT_FOLDERS = Object.freeze({
     servers: "servers",
     events: "events",
     nominees: "nominees",
+    nominations: "nominations",
 });
 
 const IMAGEKIT_ORIGIN = "https://ik.imagekit.io";
@@ -92,6 +93,11 @@ export function getEventCoverUrl(eventId) {
 export function getNomineeAvatarUrl(nomineeId) {
     if (!isValidId(nomineeId)) return "";
     return getImageKitAssetUrl(IMAGEKIT_FOLDERS.nominees + "/" + nomineeId + ".webp");
+}
+
+export function getNominationArtworkUrl(nominationId) {
+    if (!isValidId(nominationId)) return "";
+    return getImageKitAssetUrl(IMAGEKIT_FOLDERS.nominations + "/" + nominationId + ".webp");
 }
 
 export function getServerBannerUrl(serverId) {
