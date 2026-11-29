@@ -43,8 +43,26 @@
                     window.location.hash.slice(1).split("?")[0].split("/").filter(Boolean)[0] ||
                     "home";
                 const isEventPage = currentPage === "nominations";
+                let savedEventTheme = null;
+
+                try {
+                    const savedEventThemeValue = window.sessionStorage.getItem(
+                        "splitevents-event-theme-active",
+                    );
+                    if (savedEventThemeValue === "true" || savedEventThemeValue === "false") {
+                        savedEventTheme = savedEventThemeValue === "true";
+                    }
+
+                    if (!isEventPage) {
+                        window.sessionStorage.removeItem("splitevents-event-theme-active");
+                    }
+                } catch {
+                    savedEventTheme = null;
+                }
+
+                const eventThemeActive = isEventPage && savedEventTheme !== false;
                 document.documentElement.dataset.baseColorScheme = scheme;
-                document.documentElement.dataset.colorScheme = isEventPage ? "event" : scheme;
+                document.documentElement.dataset.colorScheme = eventThemeActive ? "event" : scheme;
                 const themeColor = document.querySelector('meta[name="theme-color"]');
                 if (themeColor) {
                     themeColor.content = isEventPage
