@@ -788,7 +788,7 @@
                                     id="vote-vote-description"
                                     class="vote-dialog-description"
                                 >
-                                    {{ activeNomination?.description || "описание номинации скоро!" }}
+                                    {{ activeNomination?.description || "" }}
                                 </p>
                             </header>
 
