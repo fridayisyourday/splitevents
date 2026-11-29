@@ -1,7 +1,11 @@
 <script setup>
     import { computed, ref, watch } from "vue";
     import NomineeVisual from "./NomineeVisual.vue";
-    import { getNominationArtworkUrl, getSafeImageKitUrl, IMAGEKIT_FOLDERS } from "../../js/media.js";
+    import {
+        getNominationArtworkUrl,
+        getSafeImageKitUrl,
+        IMAGEKIT_FOLDERS,
+    } from "../../js/media.js";
 
     const props = defineProps({
         nomination: { type: Object, required: true },
