@@ -151,15 +151,6 @@
             <symbol id="icon-moon" viewBox="0 0 24 24">
                 <path d="M20.985 12.486A9 9 0 0 1 11.514 3.015a9 9 0 1 0 9.471 9.471Z"></path>
             </symbol>
-            <symbol id="icon-clapperboard" viewBox="0 0 24 24">
-                <path
-                    d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"
-                ></path>
-                <path d="m6.2 5.3 3.1 3.9"></path>
-                <path d="m12.4 3.4 3.1 4"></path>
-                <path d="m18.6 1.6 3.1 3.9"></path>
-                <path d="M3 11v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8"></path>
-            </symbol>
             <symbol id="icon-x" viewBox="0 0 24 24">
                 <path d="M18 6 6 18"></path>
                 <path d="m6 6 12 12"></path>
