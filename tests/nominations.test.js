@@ -86,15 +86,48 @@ test("new nomination titles and nominee rules are correct", () => {
     assert.equal(NOMINATION_DEFINITIONS.length, 13);
 });
 
-test("every nomination has a shared placeholder description", () => {
-    assert.ok(
-        NOMINATION_DEFINITIONS.every(
-            (nomination) => nomination.description === "описание номинации скоро!",
-        ),
-    );
-
+test("approved nomination descriptions are present and the main awards remain unset", () => {
+    const expectedDescriptions = {
+        "duo-of-the-year": "Самый культовый дуэт этого года",
+        "drip-of-the-year": "Образ, что сиял ярче всех",
+        nextgen: "Новичок, лучше всего прижившийся в компании",
+        nerd: "Человек, речи которого стали самыми удушающими за год",
+        geek: "Тот, чьё увлечение переросло в зависимость",
+        gamer: "Тот, который провёл в играх больше времени, чем в реальности",
+        creator: "Тот, чьё творчество стало эталоном качества в этом году",
+        gnil: "Тот, чей моральный компас весь год показывал на дно",
+        mit: "Встреча, ставшая главным событием года",
+        mem: "Мем, что стал лучшим за год, возможно, к сожалению",
+        mog: "Тот, который моггал остальных, даже не пытаясь",
+    };
     const state = createNominationState();
-    assert.ok(state.every((nomination) => nomination.description === "описание номинации скоро!"));
+
+    for (const [id, description] of Object.entries(expectedDescriptions)) {
+        const nomination = NOMINATION_DEFINITIONS.find((item) => item.id === id);
+        const stateNomination = state.find((item) => item.id === id);
+        assert.equal(nomination?.description, description, id + " description");
+        assert.equal(stateNomination?.description, description, id + " state description");
+    }
+
+    for (const id of ["pumpkin-king", "pumpkin-queen"]) {
+        const nomination = NOMINATION_DEFINITIONS.find((item) => item.id === id);
+        const stateNomination = state.find((item) => item.id === id);
+        assert.equal(
+            nomination?.description,
+            undefined,
+            id + " description is intentionally unset",
+        );
+        assert.equal(
+            stateNomination?.description,
+            undefined,
+            id + " state description is intentionally unset",
+        );
+    }
+
+    assert.equal(
+        NOMINATION_DEFINITIONS.filter((nomination) => nomination.description).length,
+        11,
+    );
 });
 
 test("new image nominees have square-image catalogue entries", () => {
