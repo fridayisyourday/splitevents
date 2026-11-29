@@ -107,7 +107,6 @@ test("friends reduced-motion overrides remain explicit", () => {
     assert.match(readRule(reducedMotion, ".friend-card-avatar-image"), /transition: none/);
 });
 
-
 test("event partner logos render as square circular marks", () => {
     const logo = readRule(eventsCss, ".event-card-partner-logo");
 
