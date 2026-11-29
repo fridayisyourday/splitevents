@@ -39,9 +39,20 @@
                           : systemDark
                             ? "dark"
                             : "light";
-                document.documentElement.dataset.colorScheme = scheme;
+                const currentPage =
+                    window.location.hash.slice(1).split("?")[0].split("/").filter(Boolean)[0] ||
+                    "home";
+                const isEventPage = currentPage === "nominations";
+                document.documentElement.dataset.baseColorScheme = scheme;
+                document.documentElement.dataset.colorScheme = isEventPage ? "event" : scheme;
                 const themeColor = document.querySelector('meta[name="theme-color"]');
-                if (themeColor) themeColor.content = scheme === "dark" ? "#000000" : "#FFFFFF";
+                if (themeColor) {
+                    themeColor.content = isEventPage
+                        ? "#191919"
+                        : scheme === "dark"
+                          ? "#000000"
+                          : "#FFFFFF";
+                }
             })();
         </script>
 
