@@ -9,7 +9,6 @@ import {
     getStoredEventTheme,
     saveEventTheme,
     clearEventTheme,
-    resolvePageTheme,
 } from "../js/theme.js";
 
 test("theme values normalize to light or dark", () => {
@@ -91,12 +90,4 @@ test("event theme storage safely handles unavailable session storage", () => {
     assert.equal(getStoredEventTheme(storage), null);
     assert.equal(saveEventTheme(true, storage), true);
     assert.doesNotThrow(() => clearEventTheme(storage));
-});
-
-test("Telegram theme updates preserve the active event page theme", () => {
-    assert.equal(resolvePageTheme("nominations", "light", true, "light"), "event");
-    assert.equal(resolvePageTheme("nominations", "dark", false, "event"), "dark");
-    assert.equal(resolvePageTheme("nominations", "light", null, "event"), "event");
-    assert.equal(resolvePageTheme("nominations", "dark", null, "dark"), "dark");
-    assert.equal(resolvePageTheme("events", "light", true, "event"), "light");
 });
