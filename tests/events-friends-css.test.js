@@ -107,4 +107,3 @@ test("friends reduced-motion overrides remain explicit", () => {
     assert.match(readRule(reducedMotion, ".friend-card-avatar-image"), /transition: none/);
 });
 
-});
