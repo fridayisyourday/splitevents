@@ -67,6 +67,10 @@
         return getSafeImageKitUrl(getPartnerLogoUrl(partner.id), IMAGEKIT_FOLDERS.partners);
     }
 
+    function partnerGroupLabel(event) {
+        return "совместно с: " + event.partners.map((partner) => partner.name).join(", ");
+    }
+
     function markPartnerLogoFailed(eventId, partnerId) {
         const next = new Set(failedPartnerLogoIds.value);
         next.add(partnerLogoKey(eventId, partnerId));
@@ -276,7 +280,7 @@
                                     v-if="event.partners.length"
                                     class="event-card-partners"
                                     role="group"
-                                    :aria-label="'совместно с: ' + event.partners.map((partner) => partner.name).join(', ')"
+                                    :aria-label="partnerGroupLabel(event)"
                                 >
                                     <span class="event-card-partners-label">совместно с</span>
                                     <div class="event-card-partner-list">
