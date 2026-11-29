@@ -49,42 +49,42 @@ test("accepts ImageKit Upload API URLs for profile avatar and banner", () => {
 
 test("builds ImageKit paths with optimized delivery transformations", () => {
     const cases = [
-        [
-            getEventCoverUrl("squash-award-2026"),
-            "/events/squash-award-2026/cover.webp",
-            IMAGEKIT_TRANSFORMATIONS.eventCover,
-        ],
-        [
-            getPartnerLogoUrl("partner-id"),
-            "/partners/partner-id.webp",
-            IMAGEKIT_TRANSFORMATIONS.partnerLogo,
-        ],
-        [
-            getNomineeAvatarUrl("fridayisyourday"),
-            "/nominees/fridayisyourday.webp",
-            IMAGEKIT_TRANSFORMATIONS.nomineeAvatar,
-        ],
-        [
-            getNominationArtworkUrl("pumpkin-king"),
-            "/nominations/pumpkin-king.webp",
-            IMAGEKIT_TRANSFORMATIONS.nominationArtwork,
-        ],
-        [
-            getServerBannerUrl("technocracy"),
-            "/servers/technocracy/banner.webp",
-            IMAGEKIT_TRANSFORMATIONS.serverBanner,
-        ],
-        [
-            getServerGalleryImageUrl("technocracy", "gallery-01.webp"),
-            "/servers/technocracy/gallery-01.webp",
-            IMAGEKIT_TRANSFORMATIONS.serverGallery,
-        ],
+        {
+            value: getEventCoverUrl("squash-award-2026"),
+            pathname: "/events/squash-award-2026/cover.webp",
+            transformation: IMAGEKIT_TRANSFORMATIONS.eventCover,
+        },
+        {
+            value: getPartnerLogoUrl("partner-id"),
+            pathname: "/partners/partner-id.webp",
+            transformation: IMAGEKIT_TRANSFORMATIONS.partnerLogo,
+        },
+        {
+            value: getNomineeAvatarUrl("fridayisyourday"),
+            pathname: "/nominees/fridayisyourday.webp",
+            transformation: IMAGEKIT_TRANSFORMATIONS.nomineeAvatar,
+        },
+        {
+            value: getNominationArtworkUrl("pumpkin-king"),
+            pathname: "/nominations/pumpkin-king.webp",
+            transformation: IMAGEKIT_TRANSFORMATIONS.nominationArtwork,
+        },
+        {
+            value: getServerBannerUrl("technocracy"),
+            pathname: "/servers/technocracy/banner.webp",
+            transformation: IMAGEKIT_TRANSFORMATIONS.serverBanner,
+        },
+        {
+            value: getServerGalleryImageUrl("technocracy", "gallery-01.webp"),
+            pathname: "/servers/technocracy/gallery-01.webp",
+            transformation: IMAGEKIT_TRANSFORMATIONS.serverGallery,
+        },
     ];
 
-    for (const [value, pathname, transformation] of cases) {
-        const url = new URL(value);
-        assert.equal(url.origin + url.pathname, IMAGEKIT_BASE + pathname);
-        assert.equal(url.searchParams.get("tr"), transformation);
+    for (const item of cases) {
+        const url = new URL(item.value);
+        assert.equal(url.origin + url.pathname, IMAGEKIT_BASE + item.pathname);
+        assert.equal(url.searchParams.get("tr"), item.transformation);
     }
 });
 
@@ -112,7 +112,10 @@ test("builds a dedicated ImageKit path for each nomination artwork", () => {
         "mem",
         "mog",
     ]) {
-        assert.equal(getNominationArtworkUrl(id), IMAGEKIT_BASE + "/nominations/" + id + ".webp");
+        assert.equal(
+            getNominationArtworkUrl(id),
+            IMAGEKIT_BASE + "/nominations/" + id + ".webp",
+        );
     }
     assert.equal(getNominationArtworkUrl("../outside"), "");
 });
