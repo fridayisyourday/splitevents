@@ -294,7 +294,7 @@
                                                 class="event-card-partner-logo"
                                                 :src="partnerLogoUrl(event, partner)"
                                                 :alt="partner.name"
-                                                width="100"
+                                                width="36"
                                                 height="36"
                                                 loading="lazy"
                                                 decoding="async"
