@@ -225,8 +225,8 @@
 
     --app-button-primary-background: #f4984d;
     --app-button-primary-color: #191919;
-    --app-button-secondary-background: #f4984d;
-    --app-button-secondary-color: #191919;
+    --app-button-secondary-background: #3e231c;
+    --app-button-secondary-color: #f4984d;
 
     --app-shadow-card: 0 12px 24px rgba(244, 152, 77, 0.1), 0 4px 8px rgba(62, 35, 28, 0.16);
     --app-shadow-control: 0 4px 12px rgba(244, 152, 77, 0.18);

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
+const themeTokens = readFileSync(new URL("../css/tokens.css", import.meta.url), "utf8");
 const nominationsCss = readFileSync(new URL("../css/nominations.css", import.meta.url), "utf8");
 const nominationsPickerCss = readFileSync(
     new URL("../css/nominations-picker.css", import.meta.url),
@@ -96,4 +97,16 @@ test("nomination descriptions appear only in the regular selection dialog", () =
         /v-if="activeNomination\?\.description"[\s\S]*?id="vote-vote-description"[\s\S]*?class="vote-dialog-description"[\s\S]*?activeNomination\?\.description/,
     );
     assert.doesNotMatch(pickerDialog, /vote-dialog-description/);
+});
+
+test("event theme distinguishes primary and secondary button colors", () => {
+    const eventTheme = themeTokens.match(
+        /:root\[data-color-scheme="event"\]\s*\{([\s\S]*?)\n\}/,
+    )?.[1];
+
+    assert.ok(eventTheme, "event theme tokens should exist");
+    assert.match(eventTheme, /--app-button-primary-background:\s*#f4984d;/);
+    assert.match(eventTheme, /--app-button-primary-color:\s*#191919;/);
+    assert.match(eventTheme, /--app-button-secondary-background:\s*#3e231c;/);
+    assert.match(eventTheme, /--app-button-secondary-color:\s*#f4984d;/);
 });
