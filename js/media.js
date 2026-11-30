@@ -12,6 +12,7 @@ export const IMAGEKIT_FOLDERS = Object.freeze({
 
 export const IMAGEKIT_TRANSFORMATIONS = Object.freeze({
     eventCover: "w-1000,q-78,f-webp",
+    eventCoverMobile: "w-900,q-78,f-webp",
     partnerLogo: "w-400,q-88,f-webp",
     nomineeAvatar: "w-400,q-78,f-webp",
     nominationArtwork: "w-750,q-80,f-webp",
@@ -112,6 +113,14 @@ export function getEventCoverUrl(eventId) {
     return getImageKitAssetUrl(
         IMAGEKIT_FOLDERS.events + "/" + eventId + "/cover.webp",
         IMAGEKIT_TRANSFORMATIONS.eventCover,
+    );
+}
+
+export function getEventMobileCoverUrl(eventId) {
+    if (!isValidId(eventId)) return "";
+    return getImageKitAssetUrl(
+        IMAGEKIT_FOLDERS.events + "/" + eventId + "/cover-mobile.webp",
+        IMAGEKIT_TRANSFORMATIONS.eventCoverMobile,
     );
 }
 

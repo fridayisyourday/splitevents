@@ -9,12 +9,22 @@
     import { getCurrentPage } from "../../js/navigation.js";
     import { sortCarouselNominations } from "../../js/nominations/presentation.js";
     import { SQUASH_PARTNERS } from "../../js/nominations/partners.js";
-    import { getPartnerLogoUrl, getSafeImageKitUrl, IMAGEKIT_FOLDERS } from "../../js/media.js";
+    import {
+        getEventCoverUrl,
+        getEventMobileCoverUrl,
+        getPartnerLogoUrl,
+        getSafeImageKitUrl,
+        IMAGEKIT_FOLDERS,
+    } from "../../js/media.js";
 
     const nominations = reactive(createNominationState());
     const nominationsAnchor = ref(null);
     const countdownNow = ref(Date.now());
     const failedSquashPartnerLogoIds = ref(new Set());
+    const failedSquashHeroMobileImage = ref(false);
+    const failedSquashHeroImage = ref(false);
+    const squashHeroCoverUrl = getEventCoverUrl("squash-award-2026");
+    const squashHeroMobileCoverUrl = getEventMobileCoverUrl("squash-award-2026");
     const awardDeadline = new Date(2026, 11, 21, 0, 0, 0).getTime();
     const countdown = computed(() => {
         const parts = getCountdownParts(awardDeadline, countdownNow.value);
@@ -35,6 +45,14 @@
     const introMessageDirection = ref(1);
     let introCarouselInterval = null;
     const nominationModel = createNominationModel({ nomineeById, compareNames });
+
+    function markSquashHeroMobileImageFailed() {
+        failedSquashHeroMobileImage.value = true;
+    }
+
+    function markSquashHeroImageFailed() {
+        failedSquashHeroImage.value = true;
+    }
 
     function squashPartnerLogoUrl(partner) {
         if (failedSquashPartnerLogoIds.value.has(partner.id)) return "";
@@ -557,7 +575,29 @@
         <div class="section-page nominations-page">
             <div class="section-page-content nominations-page-content page-container">
                 <section class="squash-hero" aria-labelledby="squash-hero-title">
-                    <div class="squash-hero-art" aria-hidden="true"></div>
+                    <div class="squash-hero-art" aria-hidden="true">
+                        <picture
+                            v-if="squashHeroCoverUrl && !failedSquashHeroImage"
+                            class="squash-hero-picture"
+                        >
+                            <source
+                                v-if="squashHeroMobileCoverUrl && !failedSquashHeroMobileImage"
+                                media="(max-width: 640px)"
+                                :srcset="squashHeroMobileCoverUrl"
+                                @error="markSquashHeroMobileImageFailed"
+                            />
+                            <img
+                                class="squash-hero-image"
+                                :src="squashHeroCoverUrl"
+                                alt=""
+                                width="1600"
+                                height="900"
+                                fetchpriority="high"
+                                decoding="async"
+                                @error="markSquashHeroImageFailed"
+                            />
+                        </picture>
+                    </div>
                     <div class="squash-hero-content">
                         <h1 id="squash-hero-title" class="squash-hero-title app-heading-hero">
                             SQUASH!
