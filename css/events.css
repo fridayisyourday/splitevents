@@ -1,4 +1,4 @@
-/* SplitEvents — proportional 970 × 250 event banners. */
+/* SplitEvents — responsive event-card artwork. */
 .events-list {
     row-gap: var(--app-grid-row-gap);
     width: 100%;
@@ -35,6 +35,12 @@
     width: 50%;
     overflow: hidden;
     background: var(--app-placeholder);
+}
+
+.event-card-picture {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 .event-card-image {

@@ -9,6 +9,7 @@
     import { getTelegramUserId } from "../../js/telegram.js";
     import {
         getEventCoverUrl,
+        getEventMobileCoverUrl,
         getSafeImageKitUrl,
         IMAGEKIT_FOLDERS,
         IMAGEKIT_TRANSFORMATIONS,
@@ -21,6 +22,7 @@
     const showingHidden = ref(false);
     const now = ref(Date.now());
     const failedImageIds = ref(new Set());
+    const failedMobileImageIds = ref(new Set());
     let countdownInterval = null;
     let expiryTimeout = null;
     let lastBadgeCount = null;
@@ -48,6 +50,19 @@
                 IMAGEKIT_TRANSFORMATIONS.eventCover,
             ) || getEventCoverUrl(event.id)
         );
+    }
+
+    function eventMobileImageUrl(event) {
+        if (failedImageIds.value.has(event.id) || failedMobileImageIds.value.has(event.id)) {
+            return "";
+        }
+        return getEventMobileCoverUrl(event.id);
+    }
+
+    function markMobileImageFailed(eventId) {
+        const next = new Set(failedMobileImageIds.value);
+        next.add(eventId);
+        failedMobileImageIds.value = next;
     }
 
     function markImageFailed(eventId) {
@@ -223,17 +238,24 @@
                             :aria-labelledby="'event-title-' + event.id"
                         >
                             <div class="event-card-artwork" aria-hidden="true">
-                                <img
-                                    v-if="eventImageUrl(event)"
-                                    class="event-card-image"
-                                    :src="eventImageUrl(event)"
-                                    alt=""
-                                    width="1940"
-                                    height="500"
-                                    loading="lazy"
-                                    decoding="async"
-                                    @error="markImageFailed(event.id)"
-                                />
+                                <picture v-if="eventImageUrl(event)" class="event-card-picture">
+                                    <source
+                                        v-if="eventMobileImageUrl(event)"
+                                        media="(max-width: 640px)"
+                                        :srcset="eventMobileImageUrl(event)"
+                                        @error="markMobileImageFailed(event.id)"
+                                    />
+                                    <img
+                                        class="event-card-image"
+                                        :src="eventImageUrl(event)"
+                                        alt=""
+                                        width="1600"
+                                        height="900"
+                                        loading="lazy"
+                                        decoding="async"
+                                        @error="markImageFailed(event.id)"
+                                    />
+                                </picture>
                             </div>
 
                             <div

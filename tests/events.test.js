@@ -35,6 +35,19 @@ test("no future expiry returns positive infinity", () => {
     );
 });
 
+test("event cards select the mobile portrait cover and retain a desktop fallback", () => {
+    const component = readFileSync(
+        new URL("../src/components/EventsPage.vue", import.meta.url),
+        "utf8",
+    );
+
+    assert.match(component, /getEventMobileCoverUrl/);
+    assert.match(component, /<picture[\s\S]*?class="event-card-picture"/);
+    assert.match(component, /media="\(max-width: 640px\)"/);
+    assert.match(component, /:srcset="eventMobileImageUrl\(event\)"/);
+    assert.match(component, /:src="eventImageUrl\(event\)"/);
+});
+
 test("event cards do not render or retain page-specific partner metadata", () => {
     const component = readFileSync(
         new URL("../src/components/EventsPage.vue", import.meta.url),

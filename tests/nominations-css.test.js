@@ -4,6 +4,7 @@ import test from "node:test";
 
 const themeTokens = readFileSync(new URL("../css/tokens.css", import.meta.url), "utf8");
 const nominationsCss = readFileSync(new URL("../css/nominations.css", import.meta.url), "utf8");
+const squashCss = readFileSync(new URL("../css/squash.css", import.meta.url), "utf8");
 const nominationsPickerCss = readFileSync(
     new URL("../css/nominations-picker.css", import.meta.url),
     "utf8",
@@ -25,6 +26,16 @@ const nominationCardComponent = readFileSync(
     new URL("../src/components/NominationCard.vue", import.meta.url),
     "utf8",
 );
+
+test("SQUASH hero selects the responsive ImageKit event cover", () => {
+    assert.match(nominationsComponent, /getEventCoverUrl/);
+    assert.match(nominationsComponent, /getEventMobileCoverUrl/);
+    assert.match(nominationsComponent, /squash-award-2026/);
+    assert.match(nominationsComponent, /class="squash-hero-picture"/);
+    assert.match(nominationsComponent, /media="\(max-width: 640px\)"/);
+    assert.match(squashCss, /\.squash-hero-picture[\s\S]*?position: absolute/);
+    assert.match(squashCss, /\.squash-hero-image[\s\S]*?object-fit: cover/);
+});
 
 test("nomination card artwork is loaded from the shared ImageKit media module", () => {
     assert.match(nominationCardComponent, /getNominationArtworkUrl/);

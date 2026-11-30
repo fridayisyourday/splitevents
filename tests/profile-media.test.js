@@ -8,6 +8,7 @@ import {
     getImageKitAssetUrl,
     getSafeImageKitUrl,
     getEventCoverUrl,
+    getEventMobileCoverUrl,
     getNomineeAvatarUrl,
     getPartnerLogoUrl,
     getNominationArtworkUrl,
@@ -53,6 +54,12 @@ test("builds ImageKit paths with optimized delivery transformations", () => {
         "/events/squash-award-2026/cover.webp",
         IMAGEKIT_TRANSFORMATIONS.eventCover,
     );
+    assertOptimizedImageUrl(
+        getEventMobileCoverUrl("squash-award-2026"),
+        "/events/squash-award-2026/cover-mobile.webp",
+        IMAGEKIT_TRANSFORMATIONS.eventCoverMobile,
+    );
+    assert.equal(getEventMobileCoverUrl("../outside"), "");
     assertOptimizedImageUrl(
         getPartnerLogoUrl("partner-id"),
         "/partners/partner-id.webp",
