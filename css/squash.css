@@ -227,6 +227,7 @@
     gap: clamp(var(--app-space-3), 2vw, var(--app-space-4-5));
 }
 .squash-partner-placeholder {
+    display: block;
     box-sizing: border-box;
     width: var(--app-squash-partner-logo-size);
     height: var(--app-squash-partner-logo-size);

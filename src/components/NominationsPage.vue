@@ -620,10 +620,14 @@
                     <div class="squash-partners">
                         <p class="squash-partners-label">совместно с</p>
                         <div class="squash-partners-logos" role="list" aria-label="Партнёры">
-                            <div
+                            <a
                                 v-for="partner in SQUASH_PARTNERS"
                                 :key="partner.id"
                                 class="squash-partner-placeholder"
+                                :href="partner.url"
+                                :aria-label="'Открыть ' + partner.name"
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 role="listitem"
                             >
                                 <img
@@ -637,7 +641,7 @@
                                     decoding="async"
                                     @error="markSquashPartnerLogoFailed(partner.id)"
                                 />
-                            </div>
+                            </a>
                         </div>
                     </div>
 
