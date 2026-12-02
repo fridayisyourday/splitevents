@@ -171,7 +171,7 @@ test("approved descriptions are present for all nominations", () => {
     }
 
     assert.equal(NOMINATION_DEFINITIONS.length, 14);
-    assert.equal(NOMINATION_DEFINITIONS.filter((nomination) => nomination.description).length, 13);
+    assert.equal(NOMINATION_DEFINITIONS.filter((nomination) => nomination.description).length, 14);
 });
 
 test("new image nominees have square-image catalogue entries", () => {
