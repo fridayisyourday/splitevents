@@ -238,6 +238,16 @@
     background: var(--app-placeholder);
     box-shadow: var(--app-shadow-card);
 }
+.squash-partner-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+}
+.squash-partner-link:focus-visible {
+    outline: 2px solid var(--app-text);
+    outline-offset: -3px;
+}
 .squash-partner-logo {
     display: block;
     width: 100%;

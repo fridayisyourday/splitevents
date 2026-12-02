@@ -620,28 +620,32 @@
                     <div class="squash-partners">
                         <p class="squash-partners-label">совместно с</p>
                         <div class="squash-partners-logos" role="list" aria-label="Партнёры">
-                            <a
+                            <div
                                 v-for="partner in SQUASH_PARTNERS"
                                 :key="partner.id"
                                 class="squash-partner-placeholder"
-                                :href="partner.url"
-                                :aria-label="'Открыть ' + partner.name"
-                                target="_blank"
-                                rel="noopener noreferrer"
                                 role="listitem"
                             >
-                                <img
-                                    v-if="squashPartnerLogoUrl(partner)"
-                                    class="squash-partner-logo"
-                                    :src="squashPartnerLogoUrl(partner)"
-                                    :alt="partner.name"
-                                    width="58"
-                                    height="58"
-                                    loading="lazy"
-                                    decoding="async"
-                                    @error="markSquashPartnerLogoFailed(partner.id)"
-                                />
-                            </a>
+                                <a
+                                    class="squash-partner-link"
+                                    :href="partner.url"
+                                    :aria-label="'Открыть ' + partner.name"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <img
+                                        v-if="squashPartnerLogoUrl(partner)"
+                                        class="squash-partner-logo"
+                                        :src="squashPartnerLogoUrl(partner)"
+                                        :alt="partner.name"
+                                        width="58"
+                                        height="58"
+                                        loading="lazy"
+                                        decoding="async"
+                                        @error="markSquashPartnerLogoFailed(partner.id)"
+                                    />
+                                </a>
+                            </div>
                         </div>
                     </div>
 

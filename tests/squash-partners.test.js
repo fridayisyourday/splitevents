@@ -29,7 +29,7 @@ test("partner logos render in the SQUASH page slots, never on event cards", () =
     assert.match(squashPage, /class="squash-partners-logos"/);
     assert.match(
         squashPage,
-        /<a\s+v-for="partner in SQUASH_PARTNERS"[\s\S]*?:href="partner\.url"[\s\S]*?target="_blank"[\s\S]*?rel="noopener noreferrer"[\s\S]*?role="listitem"/,
+        /<div\s+v-for="partner in SQUASH_PARTNERS"[\s\S]*?role="listitem"[\s\S]*?<a[\s\S]*?:href="partner\.url"[\s\S]*?target="_blank"[\s\S]*?rel="noopener noreferrer"/,
     );
     assert.match(squashPage, /getPartnerLogoUrl/);
     assert.match(squashPage, /markSquashPartnerLogoFailed/);
