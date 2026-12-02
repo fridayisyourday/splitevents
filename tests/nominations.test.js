@@ -55,6 +55,7 @@ test("new nomination titles and nominee rules are correct", () => {
         mit: ["burgomister-dacha", "isada-birthday", "kemerovo-dumplings", "loft", "halloween"],
         mem: ["ip-picked", "a-vy-verite", "metaverse", "slenderman-mansion", "tadc-voiceover"],
         mog: ["cyathere", "dlv1190", "holydark"],
+        "legend-of-the-year": ["isada", "theriazon", "vale", "yaarbuzik"],
     };
     const expectedTitles = {
         nerd: "NERD ГОДА",
@@ -65,6 +66,7 @@ test("new nomination titles and nominee rules are correct", () => {
         mit: "МИТ ГОДА",
         mem: "МЕМ ГОДА",
         mog: "MOGGER ГОДА",
+        "legend-of-the-year": "ЛЕГЕНДА ГОДА",
     };
 
     for (const [id, nomineeIds] of Object.entries(expected)) {
@@ -84,7 +86,31 @@ test("new nomination titles and nominee rules are correct", () => {
         );
     }
 
-    assert.equal(NOMINATION_DEFINITIONS.length, 13);
+    assert.equal(NOMINATION_DEFINITIONS.length, 14);
+});
+
+test("LEGEND OF THE YEAR accepts the approved F/M nominee pool and common-pool additions", () => {
+    const nomination = NOMINATION_DEFINITIONS.find((item) => item.id === "legend-of-the-year");
+    const state = createNominationState().find((item) => item.id === "legend-of-the-year");
+
+    assert.ok(nomination);
+    assert.equal(nomination.title, "ЛЕГЕНДА ГОДА");
+    assert.equal(nomination.type, "individual");
+    assert.equal(nomination.gender, undefined);
+    assert.deepEqual(nomination.nomineeIds, ["isada", "theriazon", "vale", "yaarbuzik"]);
+    assert.deepEqual(
+        nomination.nomineeIds.map((id) => nomineeById.get(id)).map((person) => person.gender),
+        ["M", "M", "F", "M"],
+    );
+
+    state.selectedFromPoolId = "vale";
+    assert.equal(model.nominationHasVote(state), true);
+    assert.deepEqual(model.buildBallotPayload([state]).nominations[0].selection, {
+        kind: "nominee",
+        nomineeId: "vale",
+        nomineeName: "Vale",
+        addedFromCommonPool: true,
+    });
 });
 
 test("carousel nominations are grouped and alphabetized by Russian title order", () => {
@@ -96,6 +122,7 @@ test("carousel nominations are grouped and alphabetized by Russian title order",
         sortedCarousel.map((nomination) => nomination.id),
         [
             "gnil",
+            "legend-of-the-year",
             "creator",
             "duo-of-the-year",
             "gamer",
@@ -108,8 +135,8 @@ test("carousel nominations are grouped and alphabetized by Russian title order",
             "drip-of-the-year",
         ],
     );
-    assert.ok(sortedCarousel.slice(0, 8).every((nomination) => nomination.gender !== "I"));
-    assert.ok(sortedCarousel.slice(8).every((nomination) => nomination.gender === "I"));
+    assert.ok(sortedCarousel.slice(0, 9).every((nomination) => nomination.gender !== "I"));
+    assert.ok(sortedCarousel.slice(9).every((nomination) => nomination.gender === "I"));
     assert.deepEqual(
         nominations.slice(2).map((nomination) => nomination.id),
         originalCarouselIds,
@@ -142,7 +169,7 @@ test("approved descriptions are present for all nominations", () => {
         assert.equal(stateNomination?.description, description, id + " state description");
     }
 
-    assert.equal(NOMINATION_DEFINITIONS.length, 13);
+    assert.equal(NOMINATION_DEFINITIONS.length, 14);
     assert.equal(NOMINATION_DEFINITIONS.filter((nomination) => nomination.description).length, 13);
 });
 
