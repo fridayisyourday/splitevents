@@ -37,6 +37,12 @@ test("SQUASH hero selects the responsive ImageKit event cover", () => {
     assert.match(squashCss, /\.squash-hero-image[\s\S]*?object-fit: cover/);
 });
 
+test("individual nominations include the circular add-nominee card", () => {
+    assert.match(nominationsComponent, /return \[\.\.\.people, \{ type: "add-card" \}]/);
+    assert.match(nominationsComponent, /class="vote-add-symbol vote-add-symbol--round"/);
+    assert.match(nominationsComponent, /"добавить номинанта"/);
+});
+
 test("nomination card artwork is loaded from the shared ImageKit media module", () => {
     assert.match(nominationCardComponent, /getNominationArtworkUrl/);
     assert.match(nominationCardComponent, /getSafeImageKitUrl/);

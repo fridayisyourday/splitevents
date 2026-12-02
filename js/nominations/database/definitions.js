@@ -130,6 +130,12 @@ const NOMINATION_RECORDS = [
         type: "individual",
         nomineeIds: ["cyathere", "dlv1190", "holydark"],
     },
+    {
+        id: "legend-of-the-year",
+        title: "ЛЕГЕНДА ГОДА",
+        type: "individual",
+        nomineeIds: ["isada", "theriazon", "vale", "yaarbuzik"],
+    },
 ];
 
 export const NOMINATION_DEFINITIONS = Object.freeze(
