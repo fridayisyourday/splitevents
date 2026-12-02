@@ -159,6 +159,7 @@ test("approved descriptions are present for all nominations", () => {
         mit: "Встреча, ставшая главным событием года",
         mem: "Мем, что стал лучшим за год, возможно, к сожалению",
         mog: "Тыква, что моггала остальных, даже не пытаясь",
+        "legend-of-the-year": "Тыква, чьи приключения стали легендами этого года",
     };
     const state = createNominationState();
 

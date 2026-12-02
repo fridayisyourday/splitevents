@@ -133,6 +133,7 @@ const NOMINATION_RECORDS = [
     {
         id: "legend-of-the-year",
         title: "ЛЕГЕНДА ГОДА",
+        description: "Тыква, чьи приключения стали легендами этого года",
         type: "individual",
         nomineeIds: ["isada", "theriazon", "vale", "yaarbuzik"],
     },
