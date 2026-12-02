@@ -626,17 +626,25 @@
                                 class="squash-partner-placeholder"
                                 role="listitem"
                             >
-                                <img
-                                    v-if="squashPartnerLogoUrl(partner)"
-                                    class="squash-partner-logo"
-                                    :src="squashPartnerLogoUrl(partner)"
-                                    :alt="partner.name"
-                                    width="58"
-                                    height="58"
-                                    loading="lazy"
-                                    decoding="async"
-                                    @error="markSquashPartnerLogoFailed(partner.id)"
-                                />
+                                <a
+                                    class="squash-partner-link"
+                                    :href="partner.url"
+                                    :aria-label="'Открыть ' + partner.name"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <img
+                                        v-if="squashPartnerLogoUrl(partner)"
+                                        class="squash-partner-logo"
+                                        :src="squashPartnerLogoUrl(partner)"
+                                        :alt="partner.name"
+                                        width="58"
+                                        height="58"
+                                        loading="lazy"
+                                        decoding="async"
+                                        @error="markSquashPartnerLogoFailed(partner.id)"
+                                    />
+                                </a>
                             </div>
                         </div>
                     </div>
