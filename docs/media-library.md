@@ -113,21 +113,21 @@ ID совпадает с именем файла без расширения. П
 
 Для карточек голосования предусмотрены фоновые изображения. Все файлы лежат непосредственно в `/splitevents/nominations/`; имя совпадает с ID номинации из `js/nominations/database/definitions.js`.
 
-| Номинация    | Файл                    |
-| ------------ | ----------------------- |
-| PUMPKING     | `pumpkin-king.webp`     |
-| PUMPQUEEN    | `pumpkin-queen.webp`    |
-| DUO ГОДА     | `duo-of-the-year.webp`  |
-| DRIP ГОДА    | `drip-of-the-year.webp` |
-| NEXTGEN      | `nextgen.webp`          |
-| NERD ГОДА    | `nerd.webp`             |
-| GEEK ГОДА    | `geek.webp`             |
-| GAMER ГОДА   | `gamer.webp`            |
-| CREATOR ГОДА | `creator.webp`          |
-| ГНИЛЬ ГОДА   | `gnil.webp`             |
-| МИТ ГОДА     | `mit.webp`              |
-| МЕМ ГОДА     | `mem.webp`              |
-| MOGGER ГОДА  | `mog.webp`              |
+| Номинация    | Файл                      |
+| ------------ | ------------------------- |
+| PUMPKING     | `pumpkin-king.webp`       |
+| PUMPQUEEN    | `pumpkin-queen.webp`      |
+| DUO ГОДА     | `duo-of-the-year.webp`    |
+| DRIP ГОДА    | `drip-of-the-year.webp`   |
+| NEXTGEN      | `nextgen.webp`            |
+| NERD ГОДА    | `nerd.webp`               |
+| GEEK ГОДА    | `geek.webp`               |
+| GAMER ГОДА   | `gamer.webp`              |
+| CREATOR ГОДА | `creator.webp`            |
+| ГНИЛЬ ГОДА   | `gnil.webp`               |
+| МИТ ГОДА     | `mit.webp`                |
+| МЕМ ГОДА     | `mem.webp`                |
+| MOGGER ГОДА  | `mog.webp`                |
 | ЛЕГЕНДА ГОДА | `legend-of-the-year.webp` |
 
 Рекомендуемый формат — WebP, квадрат 800 × 800 px, целевой вес 80–160 КБ. Карточка кадрирует изображение через `object-fit: cover`; важные детали и текст внутри изображения держите ближе к центру. Для PUMPKING и PUMPQUEEN карточки крупнее, но используют те же квадратные исходники. При выдаче применяется `w-750,q-80,f-webp`.
