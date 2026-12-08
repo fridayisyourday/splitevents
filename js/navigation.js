@@ -19,10 +19,13 @@ export function getCurrentPage(hash = typeof window === "undefined" ? "" : windo
     return validPageSet.has(page) ? page : "home";
 }
 
+export function normalizePublicId(value) {
+    return typeof value === "string" && /^[0-9a-f]{32}$/i.test(value) ? value.toLowerCase() : "";
+}
+
 export function getPublicUserId(hash = typeof window === "undefined" ? "" : window.location.hash) {
     if (typeof hash !== "string") return "";
-    const match = hash.match(/^#\/users\/([0-9a-f]{32})(?:[/?]|$)/i);
-    return match ? match[1] : "";
+    return normalizePublicId(hash.match(/^#\/users\/([^/?]+)/)?.[1]);
 }
 
 export function getPageHash(page) {

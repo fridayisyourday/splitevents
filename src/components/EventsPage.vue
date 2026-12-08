@@ -1,5 +1,6 @@
 <script setup>
     import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+    import { getCountdownParts } from "../../js/countdown.js";
     import { EVENTS } from "../../js/events/data.js";
     import {
         getActiveEventsCount,
@@ -77,24 +78,25 @@
         return Number.isFinite(date.getTime()) ? date.toISOString() : undefined;
     }
 
-    function countdown(event) {
-        if (!event.endsAt) {
-            return { days: "-", hours: "-", minutes: "-" };
-        }
-
-        const endTime = new Date(event.endsAt).getTime();
-        if (!Number.isFinite(endTime)) {
-            return { days: "-", hours: "-", minutes: "-", seconds: "-" };
-        }
-
-        const remaining = Math.max(0, endTime - now.value);
-        const totalSeconds = Math.floor(remaining / 1000);
-        return {
-            days: String(Math.floor(totalSeconds / 86400)),
-            hours: String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, "0"),
-            minutes: String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0"),
-        };
-    }
+    const countdowns = computed(
+        () =>
+            new Map(
+                visibleEvents.value.map((event) => {
+                    const end = Date.parse(event.endsAt);
+                    if (!Number.isFinite(end))
+                        return [event.id, { days: "-", hours: "-", minutes: "-" }];
+                    const { days, hours, minutes } = getCountdownParts(end, now.value);
+                    return [
+                        event.id,
+                        {
+                            days: String(days),
+                            hours: String(hours).padStart(2, "0"),
+                            minutes: String(minutes).padStart(2, "0"),
+                        },
+                    ];
+                }),
+            ),
+    );
 
     function isEventEnded(event) {
         if (!event.endsAt) return false;
@@ -292,19 +294,19 @@
                                     >
                                         <span class="event-countdown-part"
                                             ><span class="event-countdown-value">{{
-                                                countdown(event).days
+                                                countdowns.get(event.id).days
                                             }}</span
                                             ><span class="event-countdown-unit">д</span></span
                                         >
                                         <span class="event-countdown-part"
                                             ><span class="event-countdown-value">{{
-                                                countdown(event).hours
+                                                countdowns.get(event.id).hours
                                             }}</span
                                             ><span class="event-countdown-unit">ч</span></span
                                         >
                                         <span class="event-countdown-part"
                                             ><span class="event-countdown-value">{{
-                                                countdown(event).minutes
+                                                countdowns.get(event.id).minutes
                                             }}</span
                                             ><span class="event-countdown-unit">м</span></span
                                         >

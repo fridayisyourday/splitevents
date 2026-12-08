@@ -10,7 +10,7 @@
     import ServersPage from "./components/ServersPage.vue";
     import UserProfilePage from "./components/UserProfilePage.vue";
     import { initTelegram, setTelegramBackButtonVisible } from "../js/telegram.js";
-    import { VALID_PAGES, getCurrentPage, getPageHash } from "../js/navigation.js";
+    import { getCurrentPage, getPageHash } from "../js/navigation.js";
     import { APP_EVENTS } from "../js/app-events.js";
 
     const pageTitles = {
@@ -23,7 +23,6 @@
         nominations: "НОМИНАЦИИ 2026 — Сплит",
     };
 
-    const validPages = new Set(VALID_PAGES);
     const currentPage = ref(getCurrentPage());
     let menuOpen = false;
 
@@ -49,8 +48,7 @@
     }
 
     function navigateTo(page) {
-        const safePage = validPages.has(page) ? page : "home";
-        const target = getPageHash(safePage);
+        const target = getPageHash(page);
 
         if (window.location.hash === target) {
             syncPage(true);

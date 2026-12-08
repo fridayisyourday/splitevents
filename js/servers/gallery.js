@@ -17,7 +17,8 @@ export function getInitialServerGalleryPosition(images) {
 }
 
 export function getServerGalleryLayout(images, position) {
-    const slideCount = getServerGallerySlides(images).length;
+    const count = getImageCount(images);
+    const slideCount = count > 1 ? count + 2 : count;
     if (slideCount === 0) {
         return {
             trackWidth: "100%",

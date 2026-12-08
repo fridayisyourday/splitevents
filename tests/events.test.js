@@ -70,3 +70,31 @@ test("event catalog ignores legacy event-level partner metadata", () => {
 
     assert.equal(Object.hasOwn(event, "partners"), false);
 });
+
+test("failed event writes override stale storage until a write succeeds", async (t) => {
+    const { readEventIdSet, writeEventIdSet } = await import("../js/events/storage.js");
+    let stored = '["old"]';
+    let blocked = true;
+    const previous = globalThis.window;
+    t.after(() => {
+        if (previous === undefined) delete globalThis.window;
+        else globalThis.window = previous;
+    });
+    globalThis.window = {
+        localStorage: {
+            getItem: () => stored,
+            setItem: (_, value) => {
+                if (blocked) throw new Error("quota");
+                stored = value;
+            },
+        },
+    };
+    writeEventIdSet("test", 1, ["new"]);
+    assert.deepEqual([...readEventIdSet("test", 1)], ["new"]);
+    assert.deepEqual([...readEventIdSet("test", 2)], ["old"]);
+    blocked = false;
+    writeEventIdSet("test", 1, ["saved"]);
+    assert.equal(stored, '["saved"]');
+    stored = null;
+    assert.equal(readEventIdSet("test", 1).size, 0);
+});

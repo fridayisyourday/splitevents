@@ -341,3 +341,51 @@ test("profile media is pre-transformed before it is stored by ImageKit", () => {
         banner: "w-1600,h-1600,c-at_max,q-80,f-webp",
     });
 });
+
+test("tampered login data fails locally without a bot API request", async (t) => {
+    const probe = t.mock.method(globalThis, "fetch", async () => Response.json({}));
+    const params = new URLSearchParams(await createInitData());
+    params.set("user", JSON.stringify({ ...USER, id: 42 }));
+    assert.deepEqual(await verifyTelegramInitData(params.toString(), BOT_TOKEN), {
+        user: null,
+        reason: "signature_mismatch",
+    });
+    assert.equal(probe.mock.callCount(), 0);
+});
+
+test("signed fractional dates and non-numeric IDs cannot reach D1", async () => {
+    for (const [data, reason] of [
+        [await createInitData(USER, Math.floor(Date.now() / 1000) + 0.5), "invalid_auth_date"],
+        [await createInitData({ ...USER, id: "42" }), "invalid_user_data"],
+    ])
+        assert.deepEqual(await verifyTelegramInitData(data, BOT_TOKEN), { user: null, reason });
+});
+
+test("public profile lookup normalizes hex IDs and limits returned fields", async () => {
+    const id = "ab".repeat(16);
+    const DB = createProfileDatabase({
+        public_id: id,
+        first_name: "Test",
+        telegram_id: "123",
+        bio: "private",
+    });
+    const response = await worker.fetch(
+        new Request("https://example.test/api/user", {
+            method: "POST",
+            body: new URLSearchParams({
+                init_data: await createInitData(),
+                public_id: id.toUpperCase(),
+            }),
+        }),
+        { DB, BOT_TOKEN },
+    );
+    assert.equal(response.status, 200);
+    assert.deepEqual(DB.calls[0].values, [id, String(USER.id)]);
+    assert.deepEqual((await response.json()).user, {
+        public_id: id,
+        display_name: "Test",
+        username: "",
+        avatar_url: "",
+        banner_url: "",
+    });
+});

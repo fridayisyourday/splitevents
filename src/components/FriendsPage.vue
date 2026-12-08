@@ -1,5 +1,5 @@
 <script setup>
-    import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
+    import { computed, reactive, ref } from "vue";
     import { fetchFriends } from "../../js/api.js";
     import { getTelegramInitData } from "../../js/telegram.js";
     import {
@@ -7,14 +7,14 @@
         getProfileUsername,
         getSafeProfileImageUrl,
     } from "../../js/pages/profile-presentation.js";
-    import { getCurrentPage } from "../../js/navigation.js";
+    import { useRouteRequest } from "../useRouteRequest.js";
+    import { normalizePublicId } from "../../js/navigation.js";
 
     const initData = getTelegramInitData();
     const status = ref("idle");
     const users = ref([]);
     const failedAvatarIds = reactive(new Set());
     const loadedAvatarIds = reactive(new Set());
-    let requestRevision = 0;
 
     const collator = new Intl.Collator("ru", {
         sensitivity: "base",
@@ -23,7 +23,7 @@
 
     const sortedUsers = computed(() =>
         users.value
-            .filter((user) => user && /^[0-9a-f]{32}$/i.test(user.public_id || ""))
+            .filter((user) => user && normalizePublicId(user.public_id))
             .sort(
                 (left, right) =>
                     collator.compare(left.display_name || "", right.display_name || "") ||
@@ -46,14 +46,11 @@
     }
 
     function openProfile(publicId) {
-        if (!/^[0-9a-f]{32}$/i.test(publicId || "")) return;
-        window.location.hash = "#/users/" + encodeURIComponent(publicId);
+        const id = normalizePublicId(publicId);
+        if (id) window.location.hash = "#/users/" + id;
     }
 
-    async function loadFriends() {
-        if (getCurrentPage() !== "friends") return;
-
-        const currentRevision = ++requestRevision;
+    async function loadFriends(signal) {
         failedAvatarIds.clear();
         loadedAvatarIds.clear();
 
@@ -66,35 +63,19 @@
         status.value = "loading";
 
         try {
-            const result = await fetchFriends(initData);
-            if (currentRevision !== requestRevision) return;
-            users.value = Array.isArray(result) ? result : [];
+            const result = await fetchFriends(initData, signal);
+            if (signal.aborted) return;
+            users.value = result;
             status.value = "ready";
         } catch (error) {
-            if (currentRevision !== requestRevision) return;
+            if (signal.aborted) return;
             console.error("SplitEvents: friends directory failed", error);
             users.value = [];
             status.value = "error";
         }
     }
 
-    function handleRouteChange() {
-        if (getCurrentPage() === "friends") {
-            void loadFriends();
-        } else {
-            requestRevision += 1;
-        }
-    }
-
-    onMounted(() => {
-        window.addEventListener("hashchange", handleRouteChange);
-        if (getCurrentPage() === "friends") void loadFriends();
-    });
-
-    onBeforeUnmount(() => {
-        requestRevision += 1;
-        window.removeEventListener("hashchange", handleRouteChange);
-    });
+    useRouteRequest("friends", loadFriends);
 </script>
 
 <template>

@@ -1,4 +1,4 @@
-/* Split API client. */
+import { normalizePublicId } from "./navigation.js";
 const API_BASE_URL = "https://split-api.fridayisyourday.workers.dev";
 
 /* Parse API responses consistently and preserve server-provided error codes. */
@@ -11,10 +11,7 @@ async function readJsonResponse(response, invalidResponseMessage) {
     }
 
     if (!response.ok) {
-        const reason =
-            payload && (payload.reason || payload.error)
-                ? payload.reason || payload.error
-                : "HTTP " + response.status;
+        const reason = payload?.reason || payload?.error || "HTTP " + response.status;
         throw new Error(reason);
     }
 
@@ -34,14 +31,7 @@ async function requestMyProfile(initData, body = null) {
         form.set("display_name", body.display_name);
     }
 
-    const response = await fetch(API_BASE_URL + "/api/me", {
-        method: "POST",
-        body: form,
-        credentials: "omit",
-        cache: "no-store",
-    });
-
-    const payload = await readJsonResponse(response, "Split API returned an invalid response.");
+    const payload = await postForm("/api/me", form, "Split API returned an invalid response.");
 
     if (!payload || !payload.user || !payload.user.telegram_id) {
         throw new Error("Split API did not return a verified user.");
@@ -96,15 +86,9 @@ export async function uploadProfileImage(initData, mediaType, blob) {
         blob.type === "image/webp" ? "webp" : blob.type === "image/png" ? "png" : "jpg";
     form.set("file", blob, mediaType + "." + extension);
 
-    const response = await fetch(API_BASE_URL + "/api/profile/media", {
-        method: "POST",
-        body: form,
-        credentials: "omit",
-        cache: "no-store",
-    });
-
-    const payload = await readJsonResponse(
-        response,
+    const payload = await postForm(
+        "/api/profile/media",
+        form,
         "Split API returned an invalid media response.",
     );
 
@@ -120,7 +104,7 @@ export async function uploadProfileImage(initData, mediaType, blob) {
     return payload.user;
 }
 
-async function requestDirectoryData(path, initData, fields = {}) {
+async function requestDirectoryData(path, initData, fields, signal) {
     if (typeof initData !== "string" || !initData.trim()) {
         throw new Error("missing_telegram_init_data");
     }
@@ -132,18 +116,23 @@ async function requestDirectoryData(path, initData, fields = {}) {
         form.set(key, String(value));
     });
 
+    return postForm(path, form, "invalid_server_response", signal);
+}
+
+async function postForm(path, form, invalidResponseMessage, signal) {
     const response = await fetch(API_BASE_URL + path, {
         method: "POST",
         body: form,
+        signal,
         credentials: "omit",
         cache: "no-store",
     });
 
-    return readJsonResponse(response, "invalid_server_response");
+    return readJsonResponse(response, invalidResponseMessage);
 }
 
-export async function fetchFriends(initData) {
-    const payload = await requestDirectoryData("/api/friends", initData);
+export async function fetchFriends(initData, signal) {
+    const payload = await requestDirectoryData("/api/friends", initData, {}, signal);
     if (!payload || !Array.isArray(payload.users)) {
         throw new Error("invalid_friends_response");
     }
@@ -151,16 +140,22 @@ export async function fetchFriends(initData) {
     return payload.users;
 }
 
-export async function fetchPublicProfile(initData, publicId) {
-    if (typeof publicId !== "string" || !/^[0-9a-f]{32}$/i.test(publicId)) {
+export async function fetchPublicProfile(initData, publicId, signal) {
+    const id = normalizePublicId(publicId);
+    if (!id) {
         throw new Error("invalid_public_id");
     }
 
-    const payload = await requestDirectoryData("/api/user", initData, {
-        public_id: publicId,
-    });
+    const payload = await requestDirectoryData(
+        "/api/user",
+        initData,
+        {
+            public_id: id,
+        },
+        signal,
+    );
 
-    if (!payload || !payload.user || payload.user.public_id !== publicId) {
+    if (!payload || !payload.user || payload.user.public_id !== id) {
         throw new Error("invalid_public_profile_response");
     }
 

@@ -5,7 +5,7 @@
     import { NOMINEES, nomineeById, compareNames } from "../../js/nominations/database/nominees.js";
     import { createNominationState } from "../../js/nominations/state.js";
     import { createNominationModel } from "../../js/nominations/model.js";
-    import { getCountdownParts } from "../../js/nominations/countdown.js";
+    import { getCountdownParts } from "../../js/countdown.js";
     import { getCurrentPage } from "../../js/navigation.js";
     import { sortCarouselNominations } from "../../js/nominations/presentation.js";
     import { SQUASH_PARTNERS } from "../../js/nominations/partners.js";

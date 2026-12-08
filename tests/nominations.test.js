@@ -6,7 +6,7 @@ import { validateNominationDatabase } from "../js/nominations/database/validate.
 import { createNominationModel } from "../js/nominations/model.js";
 import { createNominationState } from "../js/nominations/state.js";
 import { sortCarouselNominations } from "../js/nominations/presentation.js";
-import { getCountdownParts } from "../js/nominations/countdown.js";
+import { getCountdownParts } from "../js/countdown.js";
 
 const model = createNominationModel({ nomineeById, compareNames });
 
