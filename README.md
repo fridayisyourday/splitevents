@@ -76,8 +76,8 @@ Telegram Mini App для совместных мероприятий, профи
 │   │   ├── data.js
 │   │   ├── hidden-state.js
 │   │   └── storage.js
+│   ├── countdown.js
 │   ├── nominations/
-│   │   ├── countdown.js
 │   │   ├── model.js
 │   │   ├── state.js
 │   │   └── database/

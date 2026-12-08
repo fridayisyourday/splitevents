@@ -103,49 +103,13 @@ async function readRequestText(request, maxBytes) {
     }
 }
 
-let telegramBotProbe = { expiresAt: 0, result: null };
-
-async function inspectTelegramBotToken(botToken) {
-    if (telegramBotProbe.result && Date.now() < telegramBotProbe.expiresAt) {
-        return telegramBotProbe.result;
-    }
-
-    let result;
-    try {
-        const response = await fetch("https://api.telegram.org/bot" + botToken + "/getMe");
-        const payload = await response.json();
-
-        if (response.status === 401 || payload?.error_code === 401) {
-            result = "bot_token_invalid";
-        } else if (!response.ok || payload?.ok !== true || !payload.result) {
-            result = "telegram_api_unavailable";
-        } else if (
-            String(payload.result.username || "")
-                .replace(/^@/, "")
-                .toLowerCase() !== "spliteventsbot"
-        ) {
-            result = "bot_token_wrong_bot";
-        } else {
-            result = "bot_token_valid";
-        }
-    } catch {
-        result = "telegram_api_unavailable";
-    }
-
-    telegramBotProbe = {
-        expiresAt: Date.now() + 60_000,
-        result,
-    };
-    return result;
-}
-
 async function verifyTelegramInitData(initData, botToken) {
     if (typeof initData !== "string" || !initData.trim()) {
         return { user: null, reason: "missing_init_data" };
     }
 
     const params = new URLSearchParams(initData);
-    const receivedHash = params.get("hash");
+    const receivedHash = params.get("hash")?.toLowerCase();
     if (!receivedHash) {
         return { user: null, reason: "missing_hash" };
     }
@@ -176,31 +140,19 @@ async function verifyTelegramInitData(initData, botToken) {
         secret,
         { name: "HMAC", hash: "SHA-256" },
         false,
-        ["sign"],
+        ["verify"],
     );
-    const digest = await crypto.subtle.sign("HMAC", hmacKey, encoder.encode(dataCheckString));
-    const actualHash = [...new Uint8Array(digest)]
-        .map((byte) => byte.toString(16).padStart(2, "0"))
-        .join("");
-
-    if (actualHash.length !== receivedHash.length) {
+    const signature = Uint8Array.from(receivedHash.match(/../g), (pair) =>
+        Number.parseInt(pair, 16),
+    );
+    if (
+        !(await crypto.subtle.verify("HMAC", hmacKey, signature, encoder.encode(dataCheckString)))
+    ) {
         return { user: null, reason: "signature_mismatch" };
     }
 
-    let mismatch = 0;
-    for (let index = 0; index < actualHash.length; index += 1) {
-        mismatch |= actualHash.charCodeAt(index) ^ receivedHash.charCodeAt(index);
-    }
-    if (mismatch !== 0) {
-        const tokenStatus = await inspectTelegramBotToken(botToken);
-        return {
-            user: null,
-            reason: tokenStatus === "bot_token_valid" ? "signature_mismatch" : tokenStatus,
-        };
-    }
-
     const authDate = Number(params.get("auth_date"));
-    if (!Number.isFinite(authDate) || authDate <= 0) {
+    if (!Number.isSafeInteger(authDate) || authDate <= 0) {
         return { user: null, reason: "invalid_auth_date" };
     }
 
@@ -211,7 +163,7 @@ async function verifyTelegramInitData(initData, botToken) {
 
     try {
         const user = JSON.parse(params.get("user") || "null");
-        return user && user.id
+        return Number.isSafeInteger(user?.id) && user.id > 0
             ? { user, reason: null }
             : { user: null, reason: "invalid_user_data" };
     } catch {
@@ -250,6 +202,15 @@ async function authenticateUserForm(request, env) {
     }
 
     return { form, user: verification.user };
+}
+
+function publicProfileSummary(row) {
+    return {
+        public_id: row.public_id,
+        display_name: publicProfileName(row),
+        username: row.username || "",
+        avatar_url: row.avatar_url || "",
+    };
 }
 
 function publicProfileName(row) {
@@ -559,12 +520,7 @@ export default {
                     .bind(String(auth.user.id))
                     .all();
 
-                const users = (result.results || []).map((row) => ({
-                    public_id: row.public_id,
-                    display_name: publicProfileName(row),
-                    username: row.username || "",
-                    avatar_url: row.avatar_url || "",
-                }));
+                const users = (result.results || []).map(publicProfileSummary);
 
                 return json({ users }, 200, requestOrigin);
             } catch (error) {
@@ -587,7 +543,7 @@ export default {
                     );
                 }
 
-                const publicId = auth.form.get("public_id") || "";
+                const publicId = (auth.form.get("public_id") || "").toLowerCase();
                 if (!/^[0-9a-f]{32}$/i.test(publicId)) {
                     return json({ error: "invalid_public_id" }, 400, requestOrigin);
                 }
@@ -607,10 +563,7 @@ export default {
                 return json(
                     {
                         user: {
-                            public_id: user.public_id,
-                            display_name: publicProfileName(user),
-                            username: user.username || "",
-                            avatar_url: user.avatar_url || "",
+                            ...publicProfileSummary(user),
                             banner_url: user.banner_url || "",
                         },
                     },

@@ -1,5 +1,5 @@
 <script setup>
-    import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+    import { computed, ref } from "vue";
     import { fetchPublicProfile } from "../../js/api.js";
     import { getTelegramInitData } from "../../js/telegram.js";
     import {
@@ -7,7 +7,8 @@
         getProfileUsername,
         getSafeProfileImageUrl,
     } from "../../js/pages/profile-presentation.js";
-    import { getCurrentPage, getPublicUserId } from "../../js/navigation.js";
+    import { useRouteRequest } from "../useRouteRequest.js";
+    import { getPublicUserId } from "../../js/navigation.js";
 
     const initData = getTelegramInitData();
     const status = ref("idle");
@@ -16,22 +17,21 @@
     const bannerLoaded = ref(false);
     const avatarFailed = ref(false);
     const bannerFailed = ref(false);
-    let requestRevision = 0;
 
     const avatarUrl = computed(() => getSafeProfileImageUrl(profile.value?.avatar_url, "avatar"));
     const bannerUrl = computed(() => getSafeProfileImageUrl(profile.value?.banner_url, "banner"));
     const displayName = computed(() => getProfileDisplayName(profile.value));
     const username = computed(() => getProfileUsername(profile.value));
 
-    async function loadProfile(publicId) {
-        const currentRevision = ++requestRevision;
+    async function loadProfile(signal) {
+        const publicId = getPublicUserId();
         profile.value = null;
         avatarLoaded.value = false;
         bannerLoaded.value = false;
         avatarFailed.value = false;
         bannerFailed.value = false;
 
-        if (!initData || !/^[0-9a-f]{32}$/i.test(publicId || "")) {
+        if (!initData || !publicId) {
             status.value = "error";
             return;
         }
@@ -39,22 +39,14 @@
         status.value = "loading";
 
         try {
-            const user = await fetchPublicProfile(initData, publicId);
-            if (currentRevision !== requestRevision) return;
+            const user = await fetchPublicProfile(initData, publicId, signal);
+            if (signal.aborted) return;
             profile.value = user;
             status.value = "ready";
         } catch (error) {
-            if (currentRevision !== requestRevision) return;
+            if (signal.aborted) return;
             console.error("SplitEvents: public profile failed", error);
             status.value = "error";
-        }
-    }
-
-    function handleRouteChange() {
-        if (getCurrentPage() === "users") {
-            void loadProfile(getPublicUserId());
-        } else {
-            requestRevision += 1;
         }
     }
 
@@ -76,15 +68,7 @@
         bannerLoaded.value = false;
     }
 
-    onMounted(() => {
-        window.addEventListener("hashchange", handleRouteChange);
-        if (getCurrentPage() === "users") void loadProfile(getPublicUserId());
-    });
-
-    onBeforeUnmount(() => {
-        requestRevision += 1;
-        window.removeEventListener("hashchange", handleRouteChange);
-    });
+    useRouteRequest("users", loadProfile);
 </script>
 
 <template>

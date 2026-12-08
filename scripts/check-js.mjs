@@ -2,7 +2,7 @@ import { readdir, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
-const roots = ["js", "worker", "scripts"];
+const roots = ["js", "src", "worker", "scripts", "tests"];
 const files = [];
 
 async function collect(path) {
