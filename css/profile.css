@@ -154,8 +154,8 @@
 .profile-name-row {
     position: relative;
     display: flex;
-    align-items: flex-start;
-    width: fit-content;
+    align-items: center;
+    width: 100%;
     max-width: 100%;
     min-height: 28px;
     padding-right: calc(var(--app-control-height) + var(--app-content-gap));
