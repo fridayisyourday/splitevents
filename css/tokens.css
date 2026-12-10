@@ -173,6 +173,9 @@
 :root[data-color-scheme="dark"] {
     color-scheme: dark;
 
+    --app-account-status-background: var(--app-gray-dark);
+    --app-account-status-color: var(--app-black);
+
     --app-background: var(--app-black);
     --app-card-background: var(--app-black);
     --app-text: var(--app-white);
