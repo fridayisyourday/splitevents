@@ -49,13 +49,17 @@ test("Worker persists one whole ballot per verified voter and counts replacement
                 return {
                     bind(...args) {
                         const s = sql.prepare(q);
-                        return { first: () => s.get(...args), run: () => s.run(...args) };
+                        return {
+                            first: () => s.get(...args),
+                            run: () => s.run(...args),
+                            all: () => ({ results: s.all(...args) }),
+                        };
                     },
                 };
             },
         },
     };
-    async function request(id, ballot) {
+    async function request(id, ballot, suggestionsFor) {
         const params = new URLSearchParams({
             auth_date: String(Math.floor(Date.now() / 1000)),
             user: JSON.stringify({ id }),
@@ -68,6 +72,7 @@ test("Worker persists one whole ballot per verified voter and counts replacement
                 .digest("hex"),
         );
         const form = new URLSearchParams({ init_data: id ? params.toString() : "" });
+        if (suggestionsFor) form.set("suggestions_for", suggestionsFor);
         if (ballot) form.set("ballot", JSON.stringify(ballot));
         return worker.fetch(
             new Request("https://example.test/api/ballot", { method: "POST", body: form }),
@@ -89,6 +94,19 @@ test("Worker persists one whole ballot per verified voter and counts replacement
             .map((r) => r.total),
         [1, 1],
     );
+    const drip = "drip-of-the-year";
+    changed.find((entry) => entry.id === drip).selection = {
+        kind: "suggestion",
+        value: "Тестовый вариант",
+    };
+    for (const id of [1, 2]) assert.equal((await request(id, changed)).status, 200);
+    assert.deepEqual(await (await request(3, null, drip)).json(), {
+        suggestions: ["Тестовый вариант"],
+    });
+    assert.equal((await request(0, null, drip)).status, 401);
+    assert.equal((await request(3, null, "pumpkin-king")).status, 400);
+    const other = definitions.find((n) => n.type === "image" && n.id !== drip);
+    assert.deepEqual(await (await request(3, null, other.id)).json(), { suggestions: [] });
     t.mock.timers.tick(1000);
     assert.equal((await request(1, entries)).status, 409);
 });

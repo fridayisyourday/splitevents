@@ -1,5 +1,6 @@
 <script setup>
     import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
+    import SuggestionField from "./SuggestionField.vue";
     import NominationCard from "./NominationCard.vue";
     import NomineeVisual from "./NomineeVisual.vue";
     import { NOMINEES, nomineeById, compareNames } from "../../js/nominations/database/nominees.js";
@@ -147,7 +148,6 @@
     const pickerDialog = ref(null);
     const voteCloseButton = ref(null);
     const pickerCloseButton = ref(null);
-    const suggestionInput = ref(null);
 
     let voteTrigger = null;
     let pickerTrigger = null;
@@ -494,8 +494,6 @@
         nomination.suggestionMode = "editing";
         nomination.suggestionDraft = "";
         nomination.selectedId = null;
-
-        nextTick(() => suggestionInput.value?.focus({ preventScroll: true }));
     }
 
     function selectSuggestion() {
@@ -1080,20 +1078,15 @@
                                                 </svg>
                                             </div>
                                             <div class="vote-suggest-details">
-                                                <input
+                                                <SuggestionField
                                                     v-if="
                                                         activeNomination.suggestionMode ===
                                                         'editing'
                                                     "
-                                                    ref="suggestionInput"
+                                                    :key="activeNomination.id"
                                                     v-model="activeNomination.suggestionDraft"
-                                                    class="vote-suggest-input"
-                                                    type="text"
-                                                    maxlength="80"
-                                                    autocomplete="off"
-                                                    placeholder="твой вариант"
-                                                    aria-label="свой вариант номинанта"
-                                                    @keydown.enter.prevent="selectSuggestion"
+                                                    :nomination-id="activeNomination.id"
+                                                    @confirm="selectSuggestion"
                                                 />
                                                 <p
                                                     v-else-if="

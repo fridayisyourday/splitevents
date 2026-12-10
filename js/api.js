@@ -168,3 +168,14 @@ export async function requestBallot(initData, ballot, signal) {
     if (!Array.isArray(response?.votes)) throw new Error("invalid_ballot_response");
     return response.votes;
 }
+
+export async function fetchSuggestions(initData, nominationId, signal) {
+    const response = await requestAuthenticatedForm(
+        "/api/ballot",
+        initData,
+        { suggestions_for: nominationId },
+        signal,
+    );
+    if (!Array.isArray(response?.suggestions)) throw new Error("invalid_suggestions_response");
+    return response.suggestions;
+}
