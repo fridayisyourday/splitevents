@@ -720,3 +720,48 @@
     aspect-ratio: 1;
     object-fit: cover;
 }
+
+.vote-suggest-details {
+    position: relative;
+}
+
+.vote-suggestions-panel {
+    position: absolute;
+    z-index: 3;
+    bottom: calc(100% + var(--app-space-1-5));
+    inset-inline: 0;
+    max-height: 7rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: var(--app-radius-control);
+    background: var(--app-button-secondary-background);
+    color: var(--app-button-secondary-color);
+    overflow-wrap: anywhere;
+}
+
+.vote-suggestions-panel [role="option"],
+.vote-suggestions-panel [role="status"] {
+    display: block;
+    padding: var(--app-space-2);
+}
+
+.vote-suggestions-panel [role="option"] {
+    cursor: pointer;
+}
+
+.vote-suggestions-panel [aria-selected="true"] {
+    text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .vote-suggestions-enter-active {
+        transition:
+            transform 160ms ease-out,
+            opacity 160ms ease-out;
+    }
+
+    .vote-suggestions-enter-from {
+        transform: translateY(0.5rem);
+        opacity: 0;
+    }
+}

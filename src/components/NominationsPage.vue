@@ -1,5 +1,6 @@
 <script setup>
     import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
+    import SuggestionField from "./SuggestionField.vue";
     import NominationCard from "./NominationCard.vue";
     import NomineeVisual from "./NomineeVisual.vue";
     import { NOMINEES, nomineeById, compareNames } from "../../js/nominations/database/nominees.js";
@@ -50,6 +51,7 @@
     let introCarouselInterval = null;
     const nominationModel = createNominationModel({ nomineeById, compareNames });
 
+    const editedNominations = new Set();
     const ballotStatus = ref("idle");
     const savedVotes = ref("");
     const submitError = ref("");
@@ -71,13 +73,20 @@
         )
             return;
         ballotStatus.value = "loading";
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => controller.abort(), 10000);
         try {
-            const votes = await requestBallot(initData);
-            restoreVotes(nominations, votes);
+            const votes = await requestBallot(initData, undefined, controller.signal);
+            restoreVotes(
+                nominations.filter((n) => !editedNominations.has(n.id)),
+                votes,
+            );
             savedVotes.value = JSON.stringify(votes);
             ballotStatus.value = "ready";
         } catch {
             ballotStatus.value = "error";
+        } finally {
+            window.clearTimeout(timeout);
         }
     }
     async function submitBallot() {
@@ -139,7 +148,6 @@
     const pickerDialog = ref(null);
     const voteCloseButton = ref(null);
     const pickerCloseButton = ref(null);
-    const suggestionInput = ref(null);
 
     let voteTrigger = null;
     let pickerTrigger = null;
@@ -428,6 +436,7 @@
         const nomination = activeNomination.value;
         if (!nomination || !person) return;
 
+        editedNominations.add(nomination.id);
         const selected = nomination.selectedId === person.id;
         nomination.selectedId = selected ? null : person.id;
         nomination.selectedFromPoolId = null;
@@ -442,6 +451,7 @@
     function toggleDuo(pair) {
         const nomination = activeNomination.value;
         if (!nomination) return;
+        editedNominations.add(nomination.id);
         nomination.selectedPairId = nomination.selectedPairId === pair.id ? null : pair.id;
     }
 
@@ -450,6 +460,7 @@
         if (!nomination) return;
 
         if (nomination.selectedFromPoolId) {
+            editedNominations.add(nomination.id);
             nomination.selectedFromPoolId = null;
             nomination.selectedId = null;
             return;
@@ -462,6 +473,7 @@
         const nomination = activeNomination.value;
         if (!nomination || !person) return;
 
+        editedNominations.add(nomination.id);
         nomination.selectedId = person.id;
         nomination.selectedFromPoolId = person.id;
         closePicker();
@@ -471,6 +483,7 @@
         const nomination = activeNomination.value;
         if (!nomination) return;
 
+        editedNominations.add(nomination.id);
         if (nomination.suggestionMode === "voted") {
             nomination.suggestionMode = "idle";
             nomination.suggestionDraft = "";
@@ -481,8 +494,6 @@
         nomination.suggestionMode = "editing";
         nomination.suggestionDraft = "";
         nomination.selectedId = null;
-
-        nextTick(() => suggestionInput.value?.focus({ preventScroll: true }));
     }
 
     function selectSuggestion() {
@@ -800,11 +811,7 @@
                     class="vote-widget"
                     @keydown="handleKeydown"
                 >
-                    <div
-                        id="vote-nominations-list"
-                        :inert="initData && ['idle', 'loading', 'error'].includes(ballotStatus)"
-                        class="vote-nominations-list"
-                    >
+                    <div id="vote-nominations-list" class="vote-nominations-list">
                         <div class="vote-nomination-row vote-nomination-row--featured">
                             <NominationCard
                                 v-for="nomination in featuredNominations"
@@ -909,10 +916,11 @@
                                 >Открой приложение в Telegram, чтобы отправить голоса.</template
                             >
                             <template v-else-if="ballotStatus === 'error'"
-                                >Не удалось загрузить твой бюллетень.</template
+                                >Можно продолжать выбор. Перед отправкой повтори загрузку
+                                бюллетеня.</template
                             >
                             <template v-else-if="ballotStatus === 'loading'"
-                                >Загружаем твой бюллетень…</template
+                                >Загружаем сохранённые голоса. Можно начинать выбор.</template
                             >
                             <template v-else-if="votingClosed">Голосование закрыто.</template>
                             <template v-else-if="submitError">{{ submitError }}</template>
@@ -1070,20 +1078,15 @@
                                                 </svg>
                                             </div>
                                             <div class="vote-suggest-details">
-                                                <input
+                                                <SuggestionField
                                                     v-if="
                                                         activeNomination.suggestionMode ===
                                                         'editing'
                                                     "
-                                                    ref="suggestionInput"
+                                                    :key="activeNomination.id"
                                                     v-model="activeNomination.suggestionDraft"
-                                                    class="vote-suggest-input"
-                                                    type="text"
-                                                    maxlength="80"
-                                                    autocomplete="off"
-                                                    placeholder="твой вариант"
-                                                    aria-label="свой вариант номинанта"
-                                                    @keydown.enter.prevent="selectSuggestion"
+                                                    :nomination-id="activeNomination.id"
+                                                    @confirm="selectSuggestion"
                                                 />
                                                 <p
                                                     v-else-if="

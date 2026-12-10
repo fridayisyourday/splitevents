@@ -1,3 +1,4 @@
+import { NOMINATION_DEFINITIONS } from "../js/nominations/database/definitions.js";
 import { canonicalBallot, VOTE_CLOSES_AT, VOTE_EVENT } from "../js/nominations/ballot.js";
 const ALLOWED_ORIGIN = "https://fridayisyourday.github.io";
 
@@ -487,6 +488,25 @@ export default {
             try {
                 const auth = await authenticateUserForm(request, env);
                 if (!auth.user) return json({ error: auth.error }, auth.status, requestOrigin);
+                if (auth.form.has("suggestions_for")) {
+                    const nomination = auth.form.get("suggestions_for");
+                    if (
+                        !NOMINATION_DEFINITIONS.some(
+                            (n) => n.id === nomination && n.type === "image",
+                        )
+                    )
+                        return json({ error: "invalid_nomination" }, 400, requestOrigin);
+                    const { results } = await env.DB.prepare(
+                        "SELECT DISTINCT choice FROM nomination_results WHERE event_id=? AND nomination=? AND kind='suggestion' ORDER BY choice",
+                    )
+                        .bind(VOTE_EVENT, nomination)
+                        .all();
+                    return json(
+                        { suggestions: results.map((row) => row.choice) },
+                        200,
+                        requestOrigin,
+                    );
+                }
                 const voter = String(auth.user.id);
                 if (!auth.form.has("ballot")) {
                     const row = await env.DB.prepare(
