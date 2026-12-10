@@ -121,16 +121,22 @@ test("nomination descriptions appear only in the regular selection dialog", () =
     assert.doesNotMatch(pickerDialog, /vote-dialog-description/);
 });
 
-test("event theme distinguishes primary and secondary button colors", () => {
+test("event theme uses only the three pie palette colors", () => {
     const eventTheme = themeTokens.match(
         /:root\[data-color-scheme="event"\]\s*\{([\s\S]*?)\n\}/,
     )?.[1];
 
     assert.ok(eventTheme, "event theme tokens should exist");
-    assert.match(eventTheme, /--app-button-primary-background:\s*#efa13c;/);
-    assert.match(eventTheme, /--app-button-primary-color:\s*#2a1b12;/);
-    assert.match(eventTheme, /--app-button-secondary-background:\s*#54351f;/);
-    assert.match(eventTheme, /--app-button-secondary-color:\s*#f6e5c4;/);
+    assert.match(eventTheme, /--squash-palette-cocoa:\s*#2a1b12;/);
+    assert.match(eventTheme, /--squash-palette-cream:\s*#f6e5c4;/);
+    assert.match(eventTheme, /--squash-palette-pumpkin:\s*#efa13c;/);
+    assert.match(eventTheme, /--app-button-primary-background:\s*var\(--squash-palette-pumpkin\);/);
+    assert.match(eventTheme, /--app-button-secondary-background:\s*var\(--squash-palette-cocoa\);/);
+    assert.match(eventTheme, /--app-button-secondary-color:\s*var\(--squash-palette-cream\);/);
+    assert.match(
+        eventTheme,
+        /--app-background:\s*var\(--squash-palette-cocoa\);\s*--app-card-background:\s*var\(--squash-palette-cocoa\);/,
+    );
 });
 
 test("event theme toggle stays secondary and reuses the Events menu icon", () => {
