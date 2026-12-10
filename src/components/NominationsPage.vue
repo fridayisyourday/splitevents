@@ -59,6 +59,9 @@
     );
     const completeVotes = computed(() => canonicalBallot(currentEntries.value));
     const alreadySaved = computed(() => savedVotes.value === JSON.stringify(completeVotes.value));
+    const submitDisabled = computed(
+        () => ballotStatus.value !== "ready" || !completeVotes.value || alreadySaved.value,
+    );
     const votingClosed = computed(() => countdownNow.value >= VOTE_CLOSES_AT);
     async function loadBallot() {
         if (
@@ -777,6 +780,18 @@
 
                 <header ref="nominationsAnchor" class="nominations-page-header">
                     <h1 class="section-page-title">НОМИНАЦИИ 2026</h1>
+                    <p class="ballot-progress" role="status">
+                        Выбрано
+                        {{ nominations.filter(nominationModel.nominationHasVote).length }} из
+                        {{ nominations.length }}.
+                    </p>
+                    <p v-if="!votingClosed && !alreadySaved" class="ballot-reminder">
+                        Когда выберешь всех номинантов, нажми «{{
+                            savedVotes && savedVotes !== "[]"
+                                ? "Обновить бюллетень"
+                                : "Отправить бюллетень"
+                        }}», чтобы твои голоса были учтены.
+                    </p>
                 </header>
 
                 <div
@@ -880,7 +895,16 @@
                     </div>
 
                     <section aria-label="Бюллетень">
-                        <p role="status">
+                        <p
+                            v-if="
+                                !initData ||
+                                ['error', 'loading'].includes(ballotStatus) ||
+                                votingClosed ||
+                                submitError ||
+                                alreadySaved
+                            "
+                            role="status"
+                        >
                             <template v-if="!initData"
                                 >Открой приложение в Telegram, чтобы отправить голоса.</template
                             >
@@ -893,12 +917,6 @@
                             <template v-else-if="votingClosed">Голосование закрыто.</template>
                             <template v-else-if="submitError">{{ submitError }}</template>
                             <template v-else-if="alreadySaved">Бюллетень принят.</template>
-                            <template v-else
-                                >Выбрано
-                                {{ nominations.filter(nominationModel.nominationHasVote).length }}
-                                из {{ nominations.length }}. Чтобы голоса учли, отправь заполненный
-                                бюллетень.</template
-                            >
                         </p>
                         <button
                             v-if="ballotStatus === 'error'"
@@ -909,8 +927,9 @@
                         </button>
                         <button
                             v-else-if="initData && !votingClosed"
-                            class="ui-button ui-button--primary"
-                            :disabled="ballotStatus !== 'ready' || !completeVotes || alreadySaved"
+                            class="ui-button ballot-submit"
+                            :class="submitDisabled ? 'ui-button--secondary' : 'ui-button--primary'"
+                            :disabled="submitDisabled"
                             @click="submitBallot"
                         >
                             {{

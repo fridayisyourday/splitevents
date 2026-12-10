@@ -25,6 +25,15 @@
     letter-spacing: -0.045em;
 }
 
+.ballot-progress,
+.ballot-reminder {
+    margin: var(--app-space-1-5) 0 0;
+}
+
+.ballot-submit:disabled {
+    opacity: 1;
+}
+
 .vote-widget {
     width: 100%;
     min-width: 0;
