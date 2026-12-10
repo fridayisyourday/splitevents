@@ -182,15 +182,6 @@
                 <circle cx="10" cy="8" r="5"></circle>
                 <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"></path>
             </symbol>
-            <symbol id="icon-gamepad" viewBox="0 0 24 24">
-                <path
-                    d="M6 9h12a4 4 0 0 1 3.88 4.97l-1.1 4.4a2 2 0 0 1-3.32 1.02L15 17H9l-2.46 2.39a2 2 0 0 1-3.32-1.02l-1.1-4.4A4 4 0 0 1 6 9Z"
-                ></path>
-                <path d="M8 12v4"></path>
-                <path d="M6 14h4"></path>
-                <path d="M16 13h.01"></path>
-                <path d="M18 15h.01"></path>
-            </symbol>
 
             <symbol id="icon-plus" viewBox="0 0 24 24">
                 <path d="M5 12h14"></path>
