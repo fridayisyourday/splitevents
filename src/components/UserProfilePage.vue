@@ -2,10 +2,13 @@
     import { computed, ref } from "vue";
     import { fetchPublicProfile } from "../../js/api.js";
     import { getTelegramInitData } from "../../js/telegram.js";
+    import { copyTextToClipboard } from "../../js/clipboard.js";
+    import { notifyError, notifySuccess } from "../../js/notifications.js";
     import {
         getProfileDisplayName,
         getProfileUsername,
         getSafeProfileImageUrl,
+        isAdministratorUsername,
     } from "../../js/pages/profile-presentation.js";
     import { useRouteRequest } from "../useRouteRequest.js";
     import { getPublicUserId } from "../../js/navigation.js";
@@ -22,6 +25,19 @@
     const bannerUrl = computed(() => getSafeProfileImageUrl(profile.value?.banner_url, "banner"));
     const displayName = computed(() => getProfileDisplayName(profile.value));
     const username = computed(() => getProfileUsername(profile.value));
+    const canCopyUsername = computed(() => Boolean(profile.value?.username?.trim()));
+    const isAdministrator = computed(() => isAdministratorUsername(profile.value?.username));
+
+    async function copyTelegramTag() {
+        if (!canCopyUsername.value) return;
+
+        try {
+            await copyTextToClipboard(username.value);
+            notifySuccess("скопировано");
+        } catch {
+            notifyError("не удалось скопировать тег", "попробуйте выделить тег вручную.");
+        }
+    }
 
     async function loadProfile(signal) {
         const publicId = getPublicUserId();
@@ -164,8 +180,38 @@
                         <div class="profile-details">
                             <div class="profile-name-row">
                                 <span class="profile-nickname">{{ displayName }}</span>
+                                <span
+                                    v-if="isAdministrator"
+                                    class="account-status-badge"
+                                    role="img"
+                                    aria-label="администратор"
+                                    title="администратор"
+                                >
+                                    <svg
+                                        class="lucide-icon"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="3"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                        focusable="false"
+                                    >
+                                        <use href="#icon-check"></use>
+                                    </svg>
+                                </span>
                             </div>
-                            <p class="profile-telegram-tag">{{ username }}</p>
+                            <button
+                                class="profile-telegram-tag"
+                                type="button"
+                                :disabled="!canCopyUsername"
+                                aria-label="скопировать Telegram-тег"
+                                title="скопировать Telegram-тег"
+                                @click="copyTelegramTag"
+                            >
+                                {{ username }}
+                            </button>
                         </div>
                     </article>
                 </div>

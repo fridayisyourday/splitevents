@@ -6,6 +6,7 @@
         getProfileDisplayName,
         getProfileUsername,
         getSafeProfileImageUrl,
+        isAdministratorUsername,
     } from "../../js/pages/profile-presentation.js";
     import { useRouteRequest } from "../useRouteRequest.js";
     import { normalizePublicId } from "../../js/navigation.js";
@@ -184,9 +185,32 @@
                                 />
                             </span>
                             <span class="friend-card-copy">
-                                <span class="friend-card-name">{{
-                                    getProfileDisplayName(user)
-                                }}</span>
+                                <span class="friend-card-name-row">
+                                    <span class="friend-card-name">{{
+                                        getProfileDisplayName(user)
+                                    }}</span>
+                                    <span
+                                        v-if="isAdministratorUsername(user.username)"
+                                        class="account-status-badge"
+                                        role="img"
+                                        aria-label="администратор"
+                                        title="администратор"
+                                    >
+                                        <svg
+                                            class="lucide-icon"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="3"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            aria-hidden="true"
+                                            focusable="false"
+                                        >
+                                            <use href="#icon-check"></use>
+                                        </svg>
+                                    </span>
+                                </span>
                                 <span class="friend-card-tag">{{ getProfileUsername(user) }}</span>
                             </span>
                         </button>

@@ -13,6 +13,7 @@
         uploadProfileImage,
     } from "../../js/api.js";
     import { notifyError, notifySuccess } from "../../js/notifications.js";
+    import { copyTextToClipboard } from "../../js/clipboard.js";
     import {
         getTelegramUserId,
         getTelegramName,
@@ -20,12 +21,17 @@
         getTelegramPhotoUrl,
         getTelegramInitData,
     } from "../../js/telegram.js";
-    import { getSafeProfileImageUrl } from "../../js/pages/profile-presentation.js";
+    import {
+        getSafeProfileImageUrl,
+        isAdministratorUsername,
+    } from "../../js/pages/profile-presentation.js";
     import { getCurrentPage } from "../../js/navigation.js";
 
     const userId = getTelegramUserId();
     const telegramName = getTelegramName();
     const telegramTag = getTelegramTag();
+    const canCopyTelegramTag = telegramTag.startsWith("@");
+    const isAdministrator = isAdministratorUsername(telegramTag);
     const telegramPhotoUrl = getTelegramPhotoUrl();
     const telegramInitData = getTelegramInitData();
 
@@ -55,6 +61,17 @@
 
     function displayName() {
         return nickname.value || telegramName;
+    }
+
+    async function copyTelegramTag() {
+        if (!canCopyTelegramTag) return;
+
+        try {
+            await copyTextToClipboard(telegramTag);
+            notifySuccess("скопировано");
+        } catch {
+            notifyError("не удалось скопировать тег", "попробуйте выделить тег вручную.");
+        }
     }
 
     const DISPLAY_NAME_ERRORS = Object.freeze({
@@ -577,6 +594,28 @@
                                     displayName()
                                 }}</span>
 
+                                <span
+                                    v-if="isAdministrator"
+                                    class="account-status-badge"
+                                    role="img"
+                                    aria-label="администратор"
+                                    title="администратор"
+                                >
+                                    <svg
+                                        class="lucide-icon"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="3"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                        focusable="false"
+                                    >
+                                        <use href="#icon-check"></use>
+                                    </svg>
+                                </span>
+
                                 <button
                                     id="nickname-edit-button"
                                     class="profile-edit-button ui-button ui-button--icon ui-button--secondary"
@@ -619,7 +658,17 @@
                                 </button>
                             </div>
 
-                            <p id="telegram-tag" class="profile-telegram-tag">{{ telegramTag }}</p>
+                            <button
+                                id="telegram-tag"
+                                class="profile-telegram-tag"
+                                type="button"
+                                :disabled="!canCopyTelegramTag"
+                                aria-label="скопировать Telegram-тег"
+                                title="скопировать Telegram-тег"
+                                @click="copyTelegramTag"
+                            >
+                                {{ telegramTag }}
+                            </button>
                         </div>
                     </article>
 
