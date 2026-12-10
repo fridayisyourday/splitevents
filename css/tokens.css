@@ -197,47 +197,43 @@
     --app-drawer-shadow: 12px 0 32px rgba(238, 238, 238, 0.16);
 }
 
-/* Three-color pie-inspired palette used by the SQUASH voting page. */
+/* Temporary third palette used by the SQUASH voting page. */
 :root[data-color-scheme="event"] {
     color-scheme: dark;
 
-    --squash-palette-cocoa: #2a1b12;
-    --squash-palette-cream: #f6e5c4;
-    --squash-palette-pumpkin: #efa13c;
+    --app-black: #191919;
+    --app-white: #f4984d;
+    --app-gray: #3e231c;
+    --app-gray-dark: #191919;
+    --app-background: #191919;
+    --app-card-background: #191919;
+    --app-text: #f4984d;
+    --app-hint: rgba(244, 152, 77, 0.8);
+    --app-secondary: #191919;
+    --app-on-secondary: #f4984d;
+    --app-border: #3e231c;
+    --app-placeholder: #191919;
+    --app-accent: #f4984d;
+    --app-card-outline-color: #191919;
 
-    --app-black: var(--squash-palette-cocoa);
-    --app-white: var(--squash-palette-cream);
-    --app-gray: var(--squash-palette-pumpkin);
-    --app-gray-dark: var(--squash-palette-cocoa);
-    --app-background: var(--squash-palette-cocoa);
-    --app-card-background: var(--squash-palette-cocoa);
-    --app-text: var(--squash-palette-cream);
-    --app-hint: rgba(246, 229, 196, 0.76);
-    --app-secondary: var(--squash-palette-cocoa);
-    --app-on-secondary: var(--squash-palette-cream);
-    --app-border: var(--squash-palette-cocoa);
-    --app-placeholder: var(--squash-palette-cocoa);
-    --app-accent: var(--squash-palette-pumpkin);
-    --app-card-outline-color: var(--squash-palette-cocoa);
+    --app-nav-active-background: #f4984d;
+    --app-nav-active-color: #191919;
+    --app-badge-background: #f4984d;
+    --app-badge-color: #191919;
+    --app-badge-active-background: #f4984d;
+    --app-badge-active-color: #191919;
 
-    --app-nav-active-background: var(--squash-palette-pumpkin);
-    --app-nav-active-color: var(--squash-palette-cocoa);
-    --app-badge-background: var(--squash-palette-pumpkin);
-    --app-badge-color: var(--squash-palette-cocoa);
-    --app-badge-active-background: var(--squash-palette-cream);
-    --app-badge-active-color: var(--squash-palette-cocoa);
+    --app-button-primary-background: #f4984d;
+    --app-button-primary-color: #191919;
+    --app-button-secondary-background: #3e231c;
+    --app-button-secondary-color: #f4984d;
 
-    --app-button-primary-background: var(--squash-palette-pumpkin);
-    --app-button-primary-color: var(--squash-palette-cocoa);
-    --app-button-secondary-background: var(--squash-palette-cocoa);
-    --app-button-secondary-color: var(--squash-palette-cream);
-
-    --app-shadow-card: 0 12px 24px rgba(239, 161, 60, 0.08), 0 4px 8px rgba(42, 27, 18, 0.3);
-    --app-shadow-control: 0 4px 12px rgba(239, 161, 60, 0.14);
-    --app-shadow-header: 0 8px 16px rgba(42, 27, 18, 0.26);
-    --app-overlay-backdrop: rgba(42, 27, 18, 0.72);
-    --app-media-overlay: rgba(42, 27, 18, 0.64);
-    --app-drawer-shadow: 12px 0 32px rgba(42, 27, 18, 0.34);
+    --app-shadow-card: 0 12px 24px rgba(244, 152, 77, 0.1), 0 4px 8px rgba(62, 35, 28, 0.16);
+    --app-shadow-control: 0 4px 12px rgba(244, 152, 77, 0.18);
+    --app-shadow-header: 0 8px 16px rgba(244, 152, 77, 0.08);
+    --app-overlay-backdrop: rgba(0, 0, 0, 0.72);
+    --app-media-overlay: rgba(0, 0, 0, 0.64);
+    --app-drawer-shadow: 12px 0 32px rgba(244, 152, 77, 0.16);
 }
 
 /* Artwork fade and media-transition tokens. */
