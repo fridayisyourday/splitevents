@@ -50,6 +50,7 @@
     let introCarouselInterval = null;
     const nominationModel = createNominationModel({ nomineeById, compareNames });
 
+    const editedNominations = new Set();
     const ballotStatus = ref("idle");
     const savedVotes = ref("");
     const submitError = ref("");
@@ -71,13 +72,20 @@
         )
             return;
         ballotStatus.value = "loading";
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => controller.abort(), 10000);
         try {
-            const votes = await requestBallot(initData);
-            restoreVotes(nominations, votes);
+            const votes = await requestBallot(initData, undefined, controller.signal);
+            restoreVotes(
+                nominations.filter((n) => !editedNominations.has(n.id)),
+                votes,
+            );
             savedVotes.value = JSON.stringify(votes);
             ballotStatus.value = "ready";
         } catch {
             ballotStatus.value = "error";
+        } finally {
+            window.clearTimeout(timeout);
         }
     }
     async function submitBallot() {
@@ -428,6 +436,7 @@
         const nomination = activeNomination.value;
         if (!nomination || !person) return;
 
+        editedNominations.add(nomination.id);
         const selected = nomination.selectedId === person.id;
         nomination.selectedId = selected ? null : person.id;
         nomination.selectedFromPoolId = null;
@@ -442,6 +451,7 @@
     function toggleDuo(pair) {
         const nomination = activeNomination.value;
         if (!nomination) return;
+        editedNominations.add(nomination.id);
         nomination.selectedPairId = nomination.selectedPairId === pair.id ? null : pair.id;
     }
 
@@ -450,6 +460,7 @@
         if (!nomination) return;
 
         if (nomination.selectedFromPoolId) {
+            editedNominations.add(nomination.id);
             nomination.selectedFromPoolId = null;
             nomination.selectedId = null;
             return;
@@ -462,6 +473,7 @@
         const nomination = activeNomination.value;
         if (!nomination || !person) return;
 
+        editedNominations.add(nomination.id);
         nomination.selectedId = person.id;
         nomination.selectedFromPoolId = person.id;
         closePicker();
@@ -471,6 +483,7 @@
         const nomination = activeNomination.value;
         if (!nomination) return;
 
+        editedNominations.add(nomination.id);
         if (nomination.suggestionMode === "voted") {
             nomination.suggestionMode = "idle";
             nomination.suggestionDraft = "";
@@ -800,11 +813,7 @@
                     class="vote-widget"
                     @keydown="handleKeydown"
                 >
-                    <div
-                        id="vote-nominations-list"
-                        :inert="initData && ['idle', 'loading', 'error'].includes(ballotStatus)"
-                        class="vote-nominations-list"
-                    >
+                    <div id="vote-nominations-list" class="vote-nominations-list">
                         <div class="vote-nomination-row vote-nomination-row--featured">
                             <NominationCard
                                 v-for="nomination in featuredNominations"
@@ -909,10 +918,11 @@
                                 >Открой приложение в Telegram, чтобы отправить голоса.</template
                             >
                             <template v-else-if="ballotStatus === 'error'"
-                                >Не удалось загрузить твой бюллетень.</template
+                                >Можно продолжать выбор. Перед отправкой повтори загрузку
+                                бюллетеня.</template
                             >
                             <template v-else-if="ballotStatus === 'loading'"
-                                >Загружаем твой бюллетень…</template
+                                >Загружаем сохранённые голоса. Можно начинать выбор.</template
                             >
                             <template v-else-if="votingClosed">Голосование закрыто.</template>
                             <template v-else-if="submitError">{{ submitError }}</template>

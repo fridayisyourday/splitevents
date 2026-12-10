@@ -162,9 +162,9 @@ export async function fetchPublicProfile(initData, publicId, signal) {
     return payload.user;
 }
 
-export async function requestBallot(initData, ballot) {
+export async function requestBallot(initData, ballot, signal) {
     const fields = ballot === undefined ? {} : { ballot: JSON.stringify(ballot) };
-    const response = await requestAuthenticatedForm("/api/ballot", initData, fields);
+    const response = await requestAuthenticatedForm("/api/ballot", initData, fields, signal);
     if (!Array.isArray(response?.votes)) throw new Error("invalid_ballot_response");
     return response.votes;
 }
