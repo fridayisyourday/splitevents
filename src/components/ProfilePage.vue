@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 8418)
-Total output lines: 703
-
 <script setup>
     import { nextTick, onBeforeUnmount, onMounted, reactive, ref } from "vue";
     import {
@@ -212,7 +209,310 @@ Total output lines: 703
             notifyError(
                 "не удалось синхронизировать имя",
                 (storedLocally
-                    ? "имя осталось только на этом устр…3418 tokens truncated…-hidden="true"
+                    ? "имя осталось только на этом устройстве. "
+                    : "имя не удалось сохранить. ") + getDisplayNameError(error),
+            );
+        } finally {
+            savingName.value = false;
+            applyPendingServerProfile();
+        }
+    }
+
+    function setUploadState(type, state) {
+        uploadStates[type] = state;
+    }
+
+    function chooseImage(type) {
+        if (!editing.value || uploadStates[type] !== "idle") return;
+        fileInputs[type].value?.click();
+    }
+
+    function telegramPhotoFallback() {
+        try {
+            const url = new URL(telegramPhotoUrl);
+            return url.protocol === "https:" ? url.href : "";
+        } catch {
+            return "";
+        }
+    }
+
+    async function loadImages(serverProfile = null) {
+        if (serverProfile) applyServerProfile(serverProfile);
+        const avatarRevision = imageRevisions.avatar;
+        const bannerRevision = imageRevisions.banner;
+
+        const [savedAvatar, savedBanner] = await Promise.all([
+            readImage(imageKeys.avatar).catch((error) => {
+                console.warn("SplitEvents: avatar storage unavailable", error);
+                return null;
+            }),
+            readImage(imageKeys.banner).catch((error) => {
+                console.warn("SplitEvents: banner storage unavailable", error);
+                return null;
+            }),
+        ]);
+
+        if (disposed) return;
+
+        if (avatarRevision === imageRevisions.avatar) {
+            if (remoteImages.avatar) {
+                setImageSource("avatar", remoteImages.avatar);
+            } else if (savedAvatar) {
+                setImageSource("avatar", URL.createObjectURL(savedAvatar), true);
+            } else {
+                setImageSource("avatar", telegramPhotoFallback());
+            }
+        }
+
+        if (bannerRevision === imageRevisions.banner) {
+            if (remoteImages.banner) {
+                setImageSource("banner", remoteImages.banner);
+            } else if (savedBanner) {
+                setImageSource("banner", URL.createObjectURL(savedBanner), true);
+            } else {
+                setImageSource("banner", "");
+            }
+        }
+    }
+
+    function imageAccessibleLabel(type) {
+        const label = type === "avatar" ? "аватарку" : "баннер";
+        if (uploadStates[type] === "loading") return "загрузка: " + label;
+        return "загрузить " + label;
+    }
+
+    async function handleImageSelection(type, event) {
+        const input = event.target;
+        const file = input.files && input.files[0];
+        if (!file) return;
+
+        const revision = ++imageRevisions[type];
+        setUploadState(type, "loading");
+
+        try {
+            if (file.type && !file.type.startsWith("image/")) {
+                throw new Error("unsupported_image_file");
+            }
+            if (file.size > 20 * 1024 * 1024) {
+                throw new Error("image_too_large_input");
+            }
+
+            const blob = await optimizeImage(
+                file,
+                type === "avatar" ? 640 : 1600,
+                type === "avatar" ? 0.8 : 0.78,
+            );
+            if (revision !== imageRevisions[type] || disposed) return;
+
+            if (!telegramInitData) throw new Error("missing_telegram_init_data");
+            if (blob.size > 5 * 1024 * 1024) throw new Error("image_too_large");
+
+            const serverProfile = await uploadProfileImage(telegramInitData, type, blob);
+            const remoteUrl = getSafeProfileImageUrl(
+                serverProfile && serverProfile[type + "_url"],
+                type,
+            );
+            if (!remoteUrl) throw new Error("invalid_media_response");
+            if (revision !== imageRevisions[type] || disposed) return;
+
+            remoteImages[type] = remoteUrl;
+            setImageSource(type, remoteUrl);
+
+            let cachedLocally = true;
+            try {
+                await writeImage(imageKeys[type], blob);
+            } catch (error) {
+                cachedLocally = false;
+                console.warn("SplitEvents: local image cache unavailable", error);
+            }
+
+            setUploadState(type, "idle");
+            notifySuccess(
+                type === "avatar" ? "аватар обновлён" : "баннер обновлён",
+                cachedLocally
+                    ? ""
+                    : "изображение сохранено на сервере, но не попало в локальный кэш устройства.",
+            );
+        } catch (error) {
+            console.error("SplitEvents: " + type + " upload failed", error);
+            const reason = error && typeof error.message === "string" ? error.message : "";
+            const messages = {
+                unsupported_image_file: "выбери файл изображения в поддерживаемом формате.",
+                image_too_large_input:
+                    "файл слишком большой. максимальный размер исходного изображения — 20 мб.",
+                media_storage_not_configured: "хранилище изображений ещё не подключено.",
+                media_storage_unavailable:
+                    "не удалось загрузить изображение на сервер. проверь подключение и попробуй ещё раз.",
+                image_too_large: "изображение слишком большое. выбери файл поменьше.",
+                unsupported_image_format: "поддерживаются изображения jpeg, png и webp.",
+                missing_telegram_init_data:
+                    "открой мини-приложение через telegram и попробуй ещё раз.",
+            };
+
+            if (revision === imageRevisions[type] && !disposed) {
+                setUploadState(type, "idle");
+            }
+            notifyError(
+                "не удалось сохранить изображение",
+                messages[reason] ||
+                    "попробуй выбрать другое изображение в формате jpeg, png или webp.",
+            );
+        } finally {
+            input.disabled = false;
+            input.value = "";
+        }
+    }
+
+    function handleImageError(type) {
+        console.warn("SplitEvents: " + type + " image could not be loaded");
+        setImageSource(type, "");
+        notifyError(
+            type === "avatar" ? "не удалось отобразить аватар" : "не удалось отобразить баннер",
+            "попробуй обновить профиль или выбрать другое изображение.",
+        );
+    }
+
+    function handleRouteChange() {
+        if (getCurrentPage() !== "profile" && editing.value) cancelEditing();
+    }
+
+    onMounted(() => {
+        avatarSource.value = telegramPhotoFallback();
+
+        if (telegramInitData) {
+            profileSyncPromise = syncTelegramUser(telegramInitData, nickname.value)
+                .then((serverProfile) => {
+                    applyServerProfile(serverProfile);
+                    return serverProfile;
+                })
+                .catch((error) => {
+                    console.warn("SplitEvents: Telegram account sync failed", error);
+                    return null;
+                });
+        }
+
+        void profileSyncPromise
+            .then((serverProfile) => loadImages(serverProfile))
+            .catch((error) => {
+                console.error("SplitEvents: profile images failed to load", error);
+                notifyError(
+                    "не удалось загрузить изображения профиля",
+                    "попробуй перезапустить приложение.",
+                );
+            });
+
+        window.addEventListener("hashchange", handleRouteChange);
+    });
+
+    onBeforeUnmount(() => {
+        disposed = true;
+        window.removeEventListener("hashchange", handleRouteChange);
+        for (const type of ["avatar", "banner"]) {
+            if (objectUrls[type]) URL.revokeObjectURL(objectUrls[type]);
+        }
+    });
+</script>
+
+<template>
+    <section id="profile-page" class="page-view" aria-label="Профиль">
+        <div class="section-page profile-page">
+            <div class="section-page-content profile-page-content page-container">
+                <div class="section-page-body profile-page-body">
+                    <article
+                        id="profile-card"
+                        class="profile-card"
+                        :class="{ 'is-media-editing': editing }"
+                    >
+                        <div id="profile-cover" class="profile-cover">
+                            <div
+                                id="profile-banner-placeholder"
+                                class="profile-banner-placeholder"
+                                aria-hidden="true"
+                            ></div>
+
+                            <img
+                                v-if="bannerSource"
+                                id="profile-banner-image"
+                                class="profile-banner-image"
+                                :src="bannerSource"
+                                alt=""
+                                @error="handleImageError('banner')"
+                            />
+
+                            <div class="profile-media-shade" aria-hidden="true"></div>
+
+                            <button
+                                id="banner-upload-button"
+                                class="profile-media-upload-button banner-upload-button ui-button ui-button--icon ui-button--secondary"
+                                type="button"
+                                :aria-label="imageAccessibleLabel('banner')"
+                                :title="
+                                    uploadStates.banner === 'loading'
+                                        ? 'загрузка'
+                                        : imageAccessibleLabel('banner')
+                                "
+                                :tabindex="editing ? 0 : -1"
+                                :disabled="uploadStates.banner !== 'idle'"
+                                :aria-busy="uploadStates.banner === 'loading' ? 'true' : undefined"
+                                :data-upload-state="
+                                    uploadStates.banner === 'idle' ? undefined : uploadStates.banner
+                                "
+                                @click="chooseImage('banner')"
+                            >
+                                <svg
+                                    class="lucide-icon profile-media-icon profile-media-icon--plus"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+                                    <use href="#icon-plus"></use>
+                                </svg>
+                                <svg
+                                    class="lucide-icon profile-media-icon profile-media-icon--spinner"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+                                    <use href="#icon-loader-circle"></use>
+                                </svg>
+                            </button>
+
+                            <div id="profile-avatar" class="profile-avatar">
+                                <img
+                                    v-if="avatarSource"
+                                    id="profile-avatar-image"
+                                    class="profile-avatar-image"
+                                    :src="avatarSource"
+                                    alt="фотография профиля"
+                                    referrerpolicy="no-referrer"
+                                    @error="handleImageError('avatar')"
+                                />
+
+                                <div
+                                    v-else
+                                    id="profile-avatar-placeholder"
+                                    class="profile-avatar-placeholder"
+                                    aria-hidden="true"
+                                >
+                                    <svg
+                                        class="lucide-icon"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
                                         focusable="false"
                                     >
                                         <use href="#icon-user-round"></use>
