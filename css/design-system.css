@@ -418,6 +418,7 @@ h6,
 
 .account-status-badge {
     display: inline-flex;
+    align-self: center;
     flex: 0 0 18px;
     align-items: center;
     justify-content: center;
