@@ -416,6 +416,25 @@ h6,
     box-shadow: none;
 }
 
+.account-status-badge {
+    display: inline-flex;
+    flex: 0 0 18px;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--app-account-status-background);
+    color: var(--app-account-status-color);
+    vertical-align: middle;
+}
+
+.account-status-badge svg {
+    display: block;
+    width: 12px;
+    height: 12px;
+}
+
 /* Dialog eyebrow labels are ordinary interface copy, not headings. */
 .vote-dialog-eyebrow {
     text-transform: lowercase;

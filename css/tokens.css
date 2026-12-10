@@ -32,6 +32,8 @@
     --app-badge-color: var(--app-on-secondary);
     --app-badge-active-background: var(--app-white);
     --app-badge-active-color: var(--app-black);
+    --app-account-status-background: #858585;
+    --app-account-status-color: #ffffff;
 
     /* Shared layout dimensions. All fixed pixel dimensions use a 2px step. */
     --app-content-width: 970px;

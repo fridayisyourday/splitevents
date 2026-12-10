@@ -208,6 +208,7 @@
 }
 
 .profile-telegram-tag {
+    appearance: none;
     display: block;
     align-self: flex-start;
     width: 100%;
@@ -222,6 +223,25 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow-wrap: normal;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.profile-telegram-tag:disabled {
+    cursor: default;
+}
+
+.profile-telegram-tag:not(:disabled):hover {
+    color: var(--app-text);
+}
+
+.profile-telegram-tag:focus-visible {
+    border-radius: 2px;
+    outline: var(--app-focus-width) solid var(--app-accent);
+    outline-offset: 2px;
 }
 
 @media (max-width: 480px) {

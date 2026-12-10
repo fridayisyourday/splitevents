@@ -92,6 +92,8 @@
 }
 
 .friend-card-name {
+    min-width: 0;
+    flex: 0 1 auto;
     overflow: hidden;
     color: var(--app-text);
     font-size: var(--app-font-size-large);
@@ -99,6 +101,13 @@
     line-height: var(--app-line-height-compact);
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.friend-card-name-row {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: var(--app-content-gap-tight);
 }
 
 .friend-card-tag {

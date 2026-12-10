@@ -1,6 +1,14 @@
 /* Shared validation for profile media returned by the API. */
 import { getSafeImageKitUrl, IMAGEKIT_FOLDERS, IMAGEKIT_TRANSFORMATIONS } from "../media.js";
 
+const ADMIN_TELEGRAM_USERNAMES = new Set(["fridayisyourday"]);
+
+/* Presentation-only role marker; never use this username check for authorization. */
+export function isAdministratorUsername(value) {
+    const username = typeof value === "string" ? value.trim().replace(/^@/, "").toLowerCase() : "";
+    return ADMIN_TELEGRAM_USERNAMES.has(username);
+}
+
 export function getProfileDisplayName(user) {
     const value = user?.display_name;
     return typeof value === "string" && value.trim() ? value.trim() : "пользователь";
