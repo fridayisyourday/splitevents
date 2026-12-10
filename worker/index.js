@@ -1,3 +1,4 @@
+import { canonicalBallot, VOTE_CLOSES_AT, VOTE_EVENT } from "../js/nominations/ballot.js";
 const ALLOWED_ORIGIN = "https://fridayisyourday.github.io";
 
 function corsHeaders(origin = "") {
@@ -481,6 +482,40 @@ export default {
         }
 
         const url = new URL(request.url);
+
+        if (request.method === "POST" && url.pathname === "/api/ballot") {
+            try {
+                const auth = await authenticateUserForm(request, env);
+                if (!auth.user) return json({ error: auth.error }, auth.status, requestOrigin);
+                const voter = String(auth.user.id);
+                if (!auth.form.has("ballot")) {
+                    const row = await env.DB.prepare(
+                        "SELECT votes FROM nomination_ballots WHERE event_id=? AND telegram_id=?",
+                    )
+                        .bind(VOTE_EVENT, voter)
+                        .first();
+                    return json({ votes: row ? JSON.parse(row.votes) : [] }, 200, requestOrigin);
+                }
+                if (Date.now() >= VOTE_CLOSES_AT)
+                    return json({ error: "voting_closed" }, 409, requestOrigin);
+                let ballot;
+                try {
+                    ballot = JSON.parse(auth.form.get("ballot"));
+                } catch {
+                    return json({ error: "invalid_ballot" }, 400, requestOrigin);
+                }
+                const votes = canonicalBallot(ballot);
+                if (!votes) return json({ error: "invalid_ballot" }, 400, requestOrigin);
+                await env.DB.prepare(
+                    "INSERT INTO nomination_ballots(event_id,telegram_id,votes) VALUES(?,?,?) ON CONFLICT(event_id,telegram_id) DO UPDATE SET votes=excluded.votes",
+                )
+                    .bind(VOTE_EVENT, voter, JSON.stringify(votes))
+                    .run();
+                return json({ votes }, 200, requestOrigin);
+            } catch {
+                return json({ error: "database_unavailable" }, 503, requestOrigin);
+            }
+        }
 
         if (request.method === "GET" && url.pathname === "/health") {
             try {

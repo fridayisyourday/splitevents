@@ -104,7 +104,7 @@ export async function uploadProfileImage(initData, mediaType, blob) {
     return payload.user;
 }
 
-async function requestDirectoryData(path, initData, fields, signal) {
+async function requestAuthenticatedForm(path, initData, fields, signal) {
     if (typeof initData !== "string" || !initData.trim()) {
         throw new Error("missing_telegram_init_data");
     }
@@ -132,7 +132,7 @@ async function postForm(path, form, invalidResponseMessage, signal) {
 }
 
 export async function fetchFriends(initData, signal) {
-    const payload = await requestDirectoryData("/api/friends", initData, {}, signal);
+    const payload = await requestAuthenticatedForm("/api/friends", initData, {}, signal);
     if (!payload || !Array.isArray(payload.users)) {
         throw new Error("invalid_friends_response");
     }
@@ -146,7 +146,7 @@ export async function fetchPublicProfile(initData, publicId, signal) {
         throw new Error("invalid_public_id");
     }
 
-    const payload = await requestDirectoryData(
+    const payload = await requestAuthenticatedForm(
         "/api/user",
         initData,
         {
@@ -160,4 +160,11 @@ export async function fetchPublicProfile(initData, publicId, signal) {
     }
 
     return payload.user;
+}
+
+export async function requestBallot(initData, ballot) {
+    const fields = ballot === undefined ? {} : { ballot: JSON.stringify(ballot) };
+    const response = await requestAuthenticatedForm("/api/ballot", initData, fields);
+    if (!Array.isArray(response?.votes)) throw new Error("invalid_ballot_response");
+    return response.votes;
 }

@@ -17,6 +17,10 @@
         IMAGEKIT_FOLDERS,
     } from "../../js/media.js";
 
+    import { canonicalBallot, restoreVotes, VOTE_CLOSES_AT } from "../../js/nominations/ballot.js";
+    import { requestBallot } from "../../js/api.js";
+    import { getTelegramInitData } from "../../js/telegram.js";
+
     const nominations = reactive(createNominationState());
     const nominationsAnchor = ref(null);
     const countdownNow = ref(Date.now());
@@ -39,12 +43,61 @@
     const introMessages = [
         "первая большая премия ρumρkin ρie, где вы определите самые запомнившиеся моменты 2026 года.",
         "в каждой номинации можно выбрать только один вариант. если, на ваш взгляд, достойного кандидата нет среди предложенных, можно номинировать собственного.",
-        "голосование закрывается 19 декабря в 23:59. стань частью истории и выбери тех, кто по-настоящему достоин стать победителем SQUASH 2026.",
+        "голосование закрывается 19 декабря в 23:59 по Москве. стань частью истории и выбери тех, кто по-настоящему достоин стать победителем SQUASH 2026.",
     ];
     const introMessageIndex = ref(0);
     const introMessageDirection = ref(1);
     let introCarouselInterval = null;
     const nominationModel = createNominationModel({ nomineeById, compareNames });
+
+    const ballotStatus = ref("idle");
+    const savedVotes = ref("");
+    const submitError = ref("");
+    const initData = getTelegramInitData();
+    const currentEntries = computed(
+        () => nominationModel.buildBallotPayload(nominations).nominations,
+    );
+    const completeVotes = computed(() => canonicalBallot(currentEntries.value));
+    const alreadySaved = computed(() => savedVotes.value === JSON.stringify(completeVotes.value));
+    const votingClosed = computed(() => countdownNow.value >= VOTE_CLOSES_AT);
+    async function loadBallot() {
+        if (
+            !initData ||
+            getCurrentPage() !== "nominations" ||
+            !["idle", "error"].includes(ballotStatus.value)
+        )
+            return;
+        ballotStatus.value = "loading";
+        try {
+            const votes = await requestBallot(initData);
+            restoreVotes(nominations, votes);
+            savedVotes.value = JSON.stringify(votes);
+            ballotStatus.value = "ready";
+        } catch {
+            ballotStatus.value = "error";
+        }
+    }
+    async function submitBallot() {
+        if (
+            ballotStatus.value !== "ready" ||
+            !completeVotes.value ||
+            alreadySaved.value ||
+            votingClosed.value
+        )
+            return;
+        ballotStatus.value = "saving";
+        submitError.value = "";
+        try {
+            savedVotes.value = JSON.stringify(await requestBallot(initData, currentEntries.value));
+        } catch (error) {
+            submitError.value =
+                error.message === "voting_closed"
+                    ? "Голосование закрыто."
+                    : "Сервер не подтвердил отправку. Попробуй ещё раз.";
+        } finally {
+            ballotStatus.value = "ready";
+        }
+    }
 
     function markSquashHeroMobileImageFailed() {
         failedSquashHeroMobileImage.value = true;
@@ -537,6 +590,7 @@
     }
 
     function syncPageTimers() {
+        void loadBallot();
         if (getCurrentPage() !== "nominations") {
             stopPageTimers();
             return;
@@ -731,7 +785,11 @@
                     class="vote-widget"
                     @keydown="handleKeydown"
                 >
-                    <div id="vote-nominations-list" class="vote-nominations-list">
+                    <div
+                        id="vote-nominations-list"
+                        :inert="initData && ['idle', 'loading', 'error'].includes(ballotStatus)"
+                        class="vote-nominations-list"
+                    >
                         <div class="vote-nomination-row vote-nomination-row--featured">
                             <NominationCard
                                 v-for="nomination in featuredNominations"
@@ -821,6 +879,49 @@
                         </section>
                     </div>
 
+                    <section aria-label="Бюллетень">
+                        <p role="status">
+                            <template v-if="!initData"
+                                >Открой приложение в Telegram, чтобы отправить голоса.</template
+                            >
+                            <template v-else-if="ballotStatus === 'error'"
+                                >Не удалось загрузить твой бюллетень.</template
+                            >
+                            <template v-else-if="ballotStatus === 'loading'"
+                                >Загружаем твой бюллетень…</template
+                            >
+                            <template v-else-if="votingClosed">Голосование закрыто.</template>
+                            <template v-else-if="submitError">{{ submitError }}</template>
+                            <template v-else-if="alreadySaved">Бюллетень принят.</template>
+                            <template v-else
+                                >Выбрано
+                                {{ nominations.filter(nominationModel.nominationHasVote).length }}
+                                из {{ nominations.length }}. Чтобы голоса учли, отправь заполненный
+                                бюллетень.</template
+                            >
+                        </p>
+                        <button
+                            v-if="ballotStatus === 'error'"
+                            class="ui-button ui-button--secondary"
+                            @click="loadBallot"
+                        >
+                            Повторить загрузку
+                        </button>
+                        <button
+                            v-else-if="initData && !votingClosed"
+                            class="ui-button ui-button--primary"
+                            :disabled="ballotStatus !== 'ready' || !completeVotes || alreadySaved"
+                            @click="submitBallot"
+                        >
+                            {{
+                                ballotStatus === "saving"
+                                    ? "Отправляем…"
+                                    : savedVotes && savedVotes !== "[]"
+                                      ? "Обновить бюллетень"
+                                      : "Отправить бюллетень"
+                            }}
+                        </button>
+                    </section>
                     <section class="squash-countdown" aria-label="До конца премии">
                         <h2 class="squash-countdown-title">ДО КОНЦА ПРЕМИИ:</h2>
                         <p v-if="countdown.finished" class="squash-countdown-finished">
