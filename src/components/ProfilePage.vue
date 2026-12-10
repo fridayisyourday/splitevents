@@ -574,7 +574,10 @@
                         </div>
 
                         <div class="profile-details">
-                            <div class="profile-name-row">
+                            <div
+                                class="profile-name-row"
+                                :class="{ 'profile-name-row--editing': editing }"
+                            >
                                 <input
                                     v-if="editing"
                                     id="nickname-input"
@@ -595,7 +598,7 @@
                                 }}</span>
 
                                 <span
-                                    v-if="isAdministrator"
+                                    v-if="isAdministrator && !editing"
                                     class="account-status-badge"
                                     role="img"
                                     aria-label="администратор"

@@ -155,23 +155,31 @@
     position: relative;
     display: flex;
     align-items: flex-start;
-    width: 100%;
+    width: fit-content;
+    max-width: 100%;
     min-height: 28px;
     padding-right: calc(var(--app-control-height) + var(--app-content-gap));
     gap: var(--app-content-gap);
 }
 
-.profile-nickname {
-    display: flex;
-    flex: 1;
-    align-items: center;
+.profile-name-row--editing {
     width: 100%;
+}
+
+.profile-card--readonly .profile-name-row {
+    padding-right: 0;
+}
+
+.profile-nickname {
+    display: block;
+    flex: 0 1 auto;
+    width: auto;
+    max-width: 100%;
     min-width: 0;
     height: auto;
     min-height: 28px;
     margin: 0;
     padding: 0;
-    overflow: hidden;
     border: 0;
     border-radius: var(--app-radius-small);
     outline: none;
@@ -181,12 +189,17 @@
     font-weight: var(--app-font-weight-bold);
     line-height: var(--app-line-height-title);
     text-align: left;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .profile-nickname--editing {
     display: block;
+    flex: 1;
+    width: 100%;
+    max-width: none;
+    white-space: nowrap;
+    overflow-wrap: normal;
     min-height: var(--app-control-height);
     padding: 0 var(--app-space-2-5);
     background: var(--app-secondary);
