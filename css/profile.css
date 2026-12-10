@@ -159,7 +159,7 @@
     max-width: 100%;
     min-height: 28px;
     padding-right: calc(var(--app-control-height) + var(--app-content-gap));
-    gap: var(--app-content-gap-tight);
+    gap: var(--app-content-gap);
 }
 
 .profile-name-row--editing {
