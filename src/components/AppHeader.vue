@@ -7,14 +7,6 @@
     const navigationItems = [
         { page: "home", id: "home-nav-button", label: "Главная", icon: "house" },
         { page: "events", id: "events-nav-button", label: "События", icon: "ticket" },
-        {
-            page: "activities",
-            id: "activities-nav-button",
-            label: "активность",
-            icon: "gamepad",
-            disabled: true,
-            badge: "скоро",
-        },
         { page: "servers", id: "servers-nav-button", label: "Сервера", icon: "server" },
         { page: "friends", id: "friends-nav-button", label: "Друзья", icon: "users-round" },
         { page: "profile", id: "profile-nav-button", label: "Профиль", icon: "user-round" },
