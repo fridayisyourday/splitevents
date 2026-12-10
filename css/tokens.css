@@ -197,43 +197,43 @@
     --app-drawer-shadow: 12px 0 32px rgba(238, 238, 238, 0.16);
 }
 
-/* Temporary third palette used by the SQUASH voting page. */
+/* Warm pie-inspired palette used by the SQUASH voting page. */
 :root[data-color-scheme="event"] {
     color-scheme: dark;
 
-    --app-black: #191919;
-    --app-white: #f4984d;
-    --app-gray: #3e231c;
-    --app-gray-dark: #191919;
-    --app-background: #191919;
-    --app-card-background: #191919;
-    --app-text: #f4984d;
-    --app-hint: rgba(244, 152, 77, 0.8);
-    --app-secondary: #191919;
-    --app-on-secondary: #f4984d;
-    --app-border: #3e231c;
-    --app-placeholder: #191919;
-    --app-accent: #f4984d;
-    --app-card-outline-color: #191919;
+    --app-black: #2a1b12;
+    --app-white: #f6e5c4;
+    --app-gray: #704725;
+    --app-gray-dark: #21150f;
+    --app-background: #281a12;
+    --app-card-background: #352217;
+    --app-text: #f6e5c4;
+    --app-hint: rgba(246, 229, 196, 0.76);
+    --app-secondary: #54351f;
+    --app-on-secondary: #f6e5c4;
+    --app-border: #704725;
+    --app-placeholder: #3d291b;
+    --app-accent: #efa13c;
+    --app-card-outline-color: #21150f;
 
-    --app-nav-active-background: #f4984d;
-    --app-nav-active-color: #191919;
-    --app-badge-background: #f4984d;
-    --app-badge-color: #191919;
-    --app-badge-active-background: #f4984d;
-    --app-badge-active-color: #191919;
+    --app-nav-active-background: #efa13c;
+    --app-nav-active-color: #2a1b12;
+    --app-badge-background: #efa13c;
+    --app-badge-color: #2a1b12;
+    --app-badge-active-background: #f6e5c4;
+    --app-badge-active-color: #2a1b12;
 
-    --app-button-primary-background: #f4984d;
-    --app-button-primary-color: #191919;
-    --app-button-secondary-background: #3e231c;
-    --app-button-secondary-color: #f4984d;
+    --app-button-primary-background: #efa13c;
+    --app-button-primary-color: #2a1b12;
+    --app-button-secondary-background: #54351f;
+    --app-button-secondary-color: #f6e5c4;
 
-    --app-shadow-card: 0 12px 24px rgba(244, 152, 77, 0.1), 0 4px 8px rgba(62, 35, 28, 0.16);
-    --app-shadow-control: 0 4px 12px rgba(244, 152, 77, 0.18);
-    --app-shadow-header: 0 8px 16px rgba(244, 152, 77, 0.08);
+    --app-shadow-card: 0 12px 24px rgba(239, 161, 60, 0.08), 0 4px 8px rgba(18, 11, 7, 0.3);
+    --app-shadow-control: 0 4px 12px rgba(239, 161, 60, 0.14);
+    --app-shadow-header: 0 8px 16px rgba(18, 11, 7, 0.26);
     --app-overlay-backdrop: rgba(0, 0, 0, 0.72);
     --app-media-overlay: rgba(0, 0, 0, 0.64);
-    --app-drawer-shadow: 12px 0 32px rgba(244, 152, 77, 0.16);
+    --app-drawer-shadow: 12px 0 32px rgba(18, 11, 7, 0.34);
 }
 
 /* Artwork fade and media-transition tokens. */
