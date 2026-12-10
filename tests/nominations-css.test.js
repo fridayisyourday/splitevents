@@ -127,10 +127,10 @@ test("event theme distinguishes primary and secondary button colors", () => {
     )?.[1];
 
     assert.ok(eventTheme, "event theme tokens should exist");
-    assert.match(eventTheme, /--app-button-primary-background:\s*#f4984d;/);
-    assert.match(eventTheme, /--app-button-primary-color:\s*#191919;/);
-    assert.match(eventTheme, /--app-button-secondary-background:\s*#3e231c;/);
-    assert.match(eventTheme, /--app-button-secondary-color:\s*#f4984d;/);
+    assert.match(eventTheme, /--app-button-primary-background:\s*#efa13c;/);
+    assert.match(eventTheme, /--app-button-primary-color:\s*#2a1b12;/);
+    assert.match(eventTheme, /--app-button-secondary-background:\s*#54351f;/);
+    assert.match(eventTheme, /--app-button-secondary-color:\s*#f6e5c4;/);
 });
 
 test("event theme toggle stays secondary and reuses the Events menu icon", () => {
