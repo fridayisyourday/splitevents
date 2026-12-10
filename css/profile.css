@@ -171,7 +171,8 @@
 }
 
 .profile-nickname {
-    display: block;
+    display: flex;
+    align-items: center;
     flex: 0 1 auto;
     width: auto;
     max-width: 100%;
