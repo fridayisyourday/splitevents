@@ -142,10 +142,14 @@ export function getNomineeAvatarUrl(nomineeId) {
 
 export function getNominationArtworkUrl(nominationId) {
     if (!isValidId(nominationId)) return "";
-    return getImageKitAssetUrl(
-        IMAGEKIT_FOLDERS.nominations + "/" + nominationId + ".webp",
-        IMAGEKIT_TRANSFORMATIONS.nominationArtwork,
+    const url = new URL(
+        getImageKitAssetUrl(
+            IMAGEKIT_FOLDERS.nominations + "/" + nominationId + ".webp",
+            IMAGEKIT_TRANSFORMATIONS.nominationArtwork,
+        ),
     );
+    url.searchParams.set("v", "2");
+    return url.href;
 }
 
 export function getServerBannerUrl(serverId) {

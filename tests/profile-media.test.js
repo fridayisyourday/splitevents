@@ -91,6 +91,7 @@ function assertOptimizedImageUrl(value, pathname, transformation) {
     const url = new URL(value);
     assert.equal(url.origin + url.pathname, IMAGEKIT_BASE + pathname);
     assert.equal(url.searchParams.get("tr"), transformation);
+    return url;
 }
 
 test("partner logo paths accept only normalized safe partner IDs", () => {
@@ -114,11 +115,12 @@ test("builds a dedicated ImageKit path for each nomination artwork", () => {
         "mem",
         "mog",
     ]) {
-        assertOptimizedImageUrl(
+        const url = assertOptimizedImageUrl(
             getNominationArtworkUrl(id),
             "/nominations/" + id + ".webp",
             IMAGEKIT_TRANSFORMATIONS.nominationArtwork,
         );
+        assert.equal(url.searchParams.get("v"), "2");
     }
     assert.equal(getNominationArtworkUrl("../outside"), "");
 });
