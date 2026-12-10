@@ -799,9 +799,9 @@
                     <p v-if="!votingClosed && !alreadySaved" class="ballot-reminder">
                         Когда выберешь всех номинантов, нажми «{{
                             savedVotes && savedVotes !== "[]"
-                                ? "Обновить бюллетень"
-                                : "Отправить бюллетень"
-                        }}», чтобы твои голоса были учтены.
+                                ? "Обновить голос"
+                                : "Отправить голос"
+                        }}», чтобы твой голос был учтён.
                     </p>
                 </header>
 
@@ -901,7 +901,7 @@
                         </section>
                     </div>
 
-                    <section aria-label="Бюллетень">
+                    <section aria-label="Голосование">
                         <p
                             v-if="
                                 !initData ||
@@ -916,15 +916,15 @@
                                 >Открой приложение в Telegram, чтобы отправить голоса.</template
                             >
                             <template v-else-if="ballotStatus === 'error'"
-                                >Можно продолжать выбор. Перед отправкой повтори загрузку
-                                бюллетеня.</template
+                                >Можно продолжать выбор. Перед отправкой голоса повтори загрузку
+                                сохранённых голосов.</template
                             >
                             <template v-else-if="ballotStatus === 'loading'"
                                 >Загружаем сохранённые голоса. Можно начинать выбор.</template
                             >
                             <template v-else-if="votingClosed">Голосование закрыто.</template>
                             <template v-else-if="submitError">{{ submitError }}</template>
-                            <template v-else-if="alreadySaved">Бюллетень принят.</template>
+                            <template v-else-if="alreadySaved">Твой голос принят.</template>
                         </p>
                         <button
                             v-if="ballotStatus === 'error'"
@@ -944,8 +944,8 @@
                                 ballotStatus === "saving"
                                     ? "Отправляем…"
                                     : savedVotes && savedVotes !== "[]"
-                                      ? "Обновить бюллетень"
-                                      : "Отправить бюллетень"
+                                      ? "Обновить голос"
+                                      : "Отправить голос"
                             }}
                         </button>
                     </section>
