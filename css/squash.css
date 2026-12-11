@@ -154,19 +154,35 @@
 }
 @media (max-width: 640px) {
     .squash-hero {
-        height: 470px;
-        min-height: 430px;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 3 / 4;
         margin-bottom: 0;
+    }
+    .squash-hero-image {
+        object-fit: contain;
+    }
+    .squash-hero::after {
+        background: linear-gradient(
+            0deg,
+            var(--app-background) 0%,
+            color-mix(in srgb, var(--app-background) 90%, transparent) 55%,
+            transparent 100%
+        );
+        mask-image: linear-gradient(90deg, black 58%, transparent 77%);
+        top: auto;
+        height: 300px;
     }
     .squash-hero-content {
         left: var(--app-page-gutter);
-        width: calc(100% - 32px);
+        width: calc(72% - var(--app-page-gutter));
     }
     .squash-hero-title {
         font-size: var(--app-font-size-hero);
     }
     .squash-hero-subtitle {
         max-width: 260px;
+        text-wrap: balance;
         margin-top: var(--app-space-3-5);
     }
     .squash-hero-date {
