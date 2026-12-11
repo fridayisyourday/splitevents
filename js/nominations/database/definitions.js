@@ -117,10 +117,10 @@ const NOMINATION_RECORDS = [
         gender: "I",
         nomineeIds: [
             "a-vy-verite",
-            "ip-picked",
             "metaverse",
             "slenderman-mansion",
             "tadc-voiceover",
+            "ip-picked",
         ],
     },
     {
