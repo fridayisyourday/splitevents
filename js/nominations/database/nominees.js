@@ -92,7 +92,7 @@ const NOMINEE_RECORDS = [
         gender: "I",
         avatar: getNomineeAvatarUrl("metaverse"),
     },
-    { id: "ip-picked", name: "IP подобрал", gender: "I", avatar: getNomineeAvatarUrl("ip-picked") },
+    { id: "ip-picked", name: "Старт Сплита", gender: "I", avatar: getNomineeAvatarUrl("ip-picked") },
 ];
 
 const GENDER_ORDER = Object.freeze({ F: 0, M: 1, I: 2 });
