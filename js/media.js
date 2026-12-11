@@ -134,10 +134,14 @@ export function getPartnerLogoUrl(partnerId) {
 
 export function getNomineeAvatarUrl(nomineeId) {
     if (!isValidId(nomineeId)) return "";
-    return getImageKitAssetUrl(
-        IMAGEKIT_FOLDERS.nominees + "/" + nomineeId + ".webp",
-        IMAGEKIT_TRANSFORMATIONS.nomineeAvatar,
+    const url = new URL(
+        getImageKitAssetUrl(
+            IMAGEKIT_FOLDERS.nominees + "/" + nomineeId + ".webp",
+            IMAGEKIT_TRANSFORMATIONS.nomineeAvatar,
+        ),
     );
+    url.searchParams.set("v", "20261212");
+    return url.href;
 }
 
 export function getNominationArtworkUrl(nominationId) {
