@@ -116,8 +116,8 @@ const NOMINATION_RECORDS = [
         type: "image",
         gender: "I",
         nomineeIds: [
-            "ip-picked",
             "a-vy-verite",
+            "ip-picked",
             "metaverse",
             "slenderman-mansion",
             "tadc-voiceover",
