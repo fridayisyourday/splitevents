@@ -53,7 +53,7 @@ test("new nomination titles and nominee rules are correct", () => {
         creator: ["burgomister", "cyathere", "fridayisyourday", "holydark", "vamorii"],
         gnil: ["burgomister", "dlv1190", "fridayisyourday", "otorgy", "tr1ckl"],
         mit: ["burgomister-dacha", "isada-birthday", "kemerovo-dumplings", "loft", "halloween"],
-        mem: ["ip-picked", "a-vy-verite", "metaverse", "slenderman-mansion", "tadc-voiceover"],
+        mem: ["a-vy-verite", "metaverse", "slenderman-mansion", "tadc-voiceover", "ip-picked"],
         mog: ["cyathere", "dlv1190", "holydark"],
         "legend-of-the-year": ["isada", "theriazon", "vale", "yaarbuzik"],
     };
