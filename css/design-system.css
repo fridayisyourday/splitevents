@@ -430,6 +430,19 @@ h6,
     vertical-align: middle;
 }
 
+button.account-status-badge {
+    position: relative;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+}
+
+button.account-status-badge::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+}
+
 .account-status-badge svg {
     display: block;
     width: 12px;
