@@ -48,7 +48,7 @@ test("featured SQUASH nominations use their updated titles", () => {
 test("new nomination titles and nominee rules are correct", () => {
     const expected = {
         nerd: ["dlv1190", "fridayisyourday", "otorgy", "vale"],
-        geek: ["burgomister", "fridayisyourday", "holydark", "otorgy", "theriazon"],
+        geek: ["burgomister", "fridayisyourday", "holydark", "isada", "otorgy", "theriazon"],
         gamer: ["burgomister", "dlv1190", "theriazon"],
         creator: ["burgomister", "cyathere", "fridayisyourday", "holydark", "vamorii"],
         gnil: ["burgomister", "dlv1190", "fridayisyourday", "otorgy", "tr1ckl"],
