@@ -1,5 +1,6 @@
 <script setup>
     import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
+    import AutoCarousel from "./AutoCarousel.vue";
     import SuggestionField from "./SuggestionField.vue";
     import NominationCard from "./NominationCard.vue";
     import NomineeVisual from "./NomineeVisual.vue";
@@ -45,10 +46,7 @@
         "первая большая премия ρumρkin ρie, где ты выберешь самые запомнившиеся моменты 2026 года.",
         "в каждой номинации ты можешь выбрать один вариант. если среди предложенных кандидатов нет твоего фаворита, предложи своего там, где есть такая возможность.",
         "голосование закрывается 26 декабря в 23:59 по Москве. стань частью истории и выбери тех, кто по-настоящему достоин стать победителем SQUASH 2026.",
-    ];
-    const introMessageIndex = ref(0);
-    const introMessageDirection = ref(1);
-    let introCarouselInterval = null;
+    ].map((message, i) => ({ id: i, title: "Сообщение " + (i + 1), message }));
     const nominationModel = createNominationModel({ nomineeById, compareNames });
 
     const editedNominations = new Set();
@@ -268,29 +266,6 @@
     }
     function scrollToNominations() {
         nominationsAnchor.value?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function advanceIntroMessage() {
-        introMessageDirection.value = 1;
-        introMessageIndex.value = (introMessageIndex.value + 1) % introMessages.length;
-    }
-
-    function restartIntroCarousel() {
-        if (introCarouselInterval !== null) {
-            window.clearInterval(introCarouselInterval);
-            introCarouselInterval = null;
-        }
-
-        if (getCurrentPage() === "nominations") {
-            introCarouselInterval = window.setInterval(advanceIntroMessage, 6_000);
-        }
-    }
-
-    function changeIntroMessage(direction) {
-        introMessageDirection.value = direction;
-        introMessageIndex.value =
-            (introMessageIndex.value + direction + introMessages.length) % introMessages.length;
-        restartIntroCarousel();
     }
 
     function getSelectedPair(nomination) {
@@ -597,10 +572,6 @@
             window.clearInterval(countdownInterval);
             countdownInterval = null;
         }
-        if (introCarouselInterval !== null) {
-            window.clearInterval(introCarouselInterval);
-            introCarouselInterval = null;
-        }
     }
 
     function syncPageTimers() {
@@ -616,10 +587,6 @@
             countdownInterval = window.setInterval(() => {
                 countdownNow.value = Date.now();
             }, 60_000);
-        }
-
-        if (introCarouselInterval === null) {
-            introCarouselInterval = window.setInterval(advanceIntroMessage, 6_000);
         }
     }
 
@@ -724,68 +691,13 @@
                         <h2 id="squash-details-title" class="squash-details-title">
                             ПОДРОБНЕЕ О ПРЕМИИ
                         </h2>
-                        <div class="squash-details-carousel">
-                            <button
-                                class="ui-button ui-button--secondary ui-button--icon squash-details-arrow"
-                                type="button"
-                                aria-label="Предыдущее сообщение"
-                                @click="changeIntroMessage(-1)"
-                            >
-                                <svg
-                                    class="lucide-icon"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                >
-                                    <use href="#icon-chevron-left"></use>
-                                </svg>
-                            </button>
-
-                            <div
-                                class="squash-details-viewport"
-                                aria-live="polite"
-                                aria-atomic="true"
-                            >
-                                <Transition
-                                    :name="
-                                        introMessageDirection > 0
-                                            ? 'squash-message-forward'
-                                            : 'squash-message-backward'
-                                    "
-                                    mode="out-in"
-                                >
-                                    <p :key="introMessageIndex" class="squash-details-message">
-                                        {{ introMessages[introMessageIndex] }}
-                                    </p>
-                                </Transition>
-                            </div>
-
-                            <button
-                                class="ui-button ui-button--secondary ui-button--icon squash-details-arrow"
-                                type="button"
-                                aria-label="Следующее сообщение"
-                                @click="changeIntroMessage(1)"
-                            >
-                                <svg
-                                    class="lucide-icon"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                >
-                                    <use href="#icon-chevron-right"></use>
-                                </svg>
-                            </button>
-                        </div>
+                        <AutoCarousel
+                            v-slot="{ slide }"
+                            page="nominations"
+                            label="Подробнее о премии"
+                            :slides="introMessages"
+                            ><p class="squash-details-message">{{ slide.message }}</p></AutoCarousel
+                        >
                     </section>
                 </section>
 
