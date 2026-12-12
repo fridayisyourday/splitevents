@@ -1,3 +1,4 @@
+import { handlePosts } from "./posts.js";
 import { NOMINATION_DEFINITIONS } from "../js/nominations/database/definitions.js";
 import { canonicalBallot, VOTE_CLOSES_AT, VOTE_EVENT } from "../js/nominations/ballot.js";
 const ALLOWED_ORIGIN = "https://fridayisyourday.github.io";
@@ -483,6 +484,22 @@ export default {
         }
 
         const url = new URL(request.url);
+
+        if (request.method === "POST" && url.pathname === "/api/posts") {
+            try {
+                const auth = await authenticateUserForm(request, env);
+                if (!auth.user) return json({ error: auth.error }, auth.status, requestOrigin);
+                return await handlePosts(
+                    env.DB,
+                    String(auth.user.id),
+                    auth.form,
+                    publicProfileSummary,
+                    (data, status) => json(data, status, requestOrigin),
+                );
+            } catch {
+                return json({ error: "posts_unavailable" }, 503, requestOrigin);
+            }
+        }
 
         if (request.method === "POST" && url.pathname === "/api/ballot") {
             try {

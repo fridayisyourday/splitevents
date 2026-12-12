@@ -1,4 +1,5 @@
 <script setup>
+    import PostFeed from "./PostFeed.vue";
     import AutoCarousel from "./AutoCarousel.vue";
     import { computed, ref, onMounted, onBeforeUnmount } from "vue";
     import { getCurrentPage, getPageHash } from "../../js/navigation.js";
@@ -131,6 +132,7 @@
                         </div>
                     </article>
                 </AutoCarousel>
+                <PostFeed page="home" />
             </div>
         </div>
     </section>

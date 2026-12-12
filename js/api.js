@@ -179,3 +179,7 @@ export async function fetchSuggestions(initData, nominationId, signal) {
     if (!Array.isArray(response?.suggestions)) throw new Error("invalid_suggestions_response");
     return response.suggestions;
 }
+
+export function requestPosts(initData, fields, signal) {
+    return requestAuthenticatedForm("/api/posts", initData, fields, signal);
+}
