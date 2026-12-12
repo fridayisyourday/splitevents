@@ -100,7 +100,7 @@ test("LEGEND OF THE YEAR accepts the approved F/M nominee pool and common-pool a
     assert.deepEqual(nomination.nomineeIds, ["isada", "theriazon", "tr1ckl", "vale", "yaarbuzik"]);
     assert.deepEqual(
         nomination.nomineeIds.map((id) => nomineeById.get(id)).map((person) => person.gender),
-        ["M", "M", "F", "M"],
+        ["M", "M", "M", "F", "M"],
     );
 
     state.selectedFromPoolId = "vale";
