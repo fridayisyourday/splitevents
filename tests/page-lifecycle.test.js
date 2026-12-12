@@ -42,17 +42,23 @@ test("pages kept alive by v-show manage their own route-specific timers", () => 
 test("nominations timers stop outside the nominations route and resume on return", () => {
     const stopPageTimers = readFunction(nominationsPage, "stopPageTimers");
     const syncPageTimers = readFunction(nominationsPage, "syncPageTimers");
-    const restartIntroCarousel = readFunction(nominationsPage, "restartIntroCarousel");
 
     assert.match(stopPageTimers, /clearInterval\(countdownInterval\)/);
     assert.match(stopPageTimers, /countdownInterval = null/);
-    assert.match(stopPageTimers, /clearInterval\(introCarouselInterval\)/);
-    assert.match(stopPageTimers, /introCarouselInterval = null/);
     assert.match(syncPageTimers, /getCurrentPage\(\) !== "nominations"/);
     assert.match(syncPageTimers, /stopPageTimers\(\)/);
     assert.match(syncPageTimers, /if \(countdownInterval === null\)/);
-    assert.match(syncPageTimers, /if \(introCarouselInterval === null\)/);
-    assert.match(restartIntroCarousel, /getCurrentPage\(\) === "nominations"/);
+});
+
+test("shared carousel reschedules only for the visible page", () => {
+    const carousel = readProjectFile("src/components/AutoCarousel.vue");
+    const schedule = readFunction(carousel, "schedule");
+    assert.match(nominationsPage, /<AutoCarousel[^>]*page="nominations"/);
+    assert.match(schedule, /clearTimeout\(timer\)/);
+    assert.match(schedule, /!document\.hidden && getCurrentPage\(\) === props\.page/);
+    assert.match(schedule, /setTimeout\(\(\) => move\(1\), 7000\)/);
+    assert.match(carousel, /addEventListener\(APP_EVENTS\.menuPage, schedule\)/);
+    assert.match(carousel, /removeEventListener\(APP_EVENTS\.menuPage, schedule\)/);
 });
 
 test("events expiry timeout is not scheduled while another page is active", () => {
