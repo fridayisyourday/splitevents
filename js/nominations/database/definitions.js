@@ -36,6 +36,7 @@ const NOMINATION_RECORDS = [
             { id: "holydark-fridayisyourday", firstId: "holydark", secondId: "fridayisyourday" },
             { id: "holydark-otorgy", firstId: "holydark", secondId: "otorgy" },
             { id: "isada-tr1ckl", firstId: "isada", secondId: "tr1ckl" },
+            { id: "vale-theriazon", firstId: "vale", secondId: "theriazon" },
         ],
     },
     {
