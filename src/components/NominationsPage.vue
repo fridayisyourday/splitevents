@@ -30,7 +30,7 @@
     const failedSquashHeroImage = ref(false);
     const squashHeroCoverUrl = getEventCoverUrl("squash-award-2026");
     const squashHeroMobileCoverUrl = getEventMobileCoverUrl("squash-award-2026");
-    const awardDeadline = new Date(2026, 11, 21, 0, 0, 0).getTime();
+    const awardDeadline = new Date(2026, 11, 28, 0, 0, 0).getTime();
     const countdown = computed(() => {
         const parts = getCountdownParts(awardDeadline, countdownNow.value);
         return {
@@ -44,7 +44,7 @@
     const introMessages = [
         "первая большая премия ρumρkin ρie, где ты выберешь самые запомнившиеся моменты 2026 года.",
         "в каждой номинации ты можешь выбрать один вариант. если среди предложенных кандидатов нет твоего фаворита, предложи своего там, где есть такая возможность.",
-        "голосование закрывается 19 декабря в 23:59 по Москве. стань частью истории и выбери тех, кто по-настоящему достоин стать победителем SQUASH 2026.",
+        "голосование закрывается 26 декабря в 23:59 по Москве. стань частью истории и выбери тех, кто по-настоящему достоин стать победителем SQUASH 2026.",
     ];
     const introMessageIndex = ref(0);
     const introMessageDirection = ref(1);
@@ -673,7 +673,7 @@
                         <p class="squash-hero-subtitle app-description">
                             главная премия ρumρkin ρie
                         </p>
-                        <p class="squash-hero-date app-meta">20.12.26</p>
+                        <p class="squash-hero-date app-meta">27.12.26</p>
                         <button
                             class="ui-button ui-button--primary squash-hero-button"
                             type="button"
