@@ -598,12 +598,12 @@
                                     displayName()
                                 }}</span>
 
-                                <span
+                                <button
                                     v-if="isAdministrator && !editing"
                                     class="account-status-badge"
-                                    role="img"
+                                    type="button"
                                     aria-label="администратор"
-                                    title="администратор"
+                                    @click="notifySuccess('Администратор')"
                                 >
                                     <svg
                                         class="lucide-icon"
@@ -618,7 +618,7 @@
                                     >
                                         <use href="#icon-check"></use>
                                     </svg>
-                                </span>
+                                </button>
 
                                 <button
                                     id="nickname-edit-button"
