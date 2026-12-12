@@ -1,7 +1,7 @@
 /* Shared validation for profile media returned by the API. */
 import { getSafeImageKitUrl, IMAGEKIT_FOLDERS, IMAGEKIT_TRANSFORMATIONS } from "../media.js";
 
-const ADMIN_TELEGRAM_USERNAMES = new Set(["fridayisyourday"]);
+const ADMIN_TELEGRAM_USERNAMES = new Set(["fridayisyourday", "iriskanag1bator"]);
 
 /* Presentation-only role marker; never use this username check for authorization. */
 export function isAdministratorUsername(value) {
