@@ -35,6 +35,7 @@ const NOMINATION_RECORDS = [
             { id: "dlv1190-yaarbuzik", firstId: "dlv1190", secondId: "yaarbuzik" },
             { id: "holydark-fridayisyourday", firstId: "holydark", secondId: "fridayisyourday" },
             { id: "holydark-otorgy", firstId: "holydark", secondId: "otorgy" },
+            { id: "isada-tr1ckl", firstId: "isada", secondId: "tr1ckl" },
         ],
     },
     {
@@ -72,7 +73,7 @@ const NOMINATION_RECORDS = [
         title: "GEEK ГОДА",
         description: "Тыква, чьё увлечение уже переросло в зависимость",
         type: "individual",
-        nomineeIds: ["burgomister", "fridayisyourday", "holydark", "otorgy", "theriazon"],
+        nomineeIds: ["burgomister", "fridayisyourday", "holydark", "isada", "otorgy", "theriazon"],
     },
     {
         id: "gamer",
