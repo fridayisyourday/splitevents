@@ -3,9 +3,9 @@ const EVENT_RECORDS = [
     {
         id: "squash-award-2026",
         title: "SQUASH!",
-        dateLabel: "20.12.2026",
+        dateLabel: "27.12.2026",
         // The countdown runs until the end of December 20 in the visitor's local time.
-        endsAt: "2026-12-20T23:59:59",
+        endsAt: "2026-12-27T23:59:59",
         description: "squash 2026 - главная премия ρumρkin ρie.",
         actionLabel: "Принять участие",
     },
