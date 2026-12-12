@@ -140,7 +140,7 @@ export function getNomineeAvatarUrl(nomineeId) {
             IMAGEKIT_TRANSFORMATIONS.nomineeAvatar,
         ),
     );
-    url.searchParams.set("v", "20261212");
+    url.searchParams.set("v", "20261212-2");
     return url.href;
 }
 
