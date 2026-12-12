@@ -94,7 +94,7 @@ const NOMINATION_RECORDS = [
         title: "ГНИЛЬ ГОДА",
         description: "Самая прогнившая тыква этого сезона",
         type: "individual",
-        nomineeIds: ["burgomister", "dlv1190", "fridayisyourday", "otorgy", "tr1ckl"],
+        nomineeIds: ["burgomister", "dlv1190", "fridayisyourday", "otorgy"],
     },
     {
         id: "mit",
@@ -136,7 +136,7 @@ const NOMINATION_RECORDS = [
         title: "ЛЕГЕНДА ГОДА",
         description: "Тыква, чьи приключения стали легендами этого года",
         type: "individual",
-        nomineeIds: ["isada", "theriazon", "vale", "yaarbuzik"],
+        nomineeIds: ["isada", "theriazon", "tr1ckl", "vale", "yaarbuzik"],
     },
 ];
 
