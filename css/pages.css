@@ -133,3 +133,180 @@
         );
     }
 }
+
+/* Home carousel. Safe-area max() values need a length even when the inset is zero. */
+.home-page {
+    padding: var(--app-page-top)
+        max(
+            var(--app-page-gutter),
+            env(safe-area-inset-right, 0px),
+            var(--app-safe-right, 0px),
+            var(--app-content-safe-right, 0px)
+        )
+        max(var(--app-section-gap), env(safe-area-inset-bottom, 0px), var(--app-safe-bottom, 0px))
+        max(
+            var(--app-page-gutter),
+            env(safe-area-inset-left, 0px),
+            var(--app-safe-left, 0px),
+            var(--app-content-safe-left, 0px)
+        );
+}
+
+.home-stage {
+    display: grid;
+    isolation: isolate;
+    overflow: hidden;
+    border: var(--app-card-outline);
+    border-radius: var(--app-radius-card);
+    box-shadow: var(--app-shadow-card);
+    background: var(--app-card-background);
+    touch-action: pan-y pinch-zoom;
+    container-type: inline-size;
+}
+.home-card {
+    grid-area: 1/1;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    min-width: 0;
+    min-height: clamp(340px, 44cqw, 430px);
+    padding: clamp(var(--app-container-padding), 5cqw, var(--app-space-12));
+    text-align: left;
+    background: var(--app-card-background);
+}
+.home-art {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+.home-card--events .home-art {
+    object-fit: contain;
+    object-position: right center;
+}
+.home-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        var(--app-card-background) 12%,
+        color-mix(in srgb, var(--app-card-background) 94%, transparent) 43%,
+        transparent 77%
+    );
+}
+.home-hello {
+    left: auto;
+    width: 55%;
+    color: var(--app-text);
+    background: radial-gradient(ellipse at center, var(--app-secondary), transparent 72%);
+}
+.home-copy {
+    width: 48%;
+}
+.home-copy h2 {
+    margin: 0;
+    letter-spacing: -0.06em;
+    font-size: min(var(--app-font-size-hero), 5.2cqw);
+}
+.home-copy p {
+    margin: var(--app-space-3) 0 var(--app-space-5);
+    text-transform: none;
+    text-wrap: pretty;
+}
+.home-copy a {
+    padding-inline: var(--app-space-6);
+}
+.home-controls {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: var(--app-content-gap);
+}
+.home-dot,
+.home-play {
+    display: grid;
+    place-items: center;
+    height: var(--app-control-height);
+    width: var(--app-space-8);
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--app-text);
+    cursor: pointer;
+}
+.home-play {
+    position: absolute;
+    right: 0;
+    width: var(--app-control-height);
+    color: var(--app-hint);
+}
+.home-dot::before {
+    content: "";
+    width: var(--app-space-2);
+    height: var(--app-space-2);
+    border-radius: var(--app-radius-pill);
+    background: currentColor;
+    opacity: 0.28;
+    transition:
+        width var(--app-duration-normal),
+        opacity var(--app-duration-normal);
+}
+.home-dot[aria-current]::before {
+    width: var(--app-space-6);
+    opacity: 1;
+}
+.home-slide-enter-active,
+.home-slide-leave-active {
+    transition: transform var(--app-duration-slow) var(--app-easing-standard);
+}
+.home-slide-enter-from,
+.home-stage--reverse .home-slide-leave-to {
+    transform: translateX(100%);
+}
+.home-slide-leave-to,
+.home-stage--reverse .home-slide-enter-from {
+    transform: translateX(-100%);
+}
+@container (max-width:640px) {
+    .home-card {
+        min-height: clamp(380px, 133.333cqw, 520px);
+        padding-top: 190px;
+    }
+    .home-art {
+        height: 76%;
+        object-position: center;
+    }
+    .home-card--events .home-art {
+        height: 100%;
+        object-fit: cover;
+        object-position: center 25%;
+    }
+    .home-card::before {
+        background: linear-gradient(
+            0deg,
+            var(--app-card-background) 22%,
+            color-mix(in srgb, var(--app-card-background) 94%, transparent) 36%,
+            transparent 65%
+        );
+    }
+    .home-hello {
+        width: 100%;
+        height: 55%;
+    }
+    .home-copy {
+        width: 100%;
+    }
+    .home-copy h2 {
+        font-size: min(var(--app-font-size-hero), 10.4cqw);
+    }
+    .home-copy p {
+        max-width: 34ch;
+    }
+}
