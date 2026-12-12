@@ -283,33 +283,10 @@
     letter-spacing: -0.025em;
     text-align: center;
 }
-.squash-details-carousel {
-    display: grid;
-    grid-template-columns: var(--app-control-height) minmax(0, 1fr) var(--app-control-height);
-    align-items: center;
-    gap: clamp(var(--app-space-2-5), 2vw, var(--app-space-5-5));
-    box-sizing: border-box;
-    height: 156px;
-    min-height: 156px;
-    max-height: 156px;
-}
-.squash-details-arrow {
-    justify-self: center;
-}
-.squash-details-viewport {
-    display: flex;
-    box-sizing: border-box;
-    width: 100%;
-    height: 156px;
-    min-width: 0;
-    min-height: 156px;
-    max-height: 156px;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    text-align: center;
-}
 .squash-details-message {
+    align-self: center;
+    text-align: center;
+    text-wrap: balance;
     width: 100%;
     margin: 0;
     color: var(--app-text);
@@ -317,30 +294,6 @@
     font-weight: var(--app-font-weight-regular);
     line-height: var(--app-line-height-reading);
     overflow-wrap: normal;
-}
-.squash-message-forward-enter-active,
-.squash-message-forward-leave-active,
-.squash-message-backward-enter-active,
-.squash-message-backward-leave-active {
-    transition:
-        opacity 260ms ease,
-        transform 260ms cubic-bezier(0.22, 0.75, 0.25, 1);
-}
-.squash-message-forward-enter-from {
-    opacity: 0;
-    transform: translateX(36px);
-}
-.squash-message-forward-leave-to {
-    opacity: 0;
-    transform: translateX(-36px);
-}
-.squash-message-backward-enter-from {
-    opacity: 0;
-    transform: translateX(-36px);
-}
-.squash-message-backward-leave-to {
-    opacity: 0;
-    transform: translateX(36px);
 }
 @media (max-width: 640px) {
     .squash-partners {
@@ -359,28 +312,8 @@
         margin-bottom: var(--app-space-4);
         font-size: var(--app-font-size-display);
     }
-    .squash-details-carousel {
-        grid-template-columns: var(--app-control-height) minmax(0, 1fr) var(--app-control-height);
-        gap: var(--app-space-2);
-        height: 192px;
-        min-height: 192px;
-        max-height: 192px;
-    }
-    .squash-details-viewport {
-        height: 192px;
-        min-height: 192px;
-        max-height: 192px;
-    }
     .squash-details-message {
         font-size: var(--app-font-size-normal);
         line-height: 1.58;
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .squash-message-forward-enter-active,
-    .squash-message-forward-leave-active,
-    .squash-message-backward-enter-active,
-    .squash-message-backward-leave-active {
-        transition-duration: 0.01ms;
     }
 }

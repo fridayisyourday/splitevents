@@ -152,19 +152,15 @@
         );
 }
 
-.home-stage {
-    display: grid;
+.home-page-body .auto-stage {
     isolation: isolate;
-    overflow: hidden;
     border: var(--app-card-outline);
     border-radius: var(--app-radius-card);
     box-shadow: var(--app-shadow-card);
     background: var(--app-card-background);
-    touch-action: pan-y pinch-zoom;
     container-type: inline-size;
 }
 .home-card {
-    grid-area: 1/1;
     position: relative;
     isolation: isolate;
     display: flex;
@@ -221,15 +217,14 @@
 .home-copy a {
     padding-inline: var(--app-space-6);
 }
-.home-controls {
+.auto-controls {
     position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
     margin-top: var(--app-content-gap);
 }
-.home-dot,
-.home-play {
+.auto-dot {
     display: grid;
     place-items: center;
     height: var(--app-control-height);
@@ -240,13 +235,8 @@
     color: var(--app-text);
     cursor: pointer;
 }
-.home-play {
-    position: absolute;
-    right: 0;
-    width: var(--app-control-height);
-    color: var(--app-hint);
-}
-.home-dot::before {
+
+.auto-dot::before {
     content: "";
     width: var(--app-space-2);
     height: var(--app-space-2);
@@ -257,21 +247,46 @@
         width var(--app-duration-normal),
         opacity var(--app-duration-normal);
 }
-.home-dot[aria-current]::before {
+.auto-dot[aria-current]::before {
     width: var(--app-space-6);
     opacity: 1;
 }
-.home-slide-enter-active,
-.home-slide-leave-active {
-    transition: transform var(--app-duration-slow) var(--app-easing-standard);
+/* Grid overlap keeps the tallest slide in the layout throughout rotation. */
+.auto-stage {
+    display: grid;
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+    --slide-offset: 100%;
 }
-.home-slide-enter-from,
-.home-stage--reverse .home-slide-leave-to {
-    transform: translateX(100%);
+.auto-stage--reverse {
+    --slide-offset: -100%;
 }
-.home-slide-leave-to,
-.home-stage--reverse .home-slide-enter-from {
-    transform: translateX(-100%);
+.auto-slide {
+    grid-area: 1/1;
+    display: grid;
+    min-width: 0;
+    visibility: hidden;
+}
+.auto-slide.is-current,
+.auto-slide.is-leaving {
+    visibility: visible;
+}
+.auto-slide.is-leaving {
+    pointer-events: none;
+    animation: slide-out var(--app-duration-slow) var(--app-easing-standard) both;
+}
+.auto-slide.is-entering {
+    animation: slide-in var(--app-duration-slow) var(--app-easing-standard) both;
+}
+@keyframes slide-in {
+    from {
+        transform: translateX(var(--slide-offset));
+    }
+}
+@keyframes slide-out {
+    to {
+        transform: translateX(calc(-1 * var(--slide-offset)));
+    }
 }
 @container (max-width:640px) {
     .home-card {
@@ -304,10 +319,5 @@
     }
     .home-copy p {
         max-width: 34ch;
-    }
-}
-@container (max-width: 332px) {
-    .home-card--servers h2 {
-        font-size: var(--app-font-size-display);
     }
 }
