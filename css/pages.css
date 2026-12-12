@@ -207,12 +207,11 @@
     background: radial-gradient(ellipse at center, var(--app-secondary), transparent 72%);
 }
 .home-copy {
-    width: 48%;
+    width: max(48%, 320px);
 }
 .home-copy h2 {
     margin: 0;
     letter-spacing: -0.06em;
-    font-size: min(var(--app-font-size-hero), 5.2cqw);
 }
 .home-copy p {
     margin: var(--app-space-3) 0 var(--app-space-5);
@@ -303,10 +302,12 @@
     .home-copy {
         width: 100%;
     }
-    .home-copy h2 {
-        font-size: min(var(--app-font-size-hero), 10.4cqw);
-    }
     .home-copy p {
         max-width: 34ch;
+    }
+}
+@container (max-width: 332px) {
+    .home-card--servers h2 {
+        font-size: var(--app-font-size-display);
     }
 }
