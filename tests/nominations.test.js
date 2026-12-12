@@ -51,11 +51,11 @@ test("new nomination titles and nominee rules are correct", () => {
         geek: ["burgomister", "fridayisyourday", "holydark", "isada", "otorgy", "theriazon"],
         gamer: ["burgomister", "dlv1190", "theriazon"],
         creator: ["burgomister", "cyathere", "fridayisyourday", "holydark", "vamorii"],
-        gnil: ["burgomister", "dlv1190", "fridayisyourday", "otorgy", "tr1ckl"],
+        gnil: ["burgomister", "dlv1190", "fridayisyourday", "otorgy"],
         mit: ["burgomister-dacha", "isada-birthday", "kemerovo-dumplings", "loft", "halloween"],
         mem: ["a-vy-verite", "metaverse", "slenderman-mansion", "tadc-voiceover", "ip-picked"],
         mog: ["cyathere", "dlv1190", "holydark"],
-        "legend-of-the-year": ["isada", "theriazon", "vale", "yaarbuzik"],
+        "legend-of-the-year": ["isada", "theriazon", "tr1ckl", "vale", "yaarbuzik"],
     };
     const expectedTitles = {
         nerd: "NERD ГОДА",
@@ -97,7 +97,7 @@ test("LEGEND OF THE YEAR accepts the approved F/M nominee pool and common-pool a
     assert.equal(nomination.title, "ЛЕГЕНДА ГОДА");
     assert.equal(nomination.type, "individual");
     assert.equal(nomination.gender, undefined);
-    assert.deepEqual(nomination.nomineeIds, ["isada", "theriazon", "vale", "yaarbuzik"]);
+    assert.deepEqual(nomination.nomineeIds, ["isada", "theriazon", "tr1ckl", "vale", "yaarbuzik"]);
     assert.deepEqual(
         nomination.nomineeIds.map((id) => nomineeById.get(id)).map((person) => person.gender),
         ["M", "M", "F", "M"],
