@@ -1,4 +1,5 @@
 <script setup>
+    import PostFeed from "./PostFeed.vue";
     import { computed, ref } from "vue";
     import { fetchPublicProfile } from "../../js/api.js";
     import { getTelegramInitData } from "../../js/telegram.js";
@@ -214,6 +215,7 @@
                             </button>
                         </div>
                     </article>
+                    <PostFeed v-if="profile" :key="profile.public_id" page="users" />
                 </div>
             </div>
         </div>

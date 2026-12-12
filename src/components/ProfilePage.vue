@@ -1,4 +1,5 @@
 <script setup>
+    import PostFeed from "./PostFeed.vue";
     import { nextTick, onBeforeUnmount, onMounted, reactive, ref } from "vue";
     import {
         readNickname,
@@ -674,6 +675,7 @@
                             </button>
                         </div>
                     </article>
+                    <PostFeed page="profile" />
 
                     <input
                         id="avatar-file-input"

@@ -1,0 +1,188 @@
+.post-feed {
+    grid-column: 1/-1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: var(--app-section-gap);
+    text-align: left;
+    color: var(--app-text);
+}
+.home-page .post-feed {
+    padding-bottom: 76px;
+}
+.post-tools,
+.post-author,
+.post-actions,
+.post-like,
+.post-remove,
+.post-photo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.post-tools {
+    justify-content: space-between;
+    color: var(--app-hint);
+    font-size: var(--app-font-size-control-compact);
+}
+.post-author {
+    text-transform: none;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--app-text);
+    font-weight: 700;
+    font-size: var(--app-font-size-large);
+    text-decoration: none;
+}
+.post-photo {
+    position: relative;
+    flex: none;
+    width: 42px;
+    height: 42px;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--app-secondary);
+    text-transform: uppercase;
+}
+.post-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.post-card,
+.post-dialog {
+    box-sizing: border-box;
+    color: var(--app-text);
+    border: var(--app-card-outline);
+    background: var(--app-card-background);
+    border-radius: var(--app-radius-card);
+    box-shadow: var(--app-shadow-card);
+    padding: var(--app-container-padding);
+}
+.post-card {
+    padding-bottom: 6px;
+}
+.post-body,
+.post-preview {
+    text-transform: none;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+    margin: 12px 0 6px;
+}
+.post-preview,
+.post-short {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+    overflow: hidden;
+}
+.post-remove,
+.post-like,
+.post-link {
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+    min-height: 44px;
+}
+.post-like,
+.post-remove {
+    justify-content: center;
+    min-width: 44px;
+    gap: 6px;
+}
+.post-like[aria-pressed="true"] {
+    color: var(--app-text);
+    font-weight: 700;
+}
+.post-feed svg {
+    width: 21px;
+    height: 21px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.post-like[aria-pressed="true"] svg {
+    fill: currentColor;
+}
+.post-link {
+    text-decoration: underline;
+    font-weight: 700;
+}
+.post-empty {
+    text-align: center;
+    color: var(--app-hint);
+}
+.post-feed .post-add {
+    position: fixed;
+    z-index: 80;
+    bottom: calc(
+        20px +
+            max(
+                env(safe-area-inset-bottom, 0px),
+                var(--app-safe-bottom, 0px),
+                var(--app-content-safe-bottom, 0px)
+            )
+    );
+    right: calc(20px + max(env(safe-area-inset-right, 0px), var(--app-safe-right, 0px)));
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    padding: 0;
+    box-shadow: var(--app-shadow-card);
+}
+.post-add svg {
+    width: 30px;
+    height: 30px;
+}
+.post-dialog {
+    margin: auto;
+    width: min(460px, 92vw);
+    max-height: 85dvh;
+    overflow: auto;
+    text-align: left;
+}
+.post-dialog::backdrop {
+    background: rgb(0 0 0 / 55%);
+}
+.post-dialog h2 {
+    margin: 0 0 16px;
+    font-size: var(--app-font-size-display);
+}
+.post-dialog textarea {
+    text-transform: none;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 0;
+    border-radius: var(--app-radius-small);
+    background: var(--app-secondary);
+    font: inherit;
+    font-size: 1rem;
+    resize: vertical;
+    color: inherit;
+}
+.post-dialog small {
+    display: block;
+    text-align: right;
+    color: var(--app-hint);
+    margin-top: 5px;
+}
+.post-actions {
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+.post-actions button {
+    flex: 1;
+    padding-inline: 10px;
+}
