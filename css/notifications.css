@@ -63,7 +63,6 @@
 }
 
 .app-notification__title {
-    text-transform: none;
     color: var(--app-text);
     font-size: var(--app-font-size-large);
     font-weight: var(--app-font-weight-bold);

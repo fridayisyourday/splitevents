@@ -186,7 +186,7 @@
                                     class="account-status-badge"
                                     type="button"
                                     aria-label="администратор"
-                                    @click="notifySuccess('Администратор')"
+                                    @click="notifySuccess('администратор')"
                                 >
                                     <svg
                                         class="lucide-icon"
