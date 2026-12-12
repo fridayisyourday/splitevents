@@ -27,6 +27,7 @@
     font-size: var(--app-font-size-control-compact);
 }
 .post-author {
+    text-transform: none;
     min-width: 0;
     overflow-wrap: anywhere;
     color: var(--app-text);
@@ -67,6 +68,7 @@
 }
 .post-body,
 .post-preview {
+    text-transform: none;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     line-height: 1.5;
@@ -157,6 +159,7 @@
     font-size: var(--app-font-size-display);
 }
 .post-dialog textarea {
+    text-transform: none;
     display: block;
     width: 100%;
     box-sizing: border-box;

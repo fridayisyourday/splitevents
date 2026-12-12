@@ -141,7 +141,7 @@
             :disabled="busy"
             @click="openEditor()"
         >
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-plus" /></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg>
         </button>
         <div v-if="error" role="alert">
             {{ error }} <button class="post-link" type="button" @click="refresh">обновить</button>
