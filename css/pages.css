@@ -321,9 +321,3 @@
         max-width: 34ch;
     }
 }
-@container (max-width: 332px) {
-    .home-card--servers h2 {
-        transform-origin: left center;
-        transform: scaleX(0.85);
-    }
-}
