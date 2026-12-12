@@ -9,7 +9,7 @@ const NOMINATION_RECORDS = [
         description: "Тыква высшего сорта",
         type: "individual",
         gender: "M",
-        nomineeIds: ["burgomister", "dlv1190", "fridayisyourday", "otorgy"],
+        nomineeIds: ["burgomister", "dlv1190", "isada", "otorgy"],
     },
     {
         id: "pumpkin-queen",
