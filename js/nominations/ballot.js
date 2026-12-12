@@ -1,7 +1,7 @@
 import { NOMINATION_DEFINITIONS } from "./database/definitions.js";
 import { nomineeById } from "./database/nominees.js";
 
-export const VOTE_CLOSES_AT = Date.parse("2026-12-20T00:00:00+03:00");
+export const VOTE_CLOSES_AT = Date.parse("2026-12-27T00:00:00+03:00");
 export const VOTE_EVENT = "squash-award-2026";
 
 export function canonicalBallot(entries) {
