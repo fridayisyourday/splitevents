@@ -133,10 +133,12 @@
                             ></div>
                             <img
                                 v-if="bannerUrl && !bannerFailed"
+                                :key="bannerUrl"
                                 class="profile-banner-image"
+                                fetchpriority="high"
                                 :src="bannerUrl"
                                 alt=""
-                                loading="lazy"
+                                loading="eager"
                                 decoding="async"
                                 :hidden="!bannerLoaded"
                                 @load="handleBannerLoad"
@@ -146,10 +148,11 @@
                             <div class="profile-avatar">
                                 <img
                                     v-if="avatarUrl && !avatarFailed"
+                                    :key="avatarUrl"
                                     class="profile-avatar-image"
                                     :src="avatarUrl"
                                     alt="фотография профиля"
-                                    loading="lazy"
+                                    loading="eager"
                                     decoding="async"
                                     referrerpolicy="no-referrer"
                                     :hidden="!avatarLoaded"
