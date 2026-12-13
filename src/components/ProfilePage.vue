@@ -43,6 +43,7 @@
     const nameInput = ref(null);
     const avatarSource = ref("");
     const bannerSource = ref("");
+    const localBanner = ref(null);
     const uploadStates = reactive({ avatar: "idle", banner: "idle" });
     const avatarFileInput = ref(null);
     const bannerFileInput = ref(null);
@@ -269,6 +270,14 @@
             if (remoteImages.banner) {
                 setImageSource("banner", remoteImages.banner);
             } else if (savedBanner) {
+                if (
+                    serverProfile &&
+                    !serverProfile.banner_url &&
+                    telegramInitData &&
+                    userId !== "guest"
+                ) {
+                    localBanner.value = savedBanner;
+                }
                 setImageSource("banner", URL.createObjectURL(savedBanner), true);
             } else {
                 setImageSource("banner", "");
@@ -287,6 +296,16 @@
         const file = input.files && input.files[0];
         if (!file) return;
 
+        try {
+            await saveProfileImage(type, file);
+        } finally {
+            input.disabled = false;
+            input.value = "";
+        }
+    }
+
+    async function saveProfileImage(type, file) {
+        if (!file || uploadStates[type] !== "idle") return;
         const revision = ++imageRevisions[type];
         setUploadState(type, "loading");
 
@@ -298,11 +317,14 @@
                 throw new Error("image_too_large_input");
             }
 
-            const blob = await optimizeImage(
-                file,
-                type === "avatar" ? 640 : 1600,
-                type === "avatar" ? 0.8 : 0.78,
-            );
+            const blob =
+                file === localBanner.value
+                    ? file
+                    : await optimizeImage(
+                          file,
+                          type === "avatar" ? 640 : 1600,
+                          type === "avatar" ? 0.8 : 0.78,
+                      );
             if (revision !== imageRevisions[type] || disposed) return;
 
             if (!telegramInitData) throw new Error("missing_telegram_init_data");
@@ -317,6 +339,7 @@
             if (revision !== imageRevisions[type] || disposed) return;
 
             remoteImages[type] = remoteUrl;
+            if (type === "banner") localBanner.value = null;
             setImageSource(type, remoteUrl);
 
             let cachedLocally = true;
@@ -358,9 +381,6 @@
                 messages[reason] ||
                     "попробуй выбрать другое изображение в формате jpeg, png или webp.",
             );
-        } finally {
-            input.disabled = false;
-            input.value = "";
         }
     }
 
@@ -675,6 +695,21 @@
                             </button>
                         </div>
                     </article>
+                    <div v-if="localBanner && bannerSource" class="banner-recovery">
+                        <p>этот баннер виден только на этом устройстве</p>
+                        <button
+                            type="button"
+                            class="ui-button ui-button--secondary"
+                            :disabled="uploadStates.banner !== 'idle'"
+                            @click="saveProfileImage('banner', localBanner)"
+                        >
+                            {{
+                                uploadStates.banner === "loading"
+                                    ? "загрузка…"
+                                    : "показать баннер всем"
+                            }}
+                        </button>
+                    </div>
                     <PostFeed page="profile" />
 
                     <input
