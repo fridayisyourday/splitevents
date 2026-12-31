@@ -4,7 +4,8 @@ const EVENT_RECORDS = [
         id: "squash-award-2026",
         title: "SQUASH!",
         dateLabel: "27.12.2026",
-        // The countdown runs until the end of December 20 in the visitor's local time.
+        // Archived events remain available in the catalog for direct links.
+        archived: true,
         endsAt: "2026-12-27T23:59:59",
         description: "squash 2026 - главная премия ρumρkin ρie.",
         actionLabel: "Принять участие",
@@ -67,3 +68,4 @@ export function createEventCatalog(records) {
 }
 
 export const EVENTS = createEventCatalog(EVENT_RECORDS);
+export const PUBLISHED_EVENTS = Object.freeze(EVENTS.filter((event) => !event.archived));
