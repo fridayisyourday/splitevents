@@ -4,7 +4,7 @@
     import { computed, ref, onMounted, onBeforeUnmount } from "vue";
     import { getCurrentPage, getPageHash } from "../../js/navigation.js";
     import { APP_EVENTS } from "../../js/app-events.js";
-    import { EVENTS } from "../../js/events/data.js";
+    import { PUBLISHED_EVENTS as EVENTS } from "../../js/events/data.js";
     import { getActiveEventsCount } from "../../js/events/active-state.js";
     import { getHiddenEventIds } from "../../js/events/hidden-state.js";
     import { getTelegramUserId } from "../../js/telegram.js";
@@ -41,7 +41,7 @@
     function artwork(card) {
         return [card.image, card.fallback].find((url) => url && !failed.value.has(url));
     }
-    const showAward = ref(true);
+    const showAward = ref(Boolean(squash));
     const slides = computed(() => (showAward.value ? cards : cards.slice(1)));
     let expiry;
     function sync() {

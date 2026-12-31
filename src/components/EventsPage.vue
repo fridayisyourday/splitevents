@@ -1,7 +1,7 @@
 <script setup>
     import { computed, onBeforeUnmount, onMounted, ref } from "vue";
     import { getCountdownParts } from "../../js/countdown.js";
-    import { EVENTS } from "../../js/events/data.js";
+    import { PUBLISHED_EVENTS as EVENTS } from "../../js/events/data.js";
     import {
         getActiveEventsCount,
         getNextActiveEventExpiry,
@@ -36,7 +36,9 @@
         showingHidden.value ? "Скрыть скрытые" : "Показать скрытые",
     );
 
-    const visibilityDisabled = computed(() => hiddenIds.value.size === 0 && !showingHidden.value);
+    const visibilityDisabled = computed(
+        () => !showingHidden.value && !EVENTS.some((event) => hiddenIds.value.has(event.id)),
+    );
 
     function isEventHidden(event) {
         return hiddenIds.value.has(event.id);
